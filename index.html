@@ -873,7 +873,7 @@ function step(){
   if(go&&G.menu===4){cycleStage(1);go=false}
   if(go){
    SND.ok();
-   if(G.menu<2){G.mode=G.menu+1;G.scene='select';G.ready=[false,false];G.cpuT=0;G.go=0}
+   if(G.menu<2){G.mode=G.menu+1;G.scene='select';G.ready=[false,false];G.cpuT=0;G.go=0;G.beat=[];G.stage=0;G.ladder=[0,1,2,3,4]}
    else if(G.menu===2)startHost();
    else if(G.menu===3)openCode();
    else if(G.menu===5)G.scene='howto';
@@ -901,10 +901,11 @@ function step(){
    const ns=row*3+col;if(ns!==s){G.sel[n]=ns;SND.ui()}
   };
   const ok=n=>{if(!G.ready[n]){G.ready[n]=true;SND.ok();voice(ROSTER[G.sel[n]],'sel')}};
+  const pick=n=>{if(G.mode===1&&n===1&&(G.beat||[]).includes(G.sel[1])){SND.ui();return}ok(n)};
   const m=G.mode,mine=m===4?1:0,myIn=m===2?k0:km;
   if(t&&t.x<-OXV+insL+86&&t.y<28){t.x=-999;if(m>=3){leaveNet();return}G.scene='title';return}
   if(esc){if(m>=3){leaveNet();return}G.scene='title';return}
-  if(m<=2&&!(G.ready[0]&&(m===1||G.ready[1]))){if(--G.selT<=0){ok(0);if(m===2)ok(1)}}
+  if(m<=2&&!(G.ready[0]&&G.ready[1])){if(--G.selT<=0){ok(0);if(m===2)ok(1);if(m===1){if((G.beat||[]).includes(G.sel[1]))G.sel[1]=[0,1,2,3,4,5].find(i=>!G.beat.includes(i));ok(1)}}}
   mv(mine,myIn);
   if(myIn.e.p)ok(mine);
   if(myIn.e.k){if(G.ready[mine])G.ready[mine]=false;else if(m<3){G.scene='title';return}}
@@ -913,13 +914,14 @@ function step(){
   if(t){
    for(let i=0;i<6;i++){const x=SGX+(i%3)*(SC+6),y=SGY+(i/3|0)*(SC+6);
     if(t.x>=x&&t.x<x+SC&&t.y>=y&&t.y<y+SC){
-     const n=m===2?(!G.ready[0]?0:!G.ready[1]?1:-1):(G.ready[mine]?-1:mine);
-     if(n>=0){if(G.sel[n]===i)ok(n);else{G.sel[n]=i;SND.ui()}}
+     const n=m<=2?(!G.ready[0]?0:!G.ready[1]?1:-1):(G.ready[mine]?-1:mine);
+     if(n>=0&&!(m===1&&n===1&&G.cpuT<2)){if(G.sel[n]===i)pick(n);else{G.sel[n]=i;SND.ui()}}
     }}
   }
   if(m===1&&G.ready[0]&&!G.ready[1]){
-   G.cpuT++;if(G.cpuT%4===0)G.sel[1]=Math.random()*6|0;
-   if(G.cpuT>40){const L=[0,1,2,3,4,5].filter(i=>i!==G.sel[0]);for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}G.ladder=L;G.stage=0;G.sel[1]=L[0];ok(1)}
+   G.beat=G.beat||[];
+   if(G.cpuT===0){const fr=[0,1,2,3,4,5].filter(i=>!G.beat.includes(i)&&i!==G.sel[0]);if(G.beat.includes(G.sel[1])||G.sel[1]===G.sel[0])G.sel[1]=fr.length?fr[0]:G.sel[1]}
+   if(++G.cpuT>2){mv(1,myIn);if(myIn.e.p||ent)pick(1)}
   }
   if(m===1&&!G.ready[0]){G.cpuT=0;G.ready[1]=false}
   if(m!==4){if(G.ready[0]&&G.ready[1]){if(++G.go>Math.max(45,...[0,1].map(n=>ROSTER[G.sel[n]].selW||0)))startFight()}else G.go=0}
@@ -947,7 +949,7 @@ function step(){
   if(G.mode===3){if(rt>240){G.scene='select';G.ready=[false,false];G.go=0}return}
   if(G.mode===2){if(rt===1)saveHi();if(rt>60&&any){G.scene='select';G.ready=[false,false];G.go=0}return}
   const won=wins[0]>=2&&wins[1]<2;
-  if(won){if(rt>170||(rt>70&&any)){G.stage++;saveHi();if(G.stage>=G.ladder.length){G.scene='ending';G.endT=0}else{G.sel[1]=G.ladder[G.stage];startFight(true)}}return}
+  if(won){if(rt>170||(rt>70&&any)){G.beat=G.beat||[];if(!G.beat.includes(G.sel[1]))G.beat.push(G.sel[1]);G.stage++;saveHi();if(G.stage>=G.ladder.length){G.scene='ending';G.endT=0}else{G.scene='select';G.ready=[true,false];G.cpuT=0;G.go=0}}return}
   if(rt<=540){if(rt>40&&any){SND.coin();G.score[0]=0;startFight(true)}return}
   if(rt===541){saveHi();say('Game over')}
   if(rt>720||(rt>620&&any))toTitle();
@@ -1192,19 +1194,19 @@ function drawLobby(){
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 function drawSelect(){
  drawStage(.66);
- txt('SCEGLI IL LOTTATORE',W/2,10,16,'#ffd23f','center','#2a0e08');
+ const pickOpp=G.mode===1&&G.ready[0]&&!G.ready[1];txt(pickOpp?'SCEGLI L\'AVVERSARIO':'SCEGLI IL LOTTATORE',W/2,10,16,pickOpp?'#6ab4ff':'#ffd23f','center','#2a0e08');
  if(G.mode<=2&&!(G.ready[0]&&G.ready[1]))gold(String(Math.max(0,Math.ceil(G.selT/60))).padStart(2,'0'),440,8,16);
  const m=G.mode;
  for(let i=0;i<6;i++){
   const x=SGX+(i%3)*(SC+6),y=SGY+(i/3|0)*(SC+6);
   rrect(x+.5,y+.5,SC,SC,6,'#24161c','rgba(200,160,64,.35)');
-  c.save();c.beginPath();c.rect(x+1,y+1,SC-2,SC-2);c.clip();c.drawImage(ROSTER[i]._por,2,0,36,36,x+2,y+2,54,54);c.restore();
+  c.save();c.beginPath();c.rect(x+1,y+1,SC-2,SC-2);c.clip();c.drawImage(ROSTER[i]._por,2,0,36,36,x+2,y+2,54,54);if(G.mode===1&&(G.beat||[]).includes(i)){c.fillStyle='rgba(10,4,8,.62)';c.fillRect(x+1,y+1,SC-2,SC-2);c.restore();txt('K.O.',x+SC/2,y+SC/2-8,16,'#ff4a3a','center');continue}c.restore();
  }
  const lab=[m===4?'HOST':'G1',m===1?'CPU':m===3?'AMICO':m===4?'TU':'G2'];
  const box=(i,col,inset,lbl)=>{const x=SGX+(i%3)*(SC+6),y=SGY+(i/3|0)*(SC+6);c.strokeStyle=col;c.lineWidth=3;c.strokeRect(x+1.5+inset,y+1.5+inset,SC-3-inset*2,SC-3-inset*2);c.fillStyle=col;const tw=lbl.length*8+6;c.fillRect(inset?x+SC-tw-inset:x+inset,y+SC-12-inset,tw,12);txt(lbl,inset?x+SC-inset-3:x+inset+3,y+SC-10-inset,8,'#fff',inset?'right':'left',null)};
  if(!(G.ready[0]&&(G.t>>2)%2))box(G.sel[0],'#e8402e',0,lab[0]);
- if(!(G.ready[1]&&(G.t>>2)%2))box(G.sel[1],'#2f86e8',4,lab[1]);
- txt(TOUCH?'TOCCA 2 VOLTE PER SCEGLIERE':'PUGNO: CONFERMA   CALCIO: INDIETRO',W/2,176,8,'#b8a8a0','center',null);
+ if((m!==1||G.ready[0])&&!(G.ready[1]&&(G.t>>2)%2))box(G.sel[1],'#2f86e8',4,lab[1]);
+ txt(pickOpp?(TOUCH?'TOCCA 2 VOLTE L\'AVVERSARIO':'PUGNO: SFIDA   CALCIO: INDIETRO'):TOUCH?'TOCCA 2 VOLTE PER SCEGLIERE':'PUGNO: CONFERMA   CALCIO: INDIETRO',W/2,176,8,pickOpp?'#6ab4ff':'#b8a8a0','center',null);
  rrect(-OXV+insL+6.5,6.5,76,18,9,'rgba(14,8,12,.85)','rgba(200,160,64,.6)');txt('INDIETRO',-OXV+insL+44,12,8,'#f6e9dc','center',null);
  [0,1].forEach(n=>{
   const ch=ROSTER[G.sel[n]],cx=n?426+OXV*.6:54-OXV*.6,col=n?'#2f86e8':'#e8402e';
@@ -1299,7 +1301,7 @@ function drawFight(){
   const won=wins[0]>=2&&wins[1]<2;
   c.fillStyle='rgba(10,5,12,.72)';c.fillRect(-OXV,0,VW,H);
   if(won){gold('YOU WIN',W/2,70,32);txt('PUNTEGGIO '+pad7(G.score[0]),W/2,118,8,'#fff','center');
-   txt(G.stage+1>=G.ladder.length?'ULTIMA SFIDA VINTA!':'PROSSIMO AVVERSARIO: '+ROSTER[G.ladder[G.stage+1]].name,W/2,140,8,'#ffd23f','center')}
+   txt(G.stage+1>=G.ladder.length?'ULTIMA SFIDA VINTA!':'ORA SCEGLI IL PROSSIMO AVVERSARIO',W/2,140,8,'#ffd23f','center')}
   else if(rt<=540){gold('CONTINUE?',W/2,50,24);gold(String(Math.max(0,Math.ceil((540-rt)/60))),W/2,92,48);
    if((G.t>>4)%2)txt('TOCCA PER CONTINUARE',W/2,168,8,'#f6e9dc','center')}
   else gold('GAME OVER',W/2,104,32);
