@@ -951,12 +951,12 @@ function drawStage(dim){
  if(dim){c.fillStyle=`rgba(10,5,12,${dim})`;c.fillRect(-OXV,0,VW,H)}
 }
 function shadow(x,gy,w){c.fillStyle='rgba(20,10,20,.38)';w=Math.round(w);x=Math.round(x);gy=Math.round(gy);c.fillRect(x-w/2,gy-1,w,3);c.fillRect(x-w/2+4,gy-2,w-8,5)}
-function figure(ch,x,y,face,st,anim,t2){if(ch._sh&&ch._sh.ok){shadow(x,y,36);const fr=st==='sel'?animF('s',SELA,t2||0,10,18):st==='win'?animF('m',MWIN,anim,10,1):['i0','i1','i2','i3','i2','i1'][(anim>>4)%6];drawReal(ch,fr,x,y-(st==='idle'?(Math.sin(anim*.11)+1):0),face,false);return}if(st==='sel')st='win';renderFighter(ch,menuPose(st,anim),false,anim,false);shadow(x,y,36);blit(x,y,face)}
+function figure(ch,x,y,face,st,anim,t2){if(ch._sh&&ch._sh.ok){shadow(x,y,36);const fr=st==='sel'?animF('s',SELA,t2||0,10,18):st==='win'?animF('m',MWIN,anim,10,13):['i0','i1','i2','i3','i2','i1'][(anim>>4)%6];drawReal(ch,fr,x,y-(st==='idle'?(Math.sin(anim*.11)+1):0),face,false);return}if(st==='sel')st='win';renderFighter(ch,menuPose(st,anim),false,anim,false);shadow(x,y,36);blit(x,y,face)}
 /* ===== lottatori "veri": sprite fotorealistici dai video degli amici ===== */
-const RF={i0:0,i1:1,i2:2,i3:3,p0:4,p1:5,p2:6,k0:7,k1:8,k2:9,c0:10,c1:11,j0:12,j1:13,j2:14,win:15,w0:16,w1:17,w2:18,w3:19,w4:20,w5:21,h1:22,h2:23,rw:63,ko:64,cp:65,ck:66,hit:22,idle:1,crouch:11,punch:5},RFW=230,RFH=190,RAX=80,RAY=182,RCOL=10;
-for(let i=0;i<18;i++)RF['m'+i]=24+i;for(let i=0;i<21;i++)RF['s'+i]=42+i;
+const RF={i0:0,i1:1,i2:2,i3:3,p0:4,p1:5,p2:6,k0:7,k1:8,k2:9,c0:10,c1:11,j0:12,j1:13,j2:14,win:15,w0:16,w1:17,w2:18,w3:19,w4:20,w5:21,h1:22,h2:23,rw:102,ko:103,cp:104,ck:105,hit:22,idle:1,crouch:11,punch:5},RFW=230,RFH=190,RAX=80,RAY=182,RCOL=10;
+for(let i=0;i<57;i++)RF['m'+i]=24+i;for(let i=0;i<21;i++)RF['s'+i]=81+i;
 // animazioni speciali: vittoria match (pose da culturista) e selezione (via la maglietta)
-const MWIN=[0,1,2,3,4,5,6,7,8,9,10,11,12,11,10,9,8,7,13,14,15,14,13,16,17,6,7],SELA=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+const MWIN=[...Array(57).keys(),...Array(44).keys()].map((v,i)=>i<57?v:55-v),SELA=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 const animF=(pre,seq,t,fps,loopFrom)=>{let k=Math.floor(t*fps/60);if(k>=seq.length)k=loopFrom==null?seq.length-1:loopFrom+(k-seq.length)%(seq.length-loopFrom);return pre+seq[k]};
 for(const ch of ROSTER)if(ch.sheet){const im=new Image();ch._sh=im;im.onload=()=>{im.ok=1;const w=document.createElement('canvas');w.width=im.width;w.height=im.height;const g=w.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w.width,w.height);ch._shW=w;const au=document.createElement('canvas');au.width=im.width;au.height=im.height;const q=au.getContext('2d');q.drawImage(im,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#ffc23a';q.fillRect(0,0,au.width,au.height);ch._shA=au};im.src=ch.sheet}
 function drawReal(ch,fr,x,y,face,flash,aura){const i=RF[fr]||0,src=aura?ch._shA:flash&&ch._shW?ch._shW:ch._sh;c.save();c.translate(Math.round(x),Math.round(y));c.scale(face,1);c.drawImage(src,(i%RCOL)*RFW,(i/RCOL|0)*RFH,RFW,RFH,-RAX,-RAY,RFW,RFH);c.restore()}
@@ -983,7 +983,7 @@ function realFrame(f){
  if(s==='rise')return[f.t>8?'c1':'c0',0,0];
  if(s==='hit')return[f.hk||f.t>14?'h2':'h1',0,0];
  if(s==='blockstun')return['i1',-3,0];
- if(s==='win'){f.wt=(f.wt||0)+1;return wins[f.side]>=2?[animF('m',MWIN,f.wt,10,1),0,0]:['rw',0,0]}
+ if(s==='win'){f.wt=(f.wt||0)+1;return wins[f.side]>=2?[animF('m',MWIN,f.wt,10,13),0,0]:['rw',0,0]}
  if(s==='crouch')return['c1',0,0];
  if(s==='jump')return[f.vh>2?'j0':f.vh>-2?'j1':'j2',0,0];
  if(s==='atk'&&a){
