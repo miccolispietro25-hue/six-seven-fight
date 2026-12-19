@@ -1109,9 +1109,20 @@ function realFrame(f){
  return[idl[(f.anim>>4)%6],0,0];
 }
 
+function drawLogo(){ // titolo: 67 gigante dietro, SIX SEVEN bianco, FIGHT dorato
+ const X=W/2;c.save();c.textAlign='center';c.textBaseline='top';c.lineJoin='miter';
+ const out=(t,y,sz,w,col)=>{c.font=FONT(sz);c.lineWidth=w;c.strokeStyle=col;c.strokeText(t,X,y)};
+ const fill=(t,y,sz,f)=>{c.font=FONT(sz);c.fillStyle=f;c.fillText(t,X,y)};
+ const grad=(y,sz,st)=>{const g=c.createLinearGradient(0,y,0,y+sz);st.forEach(([o,col])=>g.addColorStop(o,col));return g};
+ c.globalAlpha=.8;c.font=FONT(78);c.fillStyle='#2a0404';for(let i=4;i>0;i--)c.fillText('67',X+i,4+i);
+ out('67',4,78,6,'#120a10');fill('67',4,78,grad(4,78,[[0,'#ff6a50'],[.5,'#c81010'],[1,'#5a0404']]));out('67',4,78,1.5,'#ffd23f');c.globalAlpha=1;
+ out('SIX SEVEN',20,30,6,'#120a10');fill('SIX SEVEN',20,30,'#fff');
+ out('FIGHT',58,22,5,'#120a10');fill('FIGHT',58,22,grad(58,22,[[0,'#fff3a8'],[.5,'#ffd23f'],[1,'#e6741c']]));
+ c.restore();
+}
 function drawTitle(){
  drawStage(.4);
- gold('SIX SEVEN',W/2,12,38);gold('FIGHT',W/2,54,24);
+ drawLogo();
  const n=(G.t/220|0)%6;
  figure(ROSTER[n],56,258,1,'idle',G.t);figure(ROSTER[(n+3)%6],424,258,-1,'idle',G.t+20);
  if(!G.credit){
