@@ -89,6 +89,15 @@ svg{display:block;pointer-events:none}
 .rb.s.ready{opacity:1;animation:sglow .8s ease-in-out infinite alternate}
 .rb.s .gl{color:#bbb}.rb.s.ready .gl{color:#ffd23f}
 @keyframes sglow{from{filter:drop-shadow(0 0 2px #ffd23f)}to{filter:drop-shadow(0 0 10px #ffd23f)}}
+/* niente filtri CSS sui tasti: su iPhone a volte facevano sparire meta' del tasto */
+.dk svg,.rb svg{filter:none!important}
+.rb,.dk{-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.rb.on{transform:translate3d(0,3px,0) scale(.95);filter:none}
+.dk.on{transform:translate3d(0,2px,0) scale(.95);filter:none}
+.rb.s.ready{animation:none}
+.rb.s::before{content:'';position:absolute;left:-25%;top:-25%;width:150%;height:150%;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.6),rgba(255,210,63,0) 62%);opacity:0;pointer-events:none}
+.rb.s.ready::before{animation:sglow2 .8s ease-in-out infinite alternate}
+@keyframes sglow2{from{opacity:.3}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -782,9 +791,10 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
+const BUILD='ssf-2026-12-19c';
 function wire(my,conn){
  my.conn=conn;
- conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;my.q=d;my.qT=performance.now()});
+ conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
  conn.on('close',()=>{if(NET===my&&my.conn===conn)gone()});
  conn.on('error',()=>{});
 }
@@ -863,7 +873,7 @@ function netStep(km){
  const q=N.q;
  if(N.role==='host'){
   if(q&&q.r==='g'){G.sel[1]=clampSel(q.sel);G.ready[1]=!!q.rd;N.gh=q.h|0;N.gc=Array.isArray(q.c)?[0,1,2,3].map(i=>q.c[i]|0):[0,0,0,0]}
-  send({r:'h',sc:G.scene,sel:G.sel,rd:G.ready,s:G.scene==='fight'?pack():null});
+  send({r:'h',v:BUILD,sc:G.scene,sel:G.sel,rd:G.ready,s:G.scene==='fight'?pack():null});
  }else{
   if(km.e.p)N.cnt[0]++;if(km.e.k)N.cnt[1]++;if(km.e.s)N.cnt[2]++;if(km.e.u)N.cnt[3]++;
   if(q&&q.r==='h'){
@@ -876,7 +886,7 @@ function netStep(km){
    }
   }
   let bits=0;ACT.forEach((a,i)=>{if(km[a])bits|=1<<i});
-  send({r:'g',sel:G.sel[1],rd:G.ready[1],h:bits,c:N.cnt});
+  send({r:'g',v:BUILD,sel:G.sel[1],rd:G.ready[1],h:bits,c:N.cnt});
  }
 }
 
