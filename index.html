@@ -944,7 +944,7 @@ function step(){
  else if(rs==='ko'){
   rt++;
   if(rt>60&&G.rw>=0){const w=F[G.rw];if(w.h===0&&(w.st==='idle'||w.st==='walk'||w.st==='crouch'))w.st='win'}
-  if(rt>170){const wf=G.rw>=0?F[G.rw]:null,A=wf&&wf.st==='win'&&wins[G.rw]<2&&wf.ch.aR,need=A?A.seq.length*60/A.fps+25:0;if(!A||(wf.wt||0)>=need||rt>480){if(wins[0]>=2||wins[1]>=2){rs='match';rt=0}else{round++;place()}}}
+  if(rt>170){const wf=G.rw>=0?F[G.rw]:null,A=wf&&wf.st==='win'&&(wins[G.rw]<2?wf.ch.aR:wf.ch.aW),need=A?A.seq.length*60/A.fps+25:0;if(!A||(wf.wt||0)>=need||rt>620){if(wins[0]>=2||wins[1]>=2){rs='match';rt=0}else{round++;place()}}}
   if(rt<45&&G.t%3)return;
  }
  upd(F[0],F[1],i0);upd(F[1],F[0],i1);
@@ -1328,7 +1328,7 @@ function draw(){
  syncUI();
 }
 
-if(/[?&]debug/.test(location.search))window.__dbg={G,get F(){return F},ko:w=>{F[w^1].hp=0;endRound(w,'K.O.')},wins:(a,b)=>{wins=[a,b]},R:{ROSTER,renderFighter,IDLE,PUNCH,KICK,HITH,spr,startFight,ATK,get wins(){return wins}}};
+if(/[?&]debug/.test(location.search))window.__dbg={G,get F(){return F},get rs(){return rs},ko:w=>{F[w^1].hp=0;endRound(w,'K.O.')},wins:(a,b)=>{wins=[a,b]},R:{ROSTER,renderFighter,IDLE,PUNCH,KICK,HITH,spr,startFight,ATK,get wins(){return wins}}};
 let last=performance.now(),acc=0;
 function loop(now){{const vv=window.visualViewport,iw=Math.round(vv?vv.width:innerWidth),ih=Math.round(vv?vv.height:innerHeight);if(iw!==FIT_W||ih!==FIT_H)fit()}acc+=Math.min(100,now-last);last=now;let n=0;while(acc>=1000/60&&n<4){step();acc-=1000/60;n++}if(n===4)acc=0;draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
