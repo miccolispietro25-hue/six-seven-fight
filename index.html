@@ -634,7 +634,7 @@ function tryHit(f,o,a){
  f.hit=true;damage(o,f,a,f.face,!!a.rush);if(a.rush&&o.st==='down'||a.rush&&o.st==='ko'){pop(o.x,GY(o.z)-130,'67 KG!','#ffd23f');shake=12}
 }
 function endRound(w,m){if(rs!=='fight')return;rs='ko';rt=0;msg=m;G.rw=w;if(w>=0){const f=F[w];G.score[w]+=Math.ceil(timer/60)*100+Math.round(f.hp)*10+(f.hp>=HPMAX?10000:0)}if(w>=0)wins[w]++;else{wins[0]++;wins[1]++}
- if(w>=0){const L=F[w^1].ch,W=F[w].ch;setTimeout(()=>voice(L,'lose'),500);if(W.winAt&&W.vox&&W.vox.win&&AC)W.vox.win.forEach(vbuf);if(W.vox&&W.vox.win&&wins[w]>=2&&!W.winAt)setTimeout(()=>voice(W,'win'),L.vox?2000:600)}}
+ if(w>=0){const L=F[w^1].ch,W=F[w].ch;if(wins[w]<2)setTimeout(()=>voice(L,'lose'),500);if(W.winAt&&W.vox&&W.vox.win&&AC)W.vox.win.forEach(vbuf);if(W.vox&&W.vox.win&&wins[w]>=2&&!W.winAt)setTimeout(()=>voice(W,'win'),600)}}
 
 function upd(f,o,inp){
  f.anim++;if(f.flash>0)f.flash--;if(f.comboT>0)f.comboT--;
