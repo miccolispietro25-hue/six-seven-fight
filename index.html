@@ -70,6 +70,24 @@ svg{display:block;pointer-events:none}
 #pad.off{display:none!important}
 @media (pointer:coarse) and (orientation:portrait){#rot{display:flex}}
 @media (prefers-reduced-motion:reduce){#rot i,.s.ready{animation:none}}
+
+/* comandi touch in stile gemme pixel */
+#dpad{width:min(42vh,176px)}
+#dC{display:none}
+.dk{background:none!important;border:0;box-shadow:none!important;border-radius:0;opacity:.9}
+.dk svg,.rb svg{width:100%!important;height:100%!important;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.dk.on{filter:brightness(1.35);transform:translateY(2px)}
+#btns{width:min(42vh,176px)}
+.rb{background:none!important;border:0;box-shadow:none!important;border-radius:0;opacity:.92;overflow:visible}
+.rb .gl{position:absolute;left:50%;bottom:-1.55em;transform:translateX(-50%);font-size:min(1.7vh,7px);white-space:nowrap;color:#fff;text-shadow:1px 1px 0 #000,-1px 0 0 #000}
+.rb.on{transform:translateY(3px);filter:brightness(1.25)}
+.rb.p{left:0;bottom:9%;width:44%;height:44%}
+.rb.k{left:auto;right:0;bottom:9%;width:44%;height:44%}
+.rb.s{left:30%;top:0;width:40%;height:40%;opacity:.75}
+.rb.s .g2{display:none}.rb.s.ready .g1{display:none}.rb.s.ready .g2{display:block}
+.rb.s.ready{opacity:1;animation:sglow .8s ease-in-out infinite alternate}
+.rb.s .gl{color:#bbb}.rb.s.ready .gl{color:#ffd23f}
+@keyframes sglow{from{filter:drop-shadow(0 0 2px #ffd23f)}to{filter:drop-shadow(0 0 10px #ffd23f)}}
 </style>
 </head>
 <body>
@@ -1333,6 +1351,33 @@ let last=performance.now(),acc=0;
 function loop(now){{const vv=window.visualViewport,iw=Math.round(vv?vv.width:innerWidth),ih=Math.round(vv?vv.height:innerHeight);if(iw!==FIT_W||ih!==FIT_H)fit()}acc+=Math.min(100,now-last);last=now;let n=0;while(acc>=1000/60&&n<4){step();acc-=1000/60;n++}if(n===4)acc=0;draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 }
+</script>
+
+<script>
+/* disegna i comandi touch: gemme pixel, guantone, piede con fascia, stella */
+(()=>{
+const OCT=["...oooooooo...","..ollllllllo..",".olllllllllho.","ollhhhhhhhhhho","olhhhhhhhhhhho","olhhhhhhhhhhho","olhhhhhhhhhhho","olhhhhhhhhhhbo","olhhhhhhhhhhbo","ohhhhhhhhhhhbo","ohhhhhhhhhhbbo",".ohhhhhhhhbbo.","..obbbbbbbbo..","...oooooooo..."];
+const FAC=["....oooooooo....","...oLLLLLLLLo...","..oLllllllllho..",".oLllllllllllho.","oLlhhhhhhhhhhhho","oLlhhhhhhhhhhhho","oLlhhhhhhhhhhhbo","oLlhhhhhhhhhhhbo","oLhhhhhhhhhhhhbo","oLhhhhhhhhhhhhbo","olhhhhhhhhhhhbbo","olhhhhhhhhhhhbbo",".ohhhhhhhhhhbbo.","..obbbbbbbbbbo..","...oBBBBBBBBo...","....oooooooo...."];
+const ARR=["...X...","..XXX..",".XXXXX.","XXXXXXX","..XXX..","..XXX.."];
+const STAR=[".....X.....","....XXX....","....XXX....","XXXXXXXXXXX",".XXXXXXXXX.","..XXXXXXX..","..XXXXXXX..",".XXXX.XXXX.",".XX.....XX."];
+const GLOVE=["....oooooooo....","...orrrrrrrroo..","..orrwwrrrrrrro.","..orwwrrrrrrrrro",".oorrrrrrrrrrrro","orrrorrrrrrrrrro","orrrrorrrrrrrrro","orrrrrorrrrrrRRo","orrrrrrrrrrrRRo.",".oRRrrrrrrrRRoo.","..ooRRRRRRRRo...","...occcccccco...","...oCCCCCCCCo...","....oooooooo...."];
+const FOOT=[".......oooooo....................", "......ohhhhhho...................", "......ohssssso...................", "......ohssssso...................", "......ohssssso...................", "......ohssssso...................", "......ohssssso...................", "......owwwwwwwo..................", "......owwwwwwwo..................", ".....oWWWWWWWWoo.................", "XXX..ohssssssshhooo..............", ".....ohssssssssshhhoo............", ".....ohsssssssssssshhooo.........", "XXX.ohssssssssssssssshhhooooo....", "....ohssssssssssssssssssDhDhho...", "....oSssssssssssssssssssssDsDho..", "XX..oDsssssssssSSsssssssssssDsno.", ".....oSSSSSSSSSDDSSSSSSSSSSSSSno.", ".....oDDDDDDDDDooDDDDDDDDDDDDDo..", "......ooooooooo..ooooooooooooo..."];
+const rot=(g,n)=>{for(let k=0;k<n;k++){const h=g.length,w=g[0].length;g=[...Array(w)].map((_,x)=>[...Array(h)].map((_,y)=>g[h-1-y][x]).join(''))}return g};
+const R=(g,pal,ox,oy,s)=>{let r='';g.forEach((row,y)=>[...row].forEach((c,x)=>{if(pal[c])r+=`<rect x="${(ox+x*s).toFixed(3)}" y="${(oy+y*s).toFixed(3)}" width="${(s*1.03).toFixed(3)}" height="${(s*1.03).toFixed(3)}" fill="${pal[c]}"/>`}));return r};
+// icona centrata dentro la gemma, larga al massimo "fw" e alta al massimo "fh" (in unità della gemma)
+const fit=(g,pal,N,fw,fh,dy=0)=>{const w=Math.max(...g.map(r=>r.length)),h=g.length,s=Math.min(fw/w,fh/h);return R(g,pal,(N-w*s)/2,(N-h*s)/2+dy,s)};
+const svg=(N,inner,cls='')=>`<svg class="${cls}" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges" aria-hidden="true">${inner}</svg>`;
+const O='#120a10',GREY={o:O,l:'#bdb6cc',h:'#6c6480',b:'#3c3650'},GF={o:O,L:'#d6d0e4',l:'#9a94a8',h:'#6c6480',b:'#3c3650',B:'#28223a'};
+const GOLD={o:O,l:'#fff6c0',h:'#f5c21a',b:'#b07800'},DIM={o:O,l:'#7a7488',h:'#4a4458',b:'#2c2836'};
+const W={X:'#fff'};
+[['dU',0],['dR',1],['dD',2],['dL',3]].forEach(([id,r])=>{const e=document.getElementById(id);if(e)e.innerHTML=svg(14,R(OCT,GREY,0,0,1)+fit(rot(ARR,r),W,14,7,7))});
+const GL={o:O,r:'#e0281c',R:'#901008',w:'#ff9a8a',c:'#f4f0e8',C:'#b8b0a8'};
+const SK={o:O,s:'#e2a878',S:'#b57a50',D:'#8a5434',h:'#f6cfa6',n:'#fbe8dc',w:'#f4f2ee',W:'#bdb8b0',X:'#fff'};
+const P=document.querySelector('.rb.p'),K=document.querySelector('.rb.k'),S=document.getElementById('superBtn');
+if(P)P.innerHTML=svg(16,R(FAC,GF,0,0,1)+fit(GLOVE,GL,16,8.6,8.6,-.3))+'<span class="gl">PUGNO</span>';
+if(K)K.innerHTML=svg(16,R(FAC,GF,0,0,1)+fit(FOOT,SK,16,10.4,8,-.2))+'<span class="gl">CALCIO</span>';
+if(S)S.innerHTML=svg(14,R(OCT,DIM,0,0,1)+fit(STAR,{X:'#2c2836'},14,8,8),'g1')+svg(14,R(OCT,GOLD,0,0,1)+fit(STAR,{X:'#6a3a00'},14,8,8),'g2')+'<span class="gl">SUPER</span>';
+})();
 </script>
 </body>
 </html>
