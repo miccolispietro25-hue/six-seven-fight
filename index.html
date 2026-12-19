@@ -140,7 +140,8 @@ const ROSTER=[
  {name:'MUSCOLO',skin:'#b97a4a',hair:'#1a1412',hs:'buzz',top:'tank',tc:'#2a9d8f',tc2:'#1d6f66',sleeve:0,pants:'#4a4e58',shoes:'#1c1c22',beard:1,build:1.13,spd:.85,pow:1.15,sp:'PANCA PIANA',spc:'#7af0c8'},
  {name:'NINJA',skin:'#f2cfa6',hair:'#16161c',hs:'ninja',top:'ninja',tc:'#24304e',tc2:'#c8a040',sleeve:2,pants:'#24304e',shoes:'#16161c',wraps:'#c8a040',band:'#c8a040',spd:1.25,pow:.9,sp:'SHURIKEN',spc:'#9fd3ff'},
  {name:'TURBO',skin:'#8a5530',hair:'#141018',hs:'mohawk',top:'hoodie',tc:'#ff7b1a',tc2:'#b84a0c',sleeve:2,pants:'#3a3a44',shoes:'#e63946',spd:1.15,pow:.95,sp:'NITRO',spc:'#00d1ff'},
- {name:'PROF',skin:'#f0c08a',hair:'#6e4224',hs:'curly',top:'tee',tc:'#6a9ccf',tc2:'#3f6a96',sleeve:1,pants:'#3a4f7a',shoes:'#5a3a24',beard:1,gl:1,spd:.95,pow:1.08,sp:'INTERROGAZIONE',spc:'#ff8adf'},
+ // amico 1 (Rico): sprite fotorealistico ritagliato dal video 360° (ricci, t-shirt bianca, catenina, jeans rosa larghi, scarpe argento)
+ {name:'RICO',sheet:'rico.png',skin:'#e2ae86',hair:'#1e1411',hs:'riccio',top:'tee',tc:'#f4f2ee',tc2:'#cfcac2',sleeve:1,pants:'#eab5b2',baggy:1,belt:'#151315',shoes:'#cdd2dc',chain:'#e4e8ef',tat:1,spd:1.05,pow:1.02,sp:'TORNADO RICO',spc:'#ff9ad0',photo:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAIAAAADnC86AAAKd0lEQVR4nG1YXYwkV3X+pqrurb5dv13T3W4P3oHZfzZea8WCHaK1/ISN5JcQ3kBBiniIeOOZx0S8IUUWSFYe/ICQAIEwiYQlYwOK4pUAJ05Wa6/l2fWmo/HuZLZnXN3V9XO77q2qzsPprm0vHI1a1bfvrXPOd875zrmz9Z2/e1FrzRiDxQCg0nhELKZl4fpBKYt2zRbdUmtUGhZbfQJbhlUqBcDm/NGXAPQT/VoqZcBijDEANmNaFllZk7KHnwBtoK9ub9sW3b7vbBlWu5nOLptKlUqVSuVzbm4BSNPMcbqtvi29sDl3nK7NudW6mM0TJroMyPKFTRjQAcZKIJVleXxc3LyTj7xmODoBipt3uk+dS+cJAHv3id5wRE6naUYHubllG03AjXiqVKlcp8NE12BWPJ0BsAi3jM4zVspiO/RKrV3Pz9I5gFJrLYtylgK4nuST+9Ohe7SC760b1wLnepI//yy8xx8jxZ7ncnNL1UsAZWMkqrE555ZhM5bKUuUzbnNuGRYA1hG9jphO1q8jpxmzGQNjJwf33njrxma0JtkqWqquX80UANrw/LNXHj9/Ti9kqTW5AUAqVSqlSpVhwW3u2uYW58umsmzRfSQLsnmynKf93dH4QaxvvfvG/hEpU3X9yE5umgCmdY1MDV3+xls3vjqI3N62qpdLJZnnu3ZhNTXlGreMLcNaNpXBrCTOrFLrFZiNwWRhiy5QsEH0v/cOX/nJb6d1DaBnmtO6dtbKHrHA2Xj+xau/e/7ZK+FnPi2c7Wz6sdZ6iy8BCKcLYDGLy8bgVQPAIExcPxiNhqtgW8ztbcf//l+qri8EwgFaTfn6mZsmudv6fS+R9Pf9X/3+By//HIDb2wawbKpSqbpcWE3t+oFtNAC4zQ3K6lIW08lRm2JZOn/1/pQQzoEccABumj3TJJWqrqd1TUZsmkJ7pnX9w1d+LpVasg6BbNod1hGlLMrGIOQNrR8yBmPM9YO+7zz49fVpXT8RCFXXzlprm1Dt/vyTIW9N6ZnmvUT+7Ef/CsD1fFTaauo8LxRMbnNiEoMxls2TVn3fdz54b//V+9MLgWjdJRm6vAW2Xdx0ul0fupyb5iRT+ta7ATfop2VTkfeqVDbnFjmqtWaiq2VxMs/feOvGtK6HG648EQiKYquvZ5pDl1NdqbomawjkTQDogYKt6mV5fF/5Abe5wSwLACwGrVGt2Opa4Own8l4i6diFQFwLHADX1xU8dPm1wHFHXna0ZpX1+jSRVF10NjtKE9XohVT10mBWa1OjK8vtbeuF1BJ6TZPOtc87P34d65z68oXRXuQBeC4MASRVWWfSdAWAOvKiMHwOSKryxtt3yehXDk6mdd0zTQA/PTj5RzmH8Bkg102CYLf0QgLgjr9UkmJ8cnCvhfSJQJzdHdaZJJW0aLoisGwACG0AUc+/GLnPXNibxBmAn778qxwYulwlsk1JqZTgPPEDbnMAqmqsUhbUXiC61PiI/zYDRv79WYl6PgBSOYxcANw087om8Kd1fbLQroDMCwDbocc6IkvnqmoMW3S1LKiCqfFRRCmHAaycW0vrPQEQT+ePmNIepPz41GMDAJ6wBeepLKVSpt3hlmGVsmCMbXFRyiI9jksL3afO4eCETCYjPmFB+NCOqOeTlw+19kWrfn+dngBKrVlHAGh0tapjWAwWU/kcFuuE3kkFbxBhoxgITJI2zLQeT+cf3D2cxNkf98d/3B/T+vPPXsE6/+kZgKoaqZQqFVUzAAuVtkUXFSPu1BvzDYDLl3Y+HB98+/Wbm+h964vnTFfE44OXf39n062e+Z///b1vvHBq+/vrFXswoHLyhN13O4tZA2BLL5asYwHI5slilnqDyPUDGgE229G77x9+c7fvjjwA2VF6PcnHcXo1DKO9wbX3D6mgz+4O9waD27Deu32MjcQsj4/RCwGwjjiZ54tZumQdsI7NuQGAMeYNIuIX6t7/8JXPt/x85ekz7sh7ff/opbfH1DkAXDyzM4zc60l+Pclfenv8gzdv/vK1P/Sn8ZPnBwC+cXW3Z5rf3O1/wWWkVSrFOmLLDzxh23zNXETUeiFLWWRlvZzfezCZfPfLT43j1HTFhweT1/eP2pQBsBd5kzgjHVhTmzvy4tlsciIBfP1Lz3z9S88M++KffvJvZ6vSOPtZvaiJMFhHfHw08Tx3RWOMsVIWtuiajrkwmvjmHUQeEdZe5H3rix6AcZxmR6k78kxXxNM5MPj7r71w67Xr7sjbi7woDCkNh5FLZU2hCU6fSoGWMvVCElcbWuuyMbTWWutsniTxjDurNH73/UN8Ui5f2tmLPCplAH9zvnfl6TPNcLTJMMO++HB88MvX/kBfT3rRUbagZF7OExoCBecGE13X6dAm1w+2Q69U6vKlHdK6yR4EwDhOx3EK4L3bx5RK5ztNYNltTU9O5F+/cBXAP//oN5cv7dhBWJeLzXsCjUEGKk2jD4BSFjQgJqcvUBpT4UZhSD6N4/Ts7vDq6VNRz3/y/GAYuXUm60yS1mFfDPtiEmdkkDvy2JXPJapxPZ9Gyi0/IMClUhbps0WXMWaLbimL8jjGYLAXeeMNggwsO4bcizzqQs/91aV/+fUB2RTPZpv8RTH+yot/OYzcnx3GNud0qxCcJ4DgnNrUKrqlLLTW5O6WH9icR2FI2JJschaAd/7no7vWik2jMHwkFd5859ZtWL+RNLFsAVD1Ms8LAHleNLoCTZkPZSMS93Y+M3n8FD0TngDuWk73qXNXnj4D4AsuO7u3e/HMziqZ+4Jq6YO7hy+9PT5cNPF0xi0DAOuIzSmAuNqiuae9MGpZAEaplON03d72BBj+30d0YBynBtLsKL1BTuMjAFdPn/qPTP9t5GLdIZKq7Jnm3mPRUbaoy8UqoTjP9Yqlo14olVoxFy1Rlm2HHrcMqvf2nmG6IjtKadZp5erpU0lVFjfvbC62hSA4dz2/MkwAATfaa6NUqtGV1d7YtNZAQQ9lYyi7iTqiMkzTFQT15Us74zhti+rq6VMXz+wM+2JvMHgkxkRwNHUIzgHc/3imqmYTbauUBRNduie2Q65rm8CqLcbD3SDbJ2XtJ4B4NpvEPv5ELp7ZeeHF5xK1UqMXsu878Hy6nZLfMi8smjqoQXVCj27+CqYqlb2QFkANHGsCaZFvISXSpsyiMNNgRcI6IlGNVCrqhfF0lucFXR4NVBqVdv2gE3pMdAFkZV0eH9OZvu/gz81cm6TRam1FlUovJM1ZJCO3I5USTtdglnC63F6P+TTm9S14S20bTSf0XNvUC3kyz6VSB52gfUUL9fj4mFQST7VCpvR9RzgPL8CJapJ4lsQzKmKbcwsW+9R2eP/B8WKW9qtF1POvfTqi9hLHD+hY1PPfvJ22UI/jtBmOjIOjOpNn93bJ7/duH2/y1+E0S9NMjIbtFSa2uSqVwSzSbaHS9x8cK5jnO008mwGIp3PihHbaevL8APiLN9+5tRd5e5E3jlNjcgQgCsPNAG+K43Qdp5vnBdANuJGoRpUKQIv/+j8C63wm3ZsDXvve1mN6MF2xuW3T3e3Qy/PCcboGs6RSAAfgeS7xV6Mrg1n/DxCSxlhlftqnAAAAAElFTkSuQmCC'},
  {name:'SENSEI',skin:'#e6b27e',hair:'#1a1412',hs:'ponytail',top:'gi',tc:'#efe8da',tc2:'#b9ae9a',sleeve:0,pants:'#efe8da',shoes:'',belt:'#1a1416',band:'#c0392b',wraps:'#d8cdb8',spd:1,pow:1.03,sp:'KIAI',spc:'#ff5a36'},
 ];
 
@@ -202,13 +203,14 @@ function tri(x1,y1,x2,y2,x3,y3,col){
  for(let y=mny;y<=mxy;y++)for(let x=mnx;x<=mxx;x++){const X=x+.5,Y=y+.5,a=e(x1,y1,x2,y2,X,Y),b=e(x2,y2,x3,y3,X,Y),d=e(x3,y3,x1,y1,X,Y);if((a>=0&&b>=0&&d>=0)||(a<=0&&b<=0&&d<=0))if(x>=0&&x<SW&&y>=0&&y<SH)buf[y*SW+x]=col}
 }
 let CH=null;
-function mkPal(ch){return{skin:pal(ch.skin),skinD:U(sh(ch.skin,.68)),hair:pal(ch.hair),hairD:U(sh(ch.hair,.6)),top:pal(ch.tc),top2:pal(ch.tc2),pants:pal(ch.pants),shoes:pal(ch.shoes||ch.skin),belt:pal(ch.belt||'#222222'),band:pal(ch.band||'#c0392b'),wraps:pal(ch.wraps||'#eeeeee')}}
+function mkPal(ch){return{skin:pal(ch.skin),skinD:U(sh(ch.skin,.68)),hair:pal(ch.hair),hairD:U(sh(ch.hair,.6)),top:pal(ch.tc),top2:pal(ch.tc2),pants:pal(ch.pants),shoes:pal(ch.shoes||ch.skin),belt:pal(ch.belt||'#222222'),band:pal(ch.band||'#c0392b'),wraps:pal(ch.wraps||'#eeeeee'),chain:pal(ch.chain||'#cccccc')}}
 function arm(ax,ay,ex,ey,qx,qy,s){
  const b=CH.build||1,p=CH._p,skin=p.skin[s],top=p.top[s];
  cap(ax,ay,ex,ey,5*b,4.3*b,CH.sleeve>=1?top:skin);
  cap(ex,ey,qx,qy,4.3*b,3.5*b,CH.sleeve>=2?top:skin);
  if(CH.wraps)cap(ex+(qx-ex)*.5,ey+(qy-ey)*.5,qx,qy,3.8*b,3.6*b,p.wraps[s]);
  cap(qx,qy,qx,qy,4.4*b,4.4*b,CH.wraps?p.wraps[s]:skin);
+ if(CH.tat&&s==='f'){const mx=ex+(qx-ex)*.45,my=ey+(qy-ey)*.45;px(mx-1,my-1,2,1,p.hairD);px(mx,my,1,2,p.hairD);px(mx+1,my+1,1,1,p.hairD)}
 }
 function leg(ax,ay,kx,ky,fx,fy,s){
  const b=CH.build||1,p=CH._p,pa=p.pants[s];
@@ -221,6 +223,9 @@ function leg(ax,ay,kx,ky,fx,fy,s){
   cap(ax,ay,ax+(kx-ax)*.62,ay+(ky-ay)*.62,7*b,6.4*b,pa);
   cap(kx,ky,anx,any,4.4*b,3.4*b,p.skin[s]);
   if(CH.kp)cap(kx,ky,kx,ky,4.8*b,4.8*b,p.top2[s]);
+ }else if(CH.baggy){
+  cap(ax,ay,kx,ky,7.4*b,6.6*b,pa);
+  cap(kx,ky,anx,any,6.6*b,7.2*b,pa);
  }else{
   cap(ax,ay,kx,ky,6.6*b,5*b,pa);
   cap(kx,ky,anx,any,5*b,(CH.top==='gi'?5.8:3.9)*b,pa);
@@ -239,8 +244,9 @@ function torso(hx,hy,cx,cy,Hx,Hy){
  if(T==='hoodie'){cap(hx-2,hy-9,hx+8,hy-9,1.1,1.1,p.top2.f,false);px(cx+4,cy-3,1,6,p.top2.f[1])}
  if(T==='ninja')cap(cx-8,cy-3,hx+8,hy-6,1.9,1.9,p.top2.f);
  if(T==='gi'){cap(hx-9*b,hy-6,hx+9*b,hy-5,2.6,2.6,p.belt.f);cap(hx+5,hy-5,hx+8,hy+5,1.6,1.3,p.belt.f);cap(hx+6,hy-5,hx+11,hy+4,1.5,1.2,p.belt.f)}
- else cap(hx-9*b,hy-5,hx+9*b,hy-5,2.2,2.2,p.pants.b);
+ else cap(hx-9*b,hy-5,hx+9*b,hy-5,2.2,2.2,CH.belt?p.belt.f:p.pants.b);
  cap(cx+1,cy-2,Hx-1,Hy+5,3.6*b,3.4*b,T==='ninja'?p.top.f:p.skin.f);
+ if(CH.chain){const ch=p.chain.f[1];px(cx-1,cy-4,2,1,ch);px(cx+1,cy-3,2,1,ch);px(cx+3,cy-2,3,1,ch);px(cx+6,cy-3,1,1,ch)}
 }
 function backHair(Hx,Hy,anim){
  const s=CH._p.hair.f;
@@ -265,6 +271,7 @@ function head(Hx,Hy,hurt,anim){
    case'long':cap(Hx-3.5,Hy-4.5,Hx-1,Hy-5,7.6,7.6,s);cap(Hx+2,Hy-6.5,Hx+6.5,Hy-3,2.6,1.2,s);break;
    case'ponytail':cap(Hx-3.2,Hy-4.6,Hx-.5,Hy-5.4,7.2,7.2,s);break;
    case'mohawk':cap(Hx-9,Hy-6,Hx+3,Hy-9.5,3.6,3,s);cap(Hx-7,Hy-8,Hx-10,Hy-15,2.6,1,s);cap(Hx-3,Hy-9,Hx-4,Hy-17,2.6,1,s);cap(Hx+1,Hy-9,Hx+2,Hy-16,2.6,1,s);break;
+   case'riccio':for(const[tx,ty,r]of[[-10,-3,4.4],[-9,-8,4.6],[-5,-11.5,4.8],[0,-12,4.6],[4.5,-10,4.2],[7.5,-6.5,3.4],[-11,2.5,3.8],[-8,5,3],[-3,-7,4.6],[2,-7.5,4]])cap(Hx+tx,Hy+ty,Hx+tx,Hy+ty,r,r,s);for(const[tx,ty]of[[-9,-9],[-4,-13],[1,-11],[5,-9],[-11,-2],[-6,-6],[3,-14]])px(Hx+tx,Hy+ty,2,1,p.hairD);break;
    case'curly':for(const[tx,ty]of[[-9,-6],[-6,-7],[-2,-9],[3,-8.5],[-8.5,-1.5],[-7,3],[6,-5.5]])cap(Hx+tx,Hy+ty,Hx+tx,Hy+ty,3.8,3.8,s);break;
   }
   px(Hx+2.4,Hy-3.8,4,1,CH.hs==='bald'?p.skinD:p.hairD);
@@ -560,7 +567,7 @@ function pop(x,y,s,col){pops.push({x,y,s,col,t:0})}
 function damage(o,src,a,dir,isProj){
  if(o.st==='ko'||o.st==='down'||o.st==='rise'||rs!=='fight')return;
  const free=o.st==='idle'||o.st==='walk'||o.st==='crouch';
- const sy=GY(o.z)-o.h-(o.st==='crouch'?65:92);
+ const sy=GY(o.z)-o.h-(o.st==='crouch'?65:src.ch._sh&&src.ch._sh.ok&&a===ATK.kick&&src.h===0?58:92);
  let dmg=a.dmg*src.ch.pow;
  if(o.blk&&free&&o.h===0){
   const chip=isProj?Math.round(dmg*.2):0;
@@ -929,7 +936,28 @@ function drawStage(dim){
  if(dim){c.fillStyle=`rgba(10,5,12,${dim})`;c.fillRect(-OXV,0,VW,H)}
 }
 function shadow(x,gy,w){c.fillStyle='rgba(20,10,20,.38)';w=Math.round(w);x=Math.round(x);gy=Math.round(gy);c.fillRect(x-w/2,gy-1,w,3);c.fillRect(x-w/2+4,gy-2,w-8,5)}
-function figure(ch,x,y,face,st,anim){renderFighter(ch,menuPose(st,anim),false,anim,false);shadow(x,y,36);blit(x,y,face)}
+function figure(ch,x,y,face,st,anim){if(ch._sh&&ch._sh.ok){shadow(x,y,36);drawReal(ch,st==='win'?'win':['i0','i1','i2','i3','i2','i1'][(anim>>4)%6],x,y-(st==='win'?Math.abs(Math.sin(anim*.12))*3:(Math.sin(anim*.11)+1)),face,false);return}renderFighter(ch,menuPose(st,anim),false,anim,false);shadow(x,y,36);blit(x,y,face)}
+/* ===== lottatori "veri": sprite fotorealistici dai video degli amici ===== */
+const RF={i0:0,i1:1,i2:2,i3:3,p0:4,p1:5,p2:6,k0:7,k1:8,k2:9,c0:10,c1:11,j0:12,j1:13,j2:14,win:15,hit:16,ko:17,idle:1,crouch:11,punch:5},RFW=230,RFH=190,RAX=80,RAY=182;
+for(const ch of ROSTER)if(ch.sheet){const im=new Image();ch._sh=im;im.onload=()=>{im.ok=1;const w=document.createElement('canvas');w.width=im.width;w.height=im.height;const g=w.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w.width,w.height);ch._shW=w};im.src=ch.sheet}
+function drawReal(ch,fr,x,y,face,flash){const i=RF[fr]||0,src=flash&&ch._shW?ch._shW:ch._sh;c.save();c.translate(Math.round(x),Math.round(y));c.scale(face,1);c.drawImage(src,i*RFW,0,RFW,RFH,-RAX,-RAY,RFW,RFH);c.restore()}
+function realFrame(f){
+ const s=f.st,a=f.atk,idl=['i0','i1','i2','i3','i2','i1'];
+ if(s==='ko'||s==='down')return[f.h>0?'hit':'ko',0,0];
+ if(s==='rise')return[f.t>8?'c1':'c0',0,0];
+ if(s==='hit')return['hit',0,0];
+ if(s==='blockstun')return['i1',-3,0];
+ if(s==='win')return['win',0,-Math.abs(Math.sin(f.anim*.12))*3];
+ if(s==='crouch')return['c1',0,0];
+ if(s==='jump')return[f.vh>2?'j0':f.vh>-2?'j1':'j2',0,0];
+ if(s==='atk'&&a){
+  if(f.atkn==='punch'){const e=a.st+a.ac+9;return f.t<a.st-1?['p0',-2,0]:f.t<e-4?['p1',2,0]:f.t<e?['p2',1,0]:['p0',0,0]}
+  if(f.atkn==='kick'){if(f.h>0)return['k1',0,-12];const e=a.st+a.ac+11;return f.t<a.st?['k0',-2,0]:f.t<e?['k1',0,0]:['k2',0,0]}
+  return f.t<a.st-2?['c0',-3,0]:['p1',4,0];
+ }
+ if(s==='walk')return[idl[(f.anim>>3)%6],0,-Math.abs(Math.sin(f.anim*.22))*3];
+ return[idl[(f.anim>>4)%6],0,0];
+}
 
 function drawTitle(){
  drawStage(.4);
@@ -1065,7 +1093,7 @@ function drawProj(p){
 }
 function smear(f){
  if(f.st!=='atk'||!f.atk||f.atk.proj||f.t<f.atk.st-1||f.t>f.atk.st+f.atk.ac+1)return;
- const kick=f.atkn==='kick',px0=f.pose[kick?16:8]*SB,py0=f.pose[kick?17:9]*SB,X=f.x+f.face*px0,Y=GY(f.z)-f.h+py0;
+ const kick=f.atkn==='kick',real=f.ch._sh&&f.ch._sh.ok,px0=real?(kick?66:72):f.pose[kick?16:8]*SB,py0=real?(kick?-50:-135):f.pose[kick?17:9]*SB,X=f.x+f.face*px0,Y=GY(f.z)-f.h+py0;
  for(let i=1;i<=5;i++){c.globalAlpha=.42-i*.07;c.fillStyle=i<3?'#ffffff':'#ffe9a8';const w=kick?12:10,h=kick?9-i:7-i*.8;c.fillRect(Math.round(X-f.face*i*8-w/2),Math.round(Y-h/2+(kick?i*1.5:0)),w,Math.max(2,Math.round(h)))}
  c.globalAlpha=1;
 }
@@ -1073,7 +1101,7 @@ function drawFight(){
  c.save();if(shake>0)c.translate(Math.round((Math.random()*2-1)*shake),Math.round((Math.random()*2-1)*shake));
  drawStage(G.cut?.55:0);
  for(const f of F)shadow(f.x,GY(f.z),Math.max(16,46-f.h/3));
- const L=[...F.map(f=>({z:f.z+(f.st==='atk'?.002:0),d:()=>{renderFighter(f.ch,f.pose,f.flash>6,f.anim,f.st==='hit'||f.st==='ko');blit(f.x+(f.jit>0&&G.stop>0?(G.t%4<2?2:-2):0),GY(f.z)-f.h,f.face)}})),...proj.map(p=>({z:p.z+.01,d:()=>drawProj(p)}))];
+ const L=[...F.map(f=>({z:f.z+(f.st==='atk'?.002:0),d:()=>{const jx=f.jit>0&&G.stop>0?(G.t%4<2?2:-2):0;if(f.ch._sh&&f.ch._sh.ok){const[fr,dx,dy]=realFrame(f);drawReal(f.ch,fr,f.x+jx+dx*f.face,GY(f.z)-f.h+dy,f.face,f.flash>6);return}renderFighter(f.ch,f.pose,f.flash>6,f.anim,f.st==='hit'||f.st==='ko');blit(f.x+jx,GY(f.z)-f.h,f.face)}})),...proj.map(p=>({z:p.z+.01,d:()=>drawProj(p)}))];
  L.sort((a,b)=>a.z-b.z).forEach(i=>i.d());
  for(const f of F)smear(f);
  for(const e of fx){ // esplosione di scintille a raggi
@@ -1163,7 +1191,7 @@ function draw(){
  syncUI();
 }
 
-if(/[?&]debug/.test(location.search))window.__dbg={G,get F(){return F},ko:w=>{F[w^1].hp=0;endRound(w,'K.O.')},wins:(a,b)=>{wins=[a,b]}};
+if(/[?&]debug/.test(location.search))window.__dbg={G,get F(){return F},ko:w=>{F[w^1].hp=0;endRound(w,'K.O.')},wins:(a,b)=>{wins=[a,b]},R:{ROSTER,renderFighter,IDLE,PUNCH,KICK,HITH,spr,startFight}};
 let last=performance.now(),acc=0;
 function loop(now){{const vv=window.visualViewport,iw=Math.round(vv?vv.width:innerWidth),ih=Math.round(vv?vv.height:innerHeight);if(iw!==FIT_W||ih!==FIT_H)fit()}acc+=Math.min(100,now-last);last=now;let n=0;while(acc>=1000/60&&n<4){step();acc-=1000/60;n++}if(n===4)acc=0;draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
