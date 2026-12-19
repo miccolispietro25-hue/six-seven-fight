@@ -430,7 +430,7 @@ const bg=document.createElement('canvas');bg.width=640;bg.height=H;
  for(let i=0;i<140;i++){const x=rnd()*W*.7,y=192+rnd()*76;P(x,y,2,1,rnd()<.5?'#f2b3c8':'#e48fb0')}
 }
 // sfondi selezionabili: il primo è quello predefinito
-const STAGES=[{name:'PIAZZA ZARA',src:'stage_zara.png'},{name:'DAARJELING',src:'stage_darj.png'},{name:'SFONDO GENERALE',cv:bg,petals:1}];
+const STAGES=[{name:'PIAZZA ZARA',src:'stage_zara.png'},{name:'DAARJELING',src:'stage_darj.png'},{name:'MILANO',src:'stage_milano.png'},{name:'ROMA',src:'stage_roma.png'},{name:'BARI',src:'stage_bari.png'},{name:'CHIETI SCALO',src:'stage_chieti.png'},{name:'LECCE',src:'stage_lecce.png'},{name:'SFONDO GENERALE',cv:bg,petals:1}];
 for(const st of STAGES)if(st.src){const im=new Image();im.onload=()=>{st.cv=im};im.src=st.src}
 const stageNow=()=>STAGES[OPT.stage|0]||STAGES[0];
 const petals=Array.from({length:40},()=>({x:Math.random()*640-80,y:Math.random()*H,v:.25+Math.random()*.4,p:Math.random()*6}));
@@ -1487,7 +1487,7 @@ function draw(){
  syncUI();
 }
 
-if(/[?&]debug/.test(location.search))window.__dbg={G,get F(){return F},get rs(){return rs},clash:()=>G.clash,forceClash:()=>{const e=[0,1].map(s=>({x:F[s].x+F[s].face*30,z:F[s].z}));G.clash={t:0,p:0,m:[0,0],ex:[e[0].x,e[1].x],z:0,w:-2,te:0};F.forEach(f=>{f.st='atk';f.atkn='special';f.atk=spAtk(f.ch);f.t=f.ch.rush?30:20})},ko:w=>{F[w^1].hp=0;endRound(w,'K.O.')},wins:(a,b)=>{wins=[a,b]},R:{ROSTER,renderFighter,IDLE,PUNCH,KICK,HITH,spr,startFight,ATK,get wins(){return wins}}};
+if(/[?&]debug/.test(location.search))window.__dbg={G,OPT,get F(){return F},get rs(){return rs},clash:()=>G.clash,forceClash:()=>{const e=[0,1].map(s=>({x:F[s].x+F[s].face*30,z:F[s].z}));G.clash={t:0,p:0,m:[0,0],ex:[e[0].x,e[1].x],z:0,w:-2,te:0};F.forEach(f=>{f.st='atk';f.atkn='special';f.atk=spAtk(f.ch);f.t=f.ch.rush?30:20})},ko:w=>{F[w^1].hp=0;endRound(w,'K.O.')},wins:(a,b)=>{wins=[a,b]},R:{ROSTER,renderFighter,IDLE,PUNCH,KICK,HITH,spr,startFight,ATK,get wins(){return wins}}};
 let last=performance.now(),acc=0;
 function loop(now){{const vv=window.visualViewport,iw=Math.round(vv?vv.width:innerWidth),ih=Math.round(vv?vv.height:innerHeight);if(iw!==FIT_W||ih!==FIT_H)fit()}acc+=Math.min(100,now-last);last=now;let n=0;while(acc>=1000/60&&n<4){step();acc-=1000/60;n++}if(n===4)acc=0;draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
