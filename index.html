@@ -963,7 +963,8 @@ for(const ch of ROSTER)if(ch.sheet){ch.rf=mkRF(ch.grp||[]);ch.aW=mkAn(ch.anW);ch
 const playA=(pre,A,t)=>animF(pre,A.seq,t,A.fps,A.loop);
 const animF=(pre,seq,t,fps,loopFrom)=>{let k=Math.floor(t*fps/60);if(k>=seq.length)k=loopFrom==null?seq.length-1:loopFrom+(k-seq.length)%(seq.length-loopFrom);return pre+seq[k]};
 for(const ch of ROSTER)if(ch.sheet){const im=new Image();ch._sh=im;im.onload=()=>{im.ok=1;const w=document.createElement('canvas');w.width=im.width;w.height=im.height;const g=w.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,w.width,w.height);ch._shW=w;const au=document.createElement('canvas');au.width=im.width;au.height=im.height;const q=au.getContext('2d');q.drawImage(im,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#ffc23a';q.fillRect(0,0,au.width,au.height);ch._shA=au};im.src=ch.sheet}
-function drawReal(ch,fr,x,y,face,flash,aura){const i=ch.rf[fr]||0,src=aura?ch._shA:flash&&ch._shW?ch._shW:ch._sh;c.save();c.translate(Math.round(x),Math.round(y));c.scale(face,1);c.drawImage(src,(i%RCOL)*RFW,(i/RCOL|0)*RFH,RFW,RFH,-RAX,-RAY,RFW,RFH);c.restore()}
+function drawReal(ch,fr,x,y,face,flash,aura){if(fr==='rw'||/^[mrs]\d/.test(fr))face=1; // pose frontali: mai specchiate (scritte e tatuaggi giusti)
+ const i=ch.rf[fr]||0,src=aura?ch._shA:flash&&ch._shW?ch._shW:ch._sh;c.save();c.translate(Math.round(x),Math.round(y));c.scale(face,1);c.drawImage(src,(i%RCOL)*RFW,(i/RCOL|0)*RFH,RFW,RFH,-RAX,-RAY,RFW,RFH);c.restore()}
 /* manubrio da 67 kg in pixel art */
 function dumbbell(x,y,sz,rot){c.save();c.translate(Math.round(x),Math.round(y));c.rotate(rot||0);const k=sz;
  c.fillStyle='#1a1a20';c.fillRect(-13*k,-1.5*k,26*k,3*k);c.fillStyle='#c9ced8';c.fillRect(-12*k,-1*k,24*k,2*k);
