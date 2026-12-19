@@ -8,13 +8,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rissa">
+<meta name="apple-mobile-web-app-title" content="Six Seven">
 <meta name="theme-color" content="#1d1b2b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#050307">
-<title>Rissa tra amici</title>
+<title>Six Seven Fight</title>
 <meta name="claude:search" content="Un picchiaduro uno contro uno in stile arcade anni '90 con pixel art a 16 bit, pensato soprattutto per il telefono in orizzontale ma giocabile anche da computer. Si combatte nel cortile di un tempio giapponese al tramonto scegliendo tra sei lottatori, contro la CPU, in due sullo stesso dispositivo oppure su due dispositivi collegati con un codice stanza. Ci sono pugni, calci, parata, passo laterale pseudo-3D, combo, una barra super a cinque tacche e comandi touch con joystick e pulsanti rotondi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -824,7 +824,7 @@ function netStep(km){
 const $=id=>document.getElementById(id);
 $('copy').addEventListener('click',async()=>{
  const code=NET.code,link=SITE+'#r-'+code.toLowerCase();
- const text='Sfidami a Rissa tra amici! Apri '+link+' (oppure ENTRA IN STANZA e scrivi '+code+')';
+ const text='Sfidami a Six Seven Fight! Apri '+link+' (oppure ENTRA IN STANZA e scrivi '+code+')';
  try{await navigator.clipboard.writeText(text);$('copied').textContent='COPIATO! INCOLLALO NEL GRUPPO'}
  catch(e){$('copied').textContent=link}
 });
@@ -1111,13 +1111,13 @@ function realFrame(f){
 
 function drawTitle(){
  drawStage(.4);
- gold('RISSA',W/2,14,40);txt('TRA AMICI',W/2,62,16,'#fff','center');
+ gold('SIX SEVEN',W/2,12,38);gold('FIGHT',W/2,54,24);
  const n=(G.t/220|0)%6;
  figure(ROSTER[n],56,258,1,'idle',G.t);figure(ROSTER[(n+3)%6],424,258,-1,'idle',G.t+20);
  if(!G.credit){
   if((G.t>>5)%2)gold('INSERT COIN',W/2,122,24);
   txt(TOUCH?'TOCCA LO SCHERMO':'PREMI UN TASTO',W/2,164,8,'#f6e9dc','center');
-  txt('\u00a9 1996 RISSA TRA AMICI',W/2,212,8,'#b8a8a0','center');
+  txt('\u00a9 1996 SIX SEVEN FIGHT',W/2,212,8,'#b8a8a0','center');
  }else TITLE.forEach((s,i)=>{
   const y=MY+i*(MH+MS),sel=G.menu===i;
   rrect(MX+.5,y+.5,MW,MH,9,sel?'#ffd23f':'rgba(14,8,12,.82)',sel?'#fff3a8':'rgba(200,160,64,.6)');
