@@ -1,0 +1,22 @@
+/* Six Seven Fight: modalità offline.
+   Prima prova internet (così gli aggiornamenti arrivano subito), se non c'è usa la copia salvata sul telefono. */
+const V='ssf-v1';
+const ASSETS=['./','./index.html','./manifest.json','./peerjs.min.js','./arpan.png','./rico.png','./lion.png','./stage_zara.png','./stage_darj.png','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./audio/arpan_atk1.mp3','./audio/arpan_atk2.mp3','./audio/arpan_atk3.mp3','./audio/arpan_hurt1.mp3','./audio/arpan_hurt2.mp3','./audio/arpan_lose.mp3','./audio/arpan_sel.mp3','./audio/arpan_super.mp3','./audio/arpan_win.mp3','./audio/rico_atk1.mp3','./audio/rico_atk2.mp3','./audio/rico_atk3.mp3','./audio/rico_hurt1.mp3','./audio/rico_hurt2.mp3','./audio/rico_lose.mp3','./audio/rico_sel.mp3','./audio/rico_super.mp3'];
+const FONT_CSS='https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
+self.addEventListener('install',e=>{e.waitUntil((async()=>{
+ const c=await caches.open(V);await c.addAll(ASSETS);
+ try{const r=await fetch(FONT_CSS,{mode:'cors'});if(r.ok){await c.put(FONT_CSS,r.clone());const css=await r.text();
+  for(const u of css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"]+/g)||[]){try{const f=await fetch(u,{mode:'cors'});if(f.ok)await c.put(u,f)}catch(_){}}}}catch(_){}
+ self.skipWaiting();
+})())});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==V)await caches.delete(k);await self.clients.claim()})())});
+self.addEventListener('fetch',e=>{
+ const r=e.request;if(r.method!=='GET')return;
+ const u=new URL(r.url),mine=u.origin===location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
+ if(!mine&&!font)return; // il gioco online su 2 telefoni passa da internet, non lo tocchiamo
+ e.respondWith((async()=>{
+  const c=await caches.open(V);
+  try{const net=await fetch(r);if(net&&net.ok)c.put(r,net.clone());return net}
+  catch(_){const hit=await c.match(r,{ignoreSearch:true})||(r.mode==='navigate'?await c.match('./index.html'):null);return hit||Response.error()}
+ })());
+});

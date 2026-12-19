@@ -1390,5 +1390,9 @@ if(K)K.innerHTML=svg(16,R(FAC,GF,0,0,1)+fit(FOOT,SK,16,10.4,8,-.2))+'<span class
 if(S)S.innerHTML=svg(14,R(OCT,DIM,0,0,1)+fit(STAR,{X:'#2c2836'},14,8,8),'g1')+svg(14,R(OCT,GOLD,0,0,1)+fit(STAR,{X:'#6a3a00'},14,8,8),'g2')+'<span class="gl">SUPER</span>';
 })();
 </script>
+<script>
+/* modalità offline: il telefono si salva il gioco (solo sul sito vero) */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
 </body>
 </html>
