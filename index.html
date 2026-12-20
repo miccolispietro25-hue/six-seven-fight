@@ -809,12 +809,14 @@ function voice(ch,kind){
   const major=kind==='sel'||kind==='lose'||kind==='win'||kind==='super',vp=ch.vp||{};
   const gap=(kind==='atk'?vp.atkGap||1300:kind==='hurt'?vp.hurtGap||900:0),key=ch.name+kind;if(now-(VT[key]||0)<gap)return;
   // ognuno parla per conto suo: chi colpisce e chi viene colpito non si zittiscono a vicenda
-  if(!major){if(now<VMAJ||now<(VBY[ch.name]||0))return;const p=kind==='atk'?(vp.atk??.55):kind==='hurt'?(vp.hurt??1):1;if(Math.random()>=p)return}
-  VT[key]=now;VBY[ch.name]=now+(major?1500:650);
+  if(!major){
+   if(ch.vp){if(now<VMAJ||now<(VBY[ch.name]||0))return;const p=kind==='atk'?vp.atk:kind==='hurt'?vp.hurt:1;if(Math.random()>=p)return} // regole proprie (Iacopo)
+   else{if(now<VBUSY)return;if(kind==='atk'&&Math.random()<.45)return}} // regole di sempre (Rico, Arpan)
+  VT[key]=now;if(kind==='hurt'&&!ch.vp)VT[ch.name+'atk']=now;VBY[ch.name]=now+(major?1500:650);VBUSY=now+(major?1500:650);
   if(major){for(const x of VCUR)try{x.stop()}catch(e){}VCUR=[];VMAJ=now+1500}
   const u=L[Math.random()*L.length|0];
   vbuf(u).then(b=>{if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=kind==='atk'?1:1.15;s.buffer=b;s.connect(g).connect(AC.destination);s.start();
-   const end=performance.now()+b.duration*1000;VBY[ch.name]=Math.max(VBY[ch.name]||0,end-(major?0:120));if(major)VMAJ=end;else{VCUR.push(s);s.onended=()=>{VCUR=VCUR.filter(x=>x!==s)}}});return}
+   const end=performance.now()+b.duration*1000;VBY[ch.name]=Math.max(VBY[ch.name]||0,end-(major?0:120));VBUSY=Math.max(VBUSY,end-(major?0:120));if(major)VMAJ=end;else{VCUR.push(s);s.onended=()=>{VCUR=VCUR.filter(x=>x!==s)}}});return}
  const src=kind==='super'?ch.vSuper:kind==='hit'?ch.vHit:null;if(!src)return;
  if(kind==='hit'&&(now-lastVoice<900||now<VBUSY))return;lastVoice=now;
  try{const key=ch.name+kind;const a=VO[key]||(VO[key]=new Audio(src));a.currentTime=0;a.play().catch(()=>{})}catch(e){}
@@ -831,7 +833,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-20h';
+const BUILD='ssf-2026-12-20i';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
