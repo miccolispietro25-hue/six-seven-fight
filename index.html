@@ -802,19 +802,19 @@ const VO={},VB={},VT={};let lastVoice=0;
 function vbuf(u){if(VB[u])return VB[u];VB[u]=fetch(u).then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej))).catch(()=>null);return VB[u]}
 // voci: niente caos. Le voci "grandi" (selezione, super, round perso, vittoria) zittiscono le altre;
 // quelle di combattimento (colpi, colpito) partono solo se nessuno sta già parlando, e non a ogni colpo.
-let VBUSY=0,VCUR=[];
+let VBUSY=0,VMAJ=0,VCUR=[];
 function voice(ch,kind){
  const now=performance.now();
  if(ch.vox){const L=ch.vox[kind];if(!L||!L.length||!AC)return;
   const major=kind==='sel'||kind==='lose'||kind==='win'||kind==='super';
   const gap={atk:1300,hurt:900}[kind]||0,key=ch.name+kind;if(now-(VT[key]||0)<gap)return;
-  if(!major){if(now<VBUSY)return;if(kind==='atk'&&Math.random()<.45)return}
+  if(!major){if(now<VBUSY){if(kind!=='hurt'||now<VMAJ)return;for(const x of VCUR)try{x.stop()}catch(e){}VCUR=[]}if(kind==='atk'&&Math.random()<.45)return} // il lamento di chi viene colpito ha la precedenza sulla voce d'attacco
   VT[key]=now;if(kind==='hurt')VT[ch.name+'atk']=now;
   VBUSY=now+(major?1500:650);
   if(major){for(const x of VCUR)try{x.stop()}catch(e){}VCUR=[]}
   const u=L[Math.random()*L.length|0];
   vbuf(u).then(b=>{if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=kind==='atk'?1:1.15;s.buffer=b;s.connect(g).connect(AC.destination);s.start();
-   VBUSY=Math.max(VBUSY,performance.now()+b.duration*1000-(major?0:120));if(!major){VCUR.push(s);s.onended=()=>{VCUR=VCUR.filter(x=>x!==s)}}});return}
+   VBUSY=Math.max(VBUSY,performance.now()+b.duration*1000-(major?0:120));if(major)VMAJ=performance.now()+b.duration*1000;if(!major){VCUR.push(s);s.onended=()=>{VCUR=VCUR.filter(x=>x!==s)}}});return}
  const src=kind==='super'?ch.vSuper:kind==='hit'?ch.vHit:null;if(!src)return;
  if(kind==='hit'&&(now-lastVoice<900||now<VBUSY))return;lastVoice=now;
  try{const key=ch.name+kind;const a=VO[key]||(VO[key]=new Audio(src));a.currentTime=0;a.play().catch(()=>{})}catch(e){}
@@ -831,7 +831,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-20e';
+const BUILD='ssf-2026-12-20f';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
