@@ -831,7 +831,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-20f';
+const BUILD='ssf-2026-12-20g';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1100,7 +1100,7 @@ function step(){
  proj=proj.filter(p=>p.life>0&&p.x>-20&&p.x<W+20);
  const[a,b]=F;
  if(Math.abs(a.z-b.z)<.4&&Math.abs(a.h-b.h)<60){const d=b.x-a.x,m=60;if(Math.abs(d)<m){const s=d>0?1:d<0?-1:(a.side?-1:1),q=(m-Math.abs(d))/2;a.x-=q*s;b.x+=q*s}}
- for(const f of F){f.x=Math.max(32,Math.min(W-32,f.x));if(f.dh>f.hp)f.dh=Math.max(f.hp,f.dh-6);updPose(f)}
+ for(const f of F){f.x=Math.max(32,Math.min(W-32,f.x));if(f.st==='ko'||f.st==='down')keepOnScreen(f);if(f.dh>f.hp)f.dh=Math.max(f.hp,f.dh-6);updPose(f)}
  fx=fx.filter(e=>++e.t<14);
  if(shake>0)shake--;
 }
@@ -1160,6 +1160,13 @@ function superFX(f,fr,x,y,pre){
 }
 /* PUGNO DEL LEONE: criniera di fuoco + aura, e leone di fuoco in pixel art */
 function flame(x,y,h,w,t,i){const fl=Math.sin(t*.7+i*2.1)*.25+1,H=h*fl,sw=Math.sin(t*.45+i*1.3)*w*.35;const L=[['#ff3d10',1],['#ff8a20',.66],['#ffe066',.34]];for(const[col,k]of L){c.fillStyle=col;c.beginPath();c.moveTo(x-w*k/2,y);c.quadraticCurveTo(x-w*k*.55,y-H*k*.55,x+sw*k,y-H*(.35+.65*k));c.quadraticCurveTo(x+w*k*.55,y-H*k*.55,x+w*k/2,y);c.closePath();c.fill()}}
+// larghezza delle pose a terra (KO, caduta): serve a non farle tagliare dai bordi dello schermo
+for(const ch of ROSTER)if(ch._sh)ch._sh.addEventListener('load',()=>{try{const im=ch._sh,w=document.createElement('canvas');w.width=RFW;w.height=RFH;const g=w.getContext('2d');ch._ext={};
+ for(const fr of['ko','h2']){const i=ch.rf[fr];if(i==null)continue;g.clearRect(0,0,RFW,RFH);g.drawImage(im,(i%RCOL)*RFW,(i/RCOL|0)*RFH,RFW,RFH,0,0,RFW,RFH);const d=g.getImageData(0,0,RFW,RFH).data;let lo=RFW,hi=-1;
+  for(let x=0;x<RFW;x++)for(let y=0;y<RFH;y++)if(d[(y*RFW+x)*4+3]>40){if(x<lo)lo=x;if(x>hi)hi=x;break}
+  if(hi>=0)ch._ext[fr]=[lo-RAX,hi-RAX]}}catch(e){}});
+function keepOnScreen(f){const e=f.ch._ext&&f.ch._ext[f.h>0?'h2':'ko'];if(!e)return;const l=f.face>0?e[0]:-e[1],r=f.face>0?e[1]:-e[0];
+ if(f.x+l<3)f.x=3-l;else if(f.x+r>W-3)f.x=W-3-r}
 const LIONIMG=new Image();LIONIMG.onload=()=>LIONIMG.ok=1;LIONIMG.src='lion.png';
 // fuoco "vero": particelle luminose che salgono e si spengono (stesso stile delle fiamme del leone)
 let FIREP=[],FB=null;
@@ -1467,7 +1474,7 @@ function clashFX(C){
  for(let s=0;s<2;s++){const f=F[s],d=C.ex[s]<ox?1:-1,lose=C.w>=0&&C.w!==s,fade=lose?1-end:1;if(fade<=0)continue;
   c.save();c.globalAlpha=fade;
   if(f.ch.lion){const sh=Math.sin(t*1.7)*2;drawLion(ox-d*(R+42)+sh,y+86,d,t,.6,1)}
-  if(f.ch.beast&&SNK.h.ok){const sh=Math.sin(t*1.7)*2,im=SNK.h,sc=.42;c.save();c.translate(ox-d*(R+8)+sh,y);c.scale(-d,1);c.drawImage(im,0,0,im.width,im.height,-im.width*sc,-46.5*sc,im.width*sc,im.height*sc);c.restore()}
+  if(f.ch.beast&&SNK.h.ok){const sh=Math.sin(t*1.7)*2,im=SNK.h,sc=.42;c.save();c.translate(ox-d*(R+8)+sh,y);c.scale(d,1);c.drawImage(im,0,0,im.width,im.height,-im.width*sc,-46.5*sc,im.width*sc,im.height*sc);c.restore()}
   else if(f.ch.rush){const sh=Math.sin(t*2.1)*1.5;dumbbell(ox-d*(R+14),y+sh,1.6,Math.sin(t*.9)*.12)}
   c.restore()}
  // nucleo
