@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23n';
+const BUILD='ssf-2026-12-23o';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1089,7 +1089,7 @@ const DBANT={
  'MONACO CUOCO':[['RICO','Mangia per dieci. Pietro, è lui. Al cento per cento è lui.'],['PIETRO','Il primo re della storia con la ciotola sempre piena.']],
  'AUTISTA DI JEEP':[['RICO','Dodici persone e una capra in una jeep. Quasi come la Panda di tuo zio a Ferragosto.'],['PIETRO','Ue, la Panda di mio zio è un monumento. Come Arpan, a quanto pare.']],
  'MAESTRA DI SCUOLA':[['RICO','Il tema sul Monaco Leone... Pietro, Arpan non ha mai scritto un tema in vita sua.'],['PIETRO','E mo i temi li scrivono su di lui. La vita è strana, Ri.']],
- 'RAGAZZO DEL CHAI':[['PIETRO','Datemi un tetto e un tè e l\'hanno fatto re? E io che vado a lavorare a fare?'],['RICO','Pietro, mo restiamo qua pure noi: tu fai il Monaco Delfino, io il Monaco Pancetta.']],
+ 'RAGAZZO DEL CHAI':[['PIETRO','Datemi un tetto e un tè e l\'hanno fatto re? E io che vado a lavorare a fare?'],['RICO','Pietro, mo restiamo qua pure noi: io faccio il monaco capocchia e tu il monaco pancetta']],
  'MONACO GUARDIA':[['RICO','(sussurrando) Arpan.'],['PIETRO','Ri!'],['RICO','Che è? L\'ho sussurrato poco.']],
  'COPPIA IN LUNA DI MIELE':[['RICO','Non guardarlo negli occhi... Pietro, quando lo troviamo tu guardi a lui e io guardo a terra.'],['PIETRO','Ri, è Arpan. Gli abbiamo fatto la doccia con la birra al suo compleanno.']],
  'SUONATORE DI FLAUTO':[['RICO','Non Disturbare. Bella canzone. Corta, però.'],['PIETRO','Come la pazienza di Arpan.']],
@@ -1135,7 +1135,7 @@ const PROV=[['PIETRO','Ma ce dic? Quidd jè nu cinese obeso, cumbà!'],['RICO','
  ['PIETRO','Monaco Leone? Quann s\'alzave d\'u divano facève nu rumore cum a na serranda.'],['RICO','Re d\'a montagne? Ma se s\'affanne a salì doje scale!']];
 const ANGRY=['COME OSI?! Il Sommo Leone non è obeso! È... maestoso!','Vergogna! Sciacquati la bocca con il tè sacro!','Fuori da Darjeeling, blasfemi! (si gira offeso)','Ritira subito quello che hai detto o chiamo i monaci!',
  '(diventa rosso) Il Leone non mangia. Il Leone si nutre di saggezza!','Un\'altra parola sul Sommo e ti tiro il chai bollente in faccia!','Cinese?! È INDIANO! E non è grasso, è pieno di energia divina!','Ma come vi permettete?! (sputa per terra) Stranieri ignoranti!'];
-const CALM=[['PIETRO','Ue ue, statt calm, stev pazzianne!'],['RICO','Uè, sciamanìnne, pazziave!'],['PIETRO','Vabbò, vabbò... ma u sapim tutt quant c\'è grass.'],['RICO','Tranquillo, frà. Re, re... iè \'nu re.'],['PIETRO','Cumbà, ce s\'ha pigghiat accussì? Era na battuta!'],['RICO','Mamma mì, ce permalose.']];
+const CALM=[['PIETRO','Ue ue, statt calm, stev pazzianne!'],['RICO','Uè, sciamanìnne, ste scherzav!'],['PIETRO','Vabbò, vabbò... ma u sapim tutt quant c\'è grass.'],['RICO','Tranquillo, frà. Re, re... iè \'nu re.'],['PIETRO','Cumbà, ce s\'ha pigghiat accussì? Era na battuta!'],['RICO','Mamma mì, ce permalose.']];
 const stProv=n=>{if(n.prov||Math.random()>.7)return [];n.prov=1;const r=Math.random()*PROV.length|0;return [PROV[r],[n.p.nm,ANGRY[Math.random()*ANGRY.length|0]],CALM[Math.random()*CALM.length|0]]};
 const AR_BANT=[[['RICO','Hai visto? Pure i vecchi si inchinano. Arpan, ma che gli hai fatto a questi?'],['ARPAN','Niente. Ho solo meditato. E ho mangiato tanto.']],
  [['PIETRO','Arpan, ma qua ti trattano come u Papa.'],['ARPAN','Cumbà, qua io sono di più del Papa.'],['RICO','Statt zitt, Monaco Leone de sta cippa.']],
@@ -1194,7 +1194,7 @@ function stSet(st,obj){SG.st=st;SG.obj=obj;SG.lost=0}
 function stTarget(){if(SG.c==='chiesa')return null;if(SG.c==='basilica')return SG.st==='b2'?SG.m.target:null;const s=SG.st,m=SG.m,N=id=>{const n=stNpc(id);return n?[n.x,n.y]:null};
  const it=()=>{let b=null,bd=1e9;for(const i of SG.items)if(!i.got){const d=Math.hypot(i.x-SG.x,i.y-SG.y);if(d<bd){bd=d;b=[i.x,i.y]}}return b};
  return {t0:m.target,t1:N('pescatore'),t2:it(),t3:N('pescatore'),b0:SG.found?N('rico'):null,b1:N('nonna'),b2:m.target,b3:N('nonna'),b4:N('rico'),
-  a0:N('info'),a1:N('info'),a2:N('cassa'),a3:N('guardia'),a4:SG.crossed?m.target:[746,428],
+  a0:N('info'),a1:N('info'),a2:N('cassa'),a25:[548,200],a3:N('guardia'),a4:SG.crossed?m.target:[746,428],
   d0:null,d1:N('guard'),d2:N('te'),d3:it(),d4:N('te'),d5:N('guard'),d6:N('arpan'),d7:null,d8:N('arati'),d10:N('padre'),t9:m.alhambra}[s]||null}
 // chi ha una missione (punto esclamativo)
 function stQuest(){return {t1:'pescatore',t3:'pescatore',b1:'nonna',b3:'nonna',b4:'rico',a1:'info',a2:'cassa',a3:'guardia',d1:'guard',d2:'te',d4:'te',d5:'guard',d6:'arpan',d8:'arati',d10:'padre'}[SG.st]||(SG.found&&SG.st==='b0'?'rico':null)}
@@ -1232,11 +1232,12 @@ function stEvent(k,npc){
   SG.sadhu=1;stDlg([SAY(MI,'Namaste! Kya aap log yatri hain?'),SAY(R,"c'ha ditt?"),SAY(P,'Boh cumba quist è malat'),SAY(P,'Conosci Arpan visto che sei indiano?'),SAY(MI,'Arpan?!'),SAY(MI,"The High King Lion Monk, i've never seen him in my life, is my idol! my everything!!!"),SAY(R,'Ma ci prende per il culo?'),SAY(P,'Vabbo Ri, sciamn ca quist ste proprj mbriac.'),SAY(P,'Ciao bello pigghjt a ngul.'),SAY(MI,'Alvida! Mahaan Arpan ko mera pranaam kehna!')],null,npc);return}
  if(k==='cassa'){const BI='BIGLIETTAIO';
   if(SG.st==='a0'||SG.st==='a1'){stDlg([SAY(BI,'Prima chiedete all\'INFO quale volo vi serve, ragazzi. Quello arancione.')],()=>{if(SG.st==='a0')stSet('a1','Vai al banco INFO')},npc);return}
-  if(SG.st==='a2'){stDlg([SAY(BI,'Due biglietti per Darjeeling? Documenti, prego.'),SAY(P,'Ecco la mia carta d\'identità.'),SAY(R,'Ed ecco la mia tessera della palestra.'),SAY(BI,'...'),SAY(R,'Scherzavo! Ecco la carta d\'identità vera.'),SAY(BI,'Perfetto. Due biglietti per Darjeeling, gate A3. Buon viaggio!')],()=>stSet('a3','Passa i controlli ai tornelli'),npc);return}
+  if(SG.st==='a2'){stDlg([SAY(BI,'Due biglietti per Darjeeling? Documenti, prego.'),SAY(P,'Ecco la mia carta d\'identità.'),SAY(R,'Ed ecco la mia tessera della palestra.'),SAY(BI,'...'),SAY(R,'Scherzavo! Ecco la carta d\'identità vera.'),SAY(BI,'Perfetto. Due biglietti per Darjeeling, gate A3. Buon viaggio!'),SAY(P,'Ri, ma a che ora parte l\'aereo?'),SAY(R,'E che ne so? Andiamo a vedere sul tabellone delle partenze, quello grande in fondo.')],()=>stSet('a25','Guarda l\'orario sul tabellone delle partenze'),npc);return}
   return stTalk(npc)}
  if(k==='guardia'){const SI='SICUREZZA';
   if(SG.st==='a3'){stDlg([SAY(SI,'Biglietti, prego.'),SAY(P,'Eccoli!'),SAY(SI,'Darjeeling, India. Tutto in regola.'),SAY(SI,'Passate dal tornello con la luce verde. Buon viaggio!')],()=>{SG.open=1;stSet('a4','Passa il tornello verde')},npc);return}
   if(SG.st==='a4'){stDlg([SAY(SI,'Il tornello verde, ragazzi. Quello lì.')],null,npc);return}
+  if(SG.st==='a25'){stDlg([SAY(SI,'Prima guardate a che ora parte il vostro volo. Il tabellone è lassù, in fondo.')],null,npc);return}
   if(SG.st<'a3'){stDlg([SAY(SI,'Senza biglietto non si passa, ragazzi. La biglietteria è a sinistra.')],null,npc);return}
   return stTalk(npc)}
  if(k==='gate'){stDlg([SAY(P,'Gate A3, Darjeeling. Ci siamo!'),SAY(R,'Io mi prendo il finestrino. Tu prendi le noccioline.'),SAY(P,'India, arriviamo!')],()=>stTravel('world',[16.76,41.14],[88.32,26.68],'BARI','DARJEELING',3));return}
@@ -1448,6 +1449,7 @@ function storyStep(km,ent,esc,t){
   if(--n.t<=0){n.mv=Math.random()<.55;n.dir=Math.random()*4|0;n.t=40+Math.random()*120|0}
   if(n.mv){const v=DIRV[n.dir],nx=n.x+v[0]*.5,ny=n.y+v[1]*.5;if(Math.hypot(nx-n.hx,ny-n.hy)<70&&!stBlocked(n,nx,ny)){n.x=nx;n.y=ny;n.anim++}else{n.mv=0;n.t=20}}else n.anim=0}
  for(const n of SG.npcs)if(n.fixed&&!n.hidden&&Math.hypot(SG.x-n.x,SG.y-n.y)<90)n.dir=stFace(n,SG.x,SG.y);
+ if(SG.st==='a25'&&SG.c==='aero'&&SG.y<255&&SG.x>400&&SG.x<700){SG.dir=3;return stDlg([['RICO','L\'aereo per Darjeeling parte alle 11:30.'],['PIETRO','pizz so le 11 e un quart, namma muve subit'],['RICO','oh no!!'],['PIETRO',"ce je Ri, c'ha success?"],['RICO','mi sono dimentitato la creatina e le proteine a casa, come cazzo farò adesso a rimorchiare Roberta'],['PIETRO','cumba tu si proprj stuedc']],()=>stSet('a3','Passa i controlli ai tornelli'))}
  if(SG.st==='d10'){const a=stNpc('padre');if(a&&Math.hypot(a.x-SG.x,a.y-SG.y)<55){a.dir=stFace(a,SG.x,SG.y);return stEvent('padre',a)}}
  if(SG.st==='t9'&&SG.c==='taranto'&&Math.hypot(SG.m.alhambra[0]-SG.x,SG.m.alhambra[1]-SG.y)<34){SG.dir=3;return stEvent('alhambra')}
  if(SG.st==='d8'){const a=stNpc('arati');if(a&&Math.hypot(a.x-SG.x,a.y-SG.y)<60){a.dir=stFace(a,SG.x,SG.y);return stEvent('arati',a)}}
@@ -1528,6 +1530,9 @@ function drawStory(){
  // HUD
  txt('◀ MENU',X0+insL+6,6,8,'#f6e9dc');
  if(SG.banner>0){const a=Math.min(1,SG.banner/30);c.globalAlpha=a;rrect(W/2-130.5,46.5,260,22,6,'rgba(250,240,210,.96)','#78502c');txt(SGLOC[SG.c],W/2,54,8,'#50321e','center',null);if(SG.c!=='aero'&&!SG.out)txt('© OpenStreetMap contributors, Overture Maps Foundation',W/2,TOUCH?230:258,8,'rgba(255,255,255,.75)','center');c.globalAlpha=1}
+ if(SG.c==='aero'&&walking){const bw=150,bx=X0+VW-insR-bw-4.5,by=20.5,F=[['MILANO','10:40'],['DARJEELING','11:30'],['ROMA','11:50']];
+  rrect(bx,by,bw,52,4,'rgba(16,18,26,.9)','rgba(200,200,210,.8)');txt('PARTENZE',bx+bw/2,by+4,8,'#ffd23f','center',null);
+  F.forEach((r,i)=>{const col=i===1?'#ffd23f':'#e8e8ee';txt(r[0],bx+8,by+16+i*11,8,col,'left',null);txt(r[1],bx+bw-8,by+16+i*11,8,col,'right',null)})}
  if(SG.obj&&walking){const L=wrapT(SG.obj,20),ow=(c.font=FONT(8),Math.max(...L.map(l=>c.measureText(l).width)))+26;rrect(X0+insL+4.5,20.5,ow,L.length*11+8,4,'rgba(14,8,12,.82)','rgba(255,210,63,.75)');txt('>',X0+insL+10,25,8,'#ffd23f','left',null);L.forEach((l,i)=>txt(l,X0+insL+20,25+i*11,8,'#ffd23f','left',null))}
  if(TOUCH&&walking){
   const [hx,hy]=stJoyHome(),on=JOY.id!=null,bx=on?JOY.bx:hx,by=on?JOY.by:hy;
