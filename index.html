@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23r';
+const BUILD='ssf-2026-12-23s';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1354,7 +1354,9 @@ const stFree=(x,y)=>{const C=STY.col[SG.c];x|=0;y|=0;if(x<0||y<0||x>=C.w||y>=C.h
  return C.a[y*C.w+x]===1};
 const stFeet=(x,y)=>stFree(x-5,y)&&stFree(x+5,y)&&stFree(x,y-2)&&stFree(x-5,y-3)&&stFree(x+5,y-3);
 const DIRV=[[0,1],[-1,0],[1,0],[0,-1]];
-function stBlocked(o,x,y){if(!stFeet(x,y))return true;for(const n of [...SG.npcs,SG.pl]){if(!n||n===o||n.hidden)continue;const dx=n.x-x,dy=(n.y-y)*1.6;if(dx*dx+dy*dy<13*13)return true}return false}
+function stBlocked(o,x,y){const ox=o?o.x:x,oy=o?o.y:y;if(!stFeet(x,y)&&stFeet(ox,oy))return true;for(const n of [...SG.npcs,SG.pl]){if(!n||n===o||n.hidden)continue;const dx=n.x-x,dy=(n.y-y)*1.6,d2=dx*dx+dy*dy;if(d2<13*13){const ex=n.x-ox,ey=(n.y-oy)*1.6;if(d2<ex*ex+ey*ey+.01)return true}}return false}
+function stUnstick(){const o={x:SG.x,y:SG.y};for(let i=0;i<8;i++){const a=i*Math.PI/4;if(!stBlocked(o,SG.x+Math.cos(a)*3,SG.y+Math.sin(a)*3))return}
+ for(let r=4;r<160;r+=3)for(let i=0;i<24;i++){const a=i*Math.PI/12,x=SG.x+Math.cos(a)*r,y=SG.y+Math.sin(a)*r;if(stFeet(x,y)&&!SG.npcs.some(n=>!n.hidden&&Math.hypot(n.x-x,(n.y-y)*1.6)<18)){SG.x=x;SG.y=y;return}}}
 // tasti touch della storia (coordinate di gioco)
 const stJoyHome=()=>[-OXV+insL+62,H-60],stTalkBtn=()=>[-OXV+VW-insR-52,H-52];
 function stWalking(){return G.scene==='story'&&SG&&!SG.load&&!SG.cut&&!SG.dlg&&!SG.menu&&!SG.travel&&!SG.end}
@@ -1424,6 +1426,7 @@ function storyStep(km,ent,esc,t){
   const l=Math.max(1e-6,Math.hypot(dx,dy));const vx=dx/l*sp,vy=dy/l*sp,ox=SG.x,oy=SG.y;
   if(!stBlocked(SG.pl,SG.x+vx,SG.y))SG.x+=vx;if(!stBlocked(SG.pl,SG.x,SG.y+vy))SG.y+=vy;SG.anim++;
   if(SG.goal&&Math.hypot(SG.x-ox,SG.y-oy)<.3)SG.goal.stuck++;
+  if(Math.hypot(SG.x-ox,SG.y-oy)<.05){if((SG.stk=(SG.stk||0)+1)>45){SG.stk=0;stUnstick()}}else SG.stk=0;
  }else SG.anim=0;
  SG.pl={x:SG.x,y:SG.y};
  // Rico che ti segue
