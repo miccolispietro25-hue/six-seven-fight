@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-24a';
+const BUILD='ssf-2026-12-24b';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1291,8 +1291,8 @@ function stEvent(k,npc){
   if(SG.st==='d10'||SG.st==='d11')return stDlg([SAY(AR,'Trovate tuo padre, Arpan. E ditegli che la ciabatta è pronta.')],null,npc);
   if(SG.st!=='d8')return;SG.st='d9';SG.obj='';
   stDlg([SAY(AR,'...Arpan?'),SAY(A,'Mamma, guarda, sono tuo figlio. Non ci vediamo da tantissimo tempo.'),SAY(AR,'Arpan... figlio mio!')],()=>stHug(npc,()=>stDlg([
-   SAY(AR,'(lo abbraccia forte) Quanto sei cresciuto... e quanto sei ingrassato!'),SAY(A,'Mamma! È massa!'),SAY(R,'Pure lui con la massa. Qua siete tutti in massa.'),SAY(AR,'E tu chi sei, quello coi muscoli?'),SAY(R,'Bella pelle, signora!'),SAY(AR,'...'),SAY(P,'Signora, piacere, Pietro. Arpan stava a Taranto con noi.'),SAY(AR,'Grazie, ragazzi. Me l\'avete riportato.'),SAY(A,'Mamma... e papà? Dov\'è?'),SAY(AR,'Tuo padre... non lo vedo da tantissimi anni. È partito per lavoro e non è più tornato.'),SAY(AR,'Ma andate al Chowrasta, la piazza grande. Lì i vecchi giocano a carrom tutto il giorno e conoscono tutti. Lì lo conoscono di sicuro.'),SAY(A,'Andiamo. Mamma, torno presto. Stavolta davvero.')],
-   ()=>{stSet('d10','Cerca il padre di Arpan al Chowrasta');stParty()},npc)),npc);return}
+   SAY(AR,'(lo abbraccia forte) Quanto sei cresciuto... e quanto sei ingrassato!'),SAY(A,'Mamma! È massa!'),SAY(R,'Pure lui con la massa. Qua siete tutti in massa.'),SAY(AR,'E tu chi sei, quello coi muscoli?'),SAY(R,'Bella pelle, signora!'),SAY(AR,'...'),SAY(P,'Signora, piacere, Pietro. Arpan stava a Taranto con noi.'),SAY(AR,'Grazie, ragazzi. Me l\'avete riportato.'),SAY(A,'Mamma... e papà? Dov\'è?'),SAY(AR,'Tuo padre... non lo vedo da tantissimi anni. È partito per lavoro e non è più tornato.'),SAY(AR,'Ma andate giù per la Mall Road, fino alla casa grande col tetto rosso. Lì sotto i vecchi giocano a carrom tutto il giorno e conoscono tutti. Lì lo conoscono di sicuro.'),SAY(A,'Andiamo. Mamma, torno presto. Stavolta davvero.')],
+   ()=>{stSet('d10','Cerca il padre di Arpan in fondo alla Mall Road');stParty()},npc)),npc);return}
  if(k==='padre'){const PA='ARPANOVIC',SI='SIGNORE';
   if(SG.st==='d11')return stDlg([SAY(PA,'Vado da tua madre. Speriamo che abbia messo giù la ciabatta.')],null,npc);
   if(SG.st!=='d10')return;SG.st='d11';SG.obj='';
@@ -1328,7 +1328,7 @@ function stChoose(k){const M=SG.menu,n=M.n,p=n.p||{},nm=p.nm||'';SG.menu=null;SN
  const RJ=()=>SG.c==='darj'&&Math.random()<.55?[['RICO',RICO_DJ[Math.random()*RICO_DJ.length|0]]]:[];
  if(k==='day')return stDlg([[nm,p.day||'Sì, proprio bella!']].concat(RJ()),null,n);
  if(k==='tell'){const ls=p.tell||['...'];return stDlg([[nm,ls[n.li++%ls.length]]].concat(RJ()),null,n)}
- if(k==='who'&&(SG.st==='d10'||SG.st==='d11'))return stDlg([[nm,['Il padre del Sommo? Andate al Chowrasta, la piazza col palco: i vecchi lì sanno tutto. Anche quello che non dovrebbero.','Al Chowrasta c\'è un signore che gli somiglia tantissimo... stessa faccia, stessa panza. Strano, eh?','(si inchina) Il padre del Leone? Al Chowrasta, sicuro. C\'è uno che gioca a carrom e perde come il figlio.'][Math.random()*3|0]]],null,n);
+ if(k==='who'&&(SG.st==='d10'||SG.st==='d11'))return stDlg([[nm,['Il padre del Sommo? Scendete per la Mall Road fino alla casa grande col tetto rosso: i vecchi lì sanno tutto. Anche quello che non dovrebbero.','Vicino alla casa col tetto rosso, in fondo alla Mall Road, c\'è un signore che gli somiglia tantissimo... stessa faccia, stessa panza. Strano, eh?','(si inchina) Il padre del Leone? In fondo alla Mall Road, vicino alla casa grande col tetto rosso. C\'è uno che gioca a carrom e perde come il figlio.'][Math.random()*3|0]]],null,n);
  if(k==='who'&&SG.st==='d8')return stDlg([[nm,'Il giardino del tè? Quello con la capanna di legno e la signora con la ciabatta già in mano. Andate, vi aspetta.']],null,n);
  if(k==='who'&&SG.st==='d7'){
   let s,done=null;
