@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23p';
+const BUILD='ssf-2026-12-23q';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1525,7 +1525,7 @@ function drawStory(){
  const quest=stQuest();
  if(quest&&walking){const n=stNpc(quest);if(n&&!n.hidden){const bx=SX(n.x),by=SY(n.y)-62+Math.sin(G.t*.15)*2;rrect(bx-5.5,by-.5,11,14,3,'#ffd23f','#7a4a10');txt('!',bx,by+3,8,'#7a2a08','center',null)}}
  if(tg&&walking){const dx=tg[0]-SG.x,dy=tg[1]-SG.y,d=Math.hypot(dx,dy);
-  if(d>60&&SG.lost>LOSTT){const a=Math.atan2(dy,dx),px=SX(SG.x)+Math.cos(a)*30,py=SY(SG.y)-20+Math.sin(a)*24;c.save();c.translate(px,py);c.rotate(a);c.fillStyle='#ffd23f';c.strokeStyle='#5a3008';c.beginPath();c.moveTo(9,0);c.lineTo(-5,-6);c.lineTo(-2,0);c.lineTo(-5,6);c.closePath();c.fill();c.stroke();c.restore()}
+  if(d>60&&SG.lost>(SG.st==='d2'?420:LOSTT)){const a=Math.atan2(dy,dx),px=SX(SG.x)+Math.cos(a)*30,py=SY(SG.y)-20+Math.sin(a)*24;c.save();c.translate(px,py);c.rotate(a);c.fillStyle='#ffd23f';c.strokeStyle='#5a3008';c.beginPath();c.moveTo(9,0);c.lineTo(-5,-6);c.lineTo(-2,0);c.lineTo(-5,6);c.closePath();c.fill();c.stroke();c.restore()}
   if(SG.st==='t0'||SG.st==='b2'){const bx=SX(tg[0]),by=SY(tg[1])-24+Math.sin(G.t*.12)*2;c.fillStyle='#ffd23f';c.beginPath();c.moveTo(bx-5,by);c.lineTo(bx+5,by);c.lineTo(bx,by+6);c.fill()}}
  // HUD
  txt('◀ MENU',X0+insL+6,6,8,'#f6e9dc');
