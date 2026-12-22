@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23j';
+const BUILD='ssf-2026-12-23m';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1014,7 +1014,18 @@ const SGP={
   ['ragazzo','GIGI',"Oh! Ce vuè?","Bella, sì. Ma iì tènghe fame.","Rico? Iè 'u re d'a palestre, frà! Disce ca alze ducìende chile... ma iì nan ge crede.","Iì e Rico facìme 'a gare a ci mange cchiù panzerotte. Vince sembe iìdde.","Uagliò, fa cavede, pigghiate 'na peroni.",0],
   ['signora','SIGNORA LUCIA',"Uè, ce bell'uagnone!","Iè 'na bella sciurnate pe' stènne 'i panne.","Ci è? Rico? Iè 'u figghie d'a commare mè! Stè %D.","Ogni domeneche fazze 'u ragù da le sei d'a matine.","Le recchietèdde se fanne a mane, no a macchine!",1],
   ['nonno',"ZI' PEPPINO","Uagnò, ce ccose iè?","Bella, sì. Ma 'u Bare ha perse, quindi no.","Rico? Quidde ca disce sembe 'contrai, contrai'? Fasce rìte tutte quande.","Iì jucave a pallone 'nda chiazze, scalze.","Bare iè bbelle, ma nan u disce a nisciune.",0],
-  ['turista','VIAGGIATORE',"Hi! Sorry... ciao!","Molto bella! Molto caldo!","Rico? Everyone says: 'Ci è? Ci è?' I don't understand!","Domani prendo l'aereo da Bari. Viaggio lungo!","Tutti qui parlano con le mani. Mi piace!",0]],
+  ['turista','VIAGGIATORE',"Hi! Sorry... ciao!","Molto bella! Molto caldo!","Rico? Everyone says: 'Ci è? Ci è?' I don't understand!","Domani prendo l'aereo da Bari. Viaggio lungo!","Tutti qui parlano con le mani. Mi piace!",0],
+  ['ragazza','GIULIA',"Ciao! Ti sei perso?","Bella, perfetta per una corsetta sul lungomare.","Rico? Quello è un convinto del nulla. Si crede Arnold e poi si stanca a salire le scale. Comunque l'ho visto %D.","Ho fatto un post sulla focaccia, mille like.","Ho un'amica che è uscita con Rico. Le ha parlato due ore di proteine.",1],
+  ['ragazzo','MIMMO',"Uè fra, tutt a posto?","Bella sciurnate pe' fa 'u pette, frà!","Rico? Iè 'nu bestie, frà. Tène 'i bracce gruesse quande 'i cosce mie. Stè %D.","Iì e Rico facìme 'a scheda 'nzieme. Iìdde vince sembe.","Prima d'u allenamende, 'nu panzerotte. Pe' l'energhie.",1],
+  ['nonna_ba','NONNA ANGELA',"Uè, ce bell'uagnone sì!","Bella, sì, ma pigghiete 'na giacchette.","Rico? Quidde iè 'nu deficiende! Se fasce le fotografie a 'u specchie d'u bagne mie! A casa mè!","Iì a vind'anne purtave l'acque d'a fundane sop'a cape. Atre ca palestre.","Mangiate, ca site tutte sicche.",0],
+  ['nonno','NONNO TONINO',"Uè uagnò, ce ccose?","Bbone, bbone. Sciurnate de 'u pallone.","Rico? Iè gruesse e grosse... ma 'nda cape tène sule 'i manubbre.","Iì facìve 'u muratore. Atre ca palestre, ogne sciurne cinguanda chile 'ngueddhe.","'U ccafè se pigghie amare, cume a vite.",0],
+  ['ragazza','SARA',"Ehi, ciao!","Bellissima! Vado a prendere un gelato.","Rico? Il ragazzo della palestra? Ogni mattina fa la storia allo specchio. Ogni. Mattina. Però è gentile.","Mi ha consigliato la creatina per la verifica di matematica.","Io faccio pilates. Rico dice che non è sport. Rico non sa fare il ponte.",0],
+  ['vigile','CARABINIERE',"Buongiorno. Tutto bene?","Bella giornata, sì. Tranquilla.","Rico? Un tipo convinto del nulla. L'abbiamo fermato perché faceva piegamenti in mezzo alla strada. Mi pare fosse %D.","Qui nella città vecchia è tutto un vicolo.","Il pane di Altamura è il migliore, gliel'assicuro.",1],
+  ['ragazzo','PALESTRATO',"Uè frà! Che spalle, eh? Le mie dico.","Giornata da pump, frà!","Rico? Iè 'u maestre mie! Tène 'u bicipite cume 'nu melone. Iè 'nu mostre, frà.","Pette e tricipite 'u lunedì, sacre.","Frà, bevi l'acqua. Tre litri. Rico ne beve cinque.",0],
+  ['signora','SIGNORA NINETTA',"Uè, ce vuè, bell'a mamme?","Iè bbelle, ma tènghe 'i panne stise.","Rico? Quidde pazze! Iè passate sotte a 'u balcone mie e ha fatte 'na flessione pe' ogne gradine.","Le braciole se fanne cu 'u pecorine, no cu 'u parmigiane!","Mia figlia s'è fidanzata cu 'nu palestrate. Iè 'na croce.",0],
+  ['pescatore','PESCATORE ANZIANO',"Uè, uagnò! Vuè 'nu ricce?","'U mare iè calme. Bbuène pe' pescà.","Rico? Iè venute a 'u porte a magnà 'nu chile de pulpe crude. Pe' 'i proteine, disce. Mò stè %D.","Ricci e birra, 'a colazione d'i campiune.","'U mare de Bare nan dorme mai.",1],
+  ['turista','STUDENTE ERASMUS',"Hola! Ciao! I'm Erasmus!","Bari is muy bonita!","Rico? The big guy? He told me: 'bro, carbs are the enemy' and then ate four panzerotti.","I learned 'ce ccose' and 'mannaggia'. Very useful.","Everybody here calls me 'u spagnole'.",0],
+  ['nonno','ZI\' MICHELE',"Uè, ce sì, 'u turista?","Bella sciurnate, ma 'u sole sciaccuèsce.","Rico? Uno convinto del nulla, glielo dico in italiano così capisce bene. Muscoli tanti, pensieri pochi.","Ai tempi miei la palestra era zappare.","San Nicola fasce 'u miracule, ma cu Rico nan ge pote nudde.",0]],
  chiesa:[
   ['signora','SIGNORA',"Shh... qui si prega, uagnò.","Sì, ma qua dentro stè sempe 'u frische.","Rico? Ije prego pure pe' isse, ca ne tène bisogne.","Ogni anne, 'a notte d'i Misteri, parte tutte da qua.","Ije vènghe ogni matine a dìcere 'u rosarie.",0],
   ['nonno','SACRESTANO',"Benvenuto nella Chiesa del Carmine.","Bella, sì. Ma qui dentro conta solo la pace.","Rico? Non lo vedo in chiesa da un pezzo...","Da qui la notte del Giovedì Santo escono le poste dei perdùne.","La statua della Madonna del Carmine è amatissima a Taranto.",0]],
@@ -1042,7 +1053,46 @@ const SGP={
   ['monaco','MONACO ANZIANO',"Benvenuto, figliolo.","Ogni giornata è perfetta per chi sa guardare.","Il Monaco Leone è il re di queste montagne. Il suo tempio è %D, tra le bandiere.","Chi ha fretta arriva tardi.","Il leone non ruggisce per farsi sentire, ma per farsi rispettare.",1],
   ['indiano','TASSISTA',"Taxi? Taxi per Tiger Hill?","Bella! Tanti turisti, tanti soldi!","Monaco Leone?! No no no. Lì non porto nessuno. Troppo rispetto.","Queste strade sono strette, ma guido come un campione.","Mio cugino lavora in un giardino di tè.",0],
   ['signora_in','STUDENTESSA',"Ciao! Sei italiano? Che bello!","Sì! Oggi niente pioggia, finalmente.","Il Monaco Leone? A scuola raccontano che abbia meditato tre giorni sotto la neve.","Studio italiano: so dire pizza e mamma mia!","Darjeeling è famosa per il tè e per il trenino.",0],
-  ['indiano','GUIDA',"Namaste! Ti serve una guida?","Ottima per una passeggiata in collina.","Al tempio del Monaco Leone non accompagno nessuno... ma ti dico che è %D.","Da qui si vede la terza montagna più alta del mondo.","Nei giardini il tè si raccoglie a mano, foglia per foglia.",1]]
+  ['indiano','GUIDA',"Namaste! Ti serve una guida?","Ottima per una passeggiata in collina.","Al tempio del Monaco Leone non accompagno nessuno... ma ti dico che è %D.","Da qui si vede la terza montagna più alta del mondo.","Nei giardini il tè si raccoglie a mano, foglia per foglia.",1],
+  ['monaco','MONACO DEL SILENZIO',"...","...","(Ti guarda, si mette un dito sulle labbra e indica le bandiere di preghiera, %D.)","...","(Scrive nella polvere: NON SI NOMINA.)",1],
+  ['indiano','POLIZIOTTO',"Namaste. Documenti in ordine?","Bella, ma state lontani dalla strada del trenino.","Sua Altezza il Monaco Leone? Io non ho visto niente, non so niente e non ho detto niente.","Qui in montagna le jeep vanno più veloci dei treni.","Il trenino fa una curva a otto chiamata Batasia Loop.",0],
+  ['signora_in','SIGNORA LAKSHMI',"Namaste, figliolo!","Bella, ma alle quattro arriva la nebbia. Sempre.","Sssh! Il Sommo Leone sente tutto. Anche adesso. Soprattutto adesso.","Ho cresciuto sei figli e trenta capre.","Il tè bianco lo bevono solo i re. E lui.",0],
+  ['indiano','VENDITORE DI SCIARPE',"Sciarpa? Sciarpa di yak! Calda calda!","Fa freddo, compra sciarpa!","Il Grande Leone una volta ha indossato una mia sciarpa. Da allora costano il doppio. È %D.","Sciarpa per la tua ragazza? Ah, non ce l'hai. Capisco.","Due sciarpe, sconto amico.",1],
+  ['turista','BACKPACKER',"Hey bro! Italiano? Grande!","Epic, bro. Epic.","Bro, il Monaco Leone è tipo una leggenda. Su internet dicono che fa mille flessioni con un dito.","Sono qui per trovare me stesso. Per ora ho trovato solo i momo.","Ho perso il passaporto due volte. Oggi.",0],
+  ['monaco','MONACO CUOCO',"Namaste! Hai fame? Hai sicuramente fame.","Il sole fa bene al riso.","Al Venerabile Leone porto il pranzo ogni giorno. Mangia per dieci, medita per cento.","Il segreto è il burro di yak. In tutto.","Una volta il Maestro ha detto: pasta. Nessuno ha capito.",0],
+  ['indiano','AUTISTA DI JEEP',"Jeep! Jeep per Ghoom, Tiger Hill, Mirik!","Bella giornata per guidare a sinistra!","Il re dei monaci? Non lo porto, mi fa paura. Ma la strada per il suo tempio è %D.","Clacson è come dire ciao.","In jeep ci stanno dodici persone. E una capra.",1],
+  ['signora_in','MAESTRA DI SCUOLA',"Namaste! Benvenuti a Darjeeling!","Splendida. I bambini oggi giocano fuori.","A scuola facciamo il tema: il Monaco Leone, il mio eroe. Tutti prendono dieci.","La biblioteca di Darjeeling ha più di cento anni.","Insegno inglese, nepalese e un po' di pazienza.",0],
+  ['indiano','RAGAZZO DEL CHAI',"Chai, fratello? Due rupie!","Con il sole il chai è più buono!","Il Leone Supremo! Dicono che arrivato qui ha detto solo: datemi un tetto e un tè. E l'hanno fatto re.","Mio zio ha conosciuto il Leone. Poi è diventato muto per una settimana.","Il chai giusto ha cardamomo, zenzero e tanto zucchero.",0],
+  ['monaco','MONACO GUARDIA',"Alt. Chi va là?","Il cielo è limpido. Come le intenzioni di chi passa. Le tue?","Il nome del Sommo non si dice ad alta voce. Si sussurra. E si sussurra poco.","Ho fatto la guardia per vent'anni. Mai successo niente. Fino ad oggi, forse.","Rispetto, silenzio, scarpe tolte.",0],
+  ['turista','COPPIA IN LUNA DI MIELE',"Ciao! Anche voi in luna di miele?","Romanticissima!","Ci hanno detto di non guardare il Monaco Leone negli occhi. Né noi né nessuno.","Domani andiamo a vedere l'alba sull'Everest.","Siamo sposati da tre giorni e già litighiamo per i momo.",0],
+  ['indiano','SUONATORE DI FLAUTO',"(suona una nota) Namaste.","(suona un'altra nota, felice)","Questa melodia l'ho scritta per il Monaco Leone. Si chiama: Non Disturbare.","(suona. Male.)","La musica qui sale fino alle nuvole.",0]]
+};
+// battute di Pietro e Rico dopo che un passante di Darjeeling parla del Monaco Leone
+const DBANT={
+ 'MONACO':[['RICO','Monaco Leone? Ma ce stè dice quist? Arpan a Bari se faceva chiamà Arpan e basta.'],['PIETRO','Cumbà, qua è diventato nu re. Quannu turnamu a Tarde ce facimu u bacio della mano.']],
+ 'SIGNOR RAJ':[['RICO','Abbassa la voce? Ma ci è, u Papa?'],['PIETRO','Ri, questo è lo stesso Arpan che si è addormentato dentro la doccia del campeggio.'],['RICO','E mo tiene un tempio. Io manco nu monolocale.']],
+ 'SIGNORA PRIYA':[['RICO','Solleva le rocce come foglie?! Arpan in palestra faceva il plank per dieci secondi e poi chiamava la mamma.'],['PIETRO','Statt zitt, che se ci sente ci fa sollevare a nui.']],
+ 'ESCURSIONISTA':[['PIETRO','Ti hanno fermato davanti al tempio? E ce sta, i buttafuori?'],['RICO','U monaco Arpan c\'ha i buttafuori. Mo l\'ho sentite tutte.']],
+ 'GIOVANE MONACO':[['RICO','Un\'offerta degna? Io tengo nu pacco de Tarallucci e nu chewing-gum.'],['PIETRO','Ri, nu re nun se compra cu nu chewing-gum. Forse.']],
+ 'VENDITORE DI MOMO':[['RICO','Ha comprato TUTTI i momo? Allora è proprio Arpan, non ci sono dubbi.'],['PIETRO','Re o non re, la panza è sempre quella.']],
+ 'NONNA DEVI':[['PIETRO','Non può dire altro... Ri, qua c\'è sotto qualcosa di grosso.'],['RICO','O la nonna ha fatto nu patto cu Arpan, o Arpan ha fatto nu patto cu la nonna.'],['PIETRO','Ce stè dice, Ri? Non ha senso.'],['RICO','Ah, e Arpan re dell\'Himalaya invece sì?']],
+ 'FOTOGRAFO':[['RICO','La macchina si è spenta? Ma quello è u sguardo che faceva quando gli rubavi le patatine.'],['PIETRO','Vero! Uno sguardo così spegne pure la centrale dell\'Ilva.']],
+ 'MONACO ANZIANO':[['RICO','Re di queste montagne... Pietro, ma noi a scuola gli passavamo i compiti a questo re.'],['PIETRO','E mo lui passa le leggi a noi.']],
+ 'TASSISTA':[['PIETRO','Pure il tassista tiene paura. Ri, sto iniziando a tenere paura pure io.'],['RICO','Paura de Arpan? Statt bbuon. Al massimo ce dice: cumbà che cazzo volete.'],['PIETRO','Infatti, è proprio quello che mi fa paura.']],
+ 'STUDENTESSA':[['RICO','Tre giorni sotto la neve? Arpan a Bari si metteva il piumino ad agosto.'],['PIETRO','Il potere cambia le persone, Ri.']],
+ 'GUIDA':[['RICO','Manco le guide ci portano! Ma chi s\'è creduto de essere?'],['PIETRO','Il Monaco Leone, Ri. S\'è creduto il Monaco Leone. E pare che ci credono tutti.']],
+ 'MONACO DEL SILENZIO':[['RICO','...c\'ha ditt?'],['PIETRO','Nient. Ha fatto il voto del silenzio.'],['RICO','Beato lui. Tu invece da Taranto a qua non hai chiuso la bocca nu minuto.']],
+ 'POLIZIOTTO':[['PIETRO','Sua Altezza?! Ri, la polizia lo chiama Sua Altezza.'],['RICO','A Bari la polizia a Arpan lo chiamava "sempre tu?!"']],
+ 'SIGNORA LAKSHMI':[['RICO','(sussurrando) Pietro... sente tutto?'],['PIETRO','(sussurrando) Allora, Arpan, se ci senti: ci manchi, scemo.'],['RICO','(sussurrando) E ridammi i dieci euro del kebab.']],
+ 'VENDITORE DI SCIARPE':[['RICO','Ha messo una sciarpa e mo costano il doppio. Questo è marketing, Pietro.'],['PIETRO','Arpan influencer dell\'Himalaya. Mo me so\' sentito male.']],
+ 'BACKPACKER':[['PIETRO','Mille flessioni con un dito?! Ma se non riusciva ad aprire la bottiglia d\'acqua!'],['RICO','Ce l\'aprivo sempre io. Mo è re e io sono ancora Rico.']],
+ 'MONACO CUOCO':[['RICO','Mangia per dieci. Pietro, è lui. Al cento per cento è lui.'],['PIETRO','Il primo re della storia con la ciotola sempre piena.']],
+ 'AUTISTA DI JEEP':[['RICO','Dodici persone e una capra in una jeep. Quasi come la Panda di tuo zio a Ferragosto.'],['PIETRO','Ue, la Panda di mio zio è un monumento. Come Arpan, a quanto pare.']],
+ 'MAESTRA DI SCUOLA':[['RICO','Il tema sul Monaco Leone... Pietro, Arpan non ha mai scritto un tema in vita sua.'],['PIETRO','E mo i temi li scrivono su di lui. La vita è strana, Ri.']],
+ 'RAGAZZO DEL CHAI':[['PIETRO','Datemi un tetto e un tè e l\'hanno fatto re? E io che vado a lavorare a fare?'],['RICO','Pietro, mo restiamo qua pure noi: tu fai il Monaco Delfino, io il Monaco Pancetta.']],
+ 'MONACO GUARDIA':[['RICO','(sussurrando) Arpan.'],['PIETRO','Ri!'],['RICO','Che è? L\'ho sussurrato poco.']],
+ 'COPPIA IN LUNA DI MIELE':[['RICO','Non guardarlo negli occhi... Pietro, quando lo troviamo tu guardi a lui e io guardo a terra.'],['PIETRO','Ri, è Arpan. Gli abbiamo fatto la doccia con la birra al suo compleanno.']],
+ 'SUONATORE DI FLAUTO':[['RICO','Non Disturbare. Bella canzone. Corta, però.'],['PIETRO','Come la pazienza di Arpan.']],
 };
 // personaggi fissi: [id, sprite, nome, saluto, giornata, domanda, racconto 1, racconto 2, aiuta]
 const FIX={
@@ -1054,9 +1104,39 @@ const FIX={
   ['sadhu','monaco_ar','MONACO INDIANO'],
   ['guardia','vigile','SICUREZZA',"Controlli di sicurezza.","Bella, sì. Ma qui si lavora.","Il biglietto? Alla biglietteria, a sinistra.","Cinture, chiavi e cellulari nella vaschetta.","Senza biglietto non si passa.",0]],
  darj:[['te','te','VENDITORE DI TÈ',"Chai! Chai caldo!","Bellissima, ma il chai scalda di più.","Il Monaco Leone beve solo il mio chai. Il suo tempio è %D.","Il tè di Darjeeling è il più famoso del mondo.","Prima di una sfida, un tè. Dà energia!",1],
-  ['guard','monaco','GUARDIANO',"Fermo, straniero.","Il cielo è limpido. Come la mente del Maestro.","Qui non c'è nessun Arpan. Qui vive il Monaco Leone.","Da vent'anni custodisco questo tempio.","Le bandiere di preghiera portano i desideri nel vento.",0],['arpan','arpan','MONACO LEONE']]
+  ['guard','monaco','GUARDIANO',"Fermo, straniero.","Il cielo è limpido. Come la mente del Maestro.","Qui non c'è nessun Arpan. Qui vive il Monaco Leone.","Da vent'anni custodisco questo tempio.","Le bandiere di preghiera portano i desideri nel vento.",0],['arpan','arpan','MONACO LEONE'],['arati','arati','ARATI'],['padre','arpanovic','SIGNORE']]
 };
 const SGNAME={pietro:'PIETRO',rico:'RICO',arpan:'ARPAN'};
+// missione: la madre di Arpan
+const ARQ=['d7','d8','d9','d10','d11'];
+function stParty(){const q=(SG.c==='darj'&&ARQ.includes(SG.st))||SG.st==='t9'||SG.st==='t10';
+ if(SG.c==='darj'){const a=stNpc('arpan'),m=stNpc('arati'),f=stNpc('padre');if(a)a.hidden=q?1:0;if(m)m.hidden=q?0:1;if(f)f.hidden=(SG.st==='d10'||SG.st==='d11')?0:1}
+ if(q&&!SG.fol)SG.fol={x:SG.x+18,y:SG.y+8,dir:0,anim:0,mv:0};
+ if(q&&!SG.fol2){const F=SG.fol||SG;SG.fol2={x:F.x+14,y:F.y+6,dir:0,anim:0,mv:0};SG.trail2=[]}if(!q)SG.fol2=null}
+const AR_HELP=["(si inchina davanti ad Arpan) Sommo Leone... la signora Arati? Ogni giorno raccoglie il tè, %D.",
+ "La madre del Sommo! Tutti la rispettano. Lavora tra i cespugli di tè, %D.",
+ "Signora Arati? La donna più importante di Darjeeling, dopo il Leone. La trovi al giardino del tè, %D.",
+ "(sussurrando) Non dite a nessuno che ve l'ho detto... la madre del Leone sta al giardino del tè, %D.",
+ "Arati? Raccoglie le foglie più buone di tutta la valle. Il giardino è %D. Inchinatevi quando la vedete."];
+const AR_NO=["La madre del Monaco Leone?! (si copre la bocca) Io non ho visto niente.","Arati? Quel nome qui si pronuncia solo il venerdì. Oggi che giorno è?",
+ "(guarda Arpan, si inginocchia, scappa via)","Non so niente, Sommo. Giuro sul mio chai.","Arati... ho sentito che una volta ha sgridato una tigre. La tigre ha chiesto scusa.",
+ "La madre del Leone? Chiedete a qualcun altro, io ho famiglia."];
+const RICO_DJ=['Bello, bello. Ma qua ce sta na palestra? Sono tre giorni che non faccio petto.','Pietro, chiedigli se i momo sono proteici.','Io con sto freddo in canotta non ce la faccio più. Però il fisico si vede, eh.',
+ 'Ma ce stè dice quist? Io non ho capito niente, ma annuisco.','Pietro, contrai. Vediamo se il freddo ti ha asciugato.','Mo gli chiedo se conosce un posto dove fanno il pollo e riso.',
+ 'Ue, questo qua ha più fiato di me. Sarà l\'altitudine.','Bella pelle, amico! ...Non ha capito. Fa niente.','Pietro, segnati tutto. Io intanto faccio dieci squat.','Qua sono tutti magri. Io sono l\'unica statua greca.'];
+// Pietro (tarantino) e Rico (barese) prendono in giro il "re" Arpan e i passanti si offendono
+const PROV=[['PIETRO','Ma ce dic? Quidd jè nu cinese obeso, cumbà!'],['RICO','Ma ce disce? Quidde iè nu cinese obese!'],['PIETRO','Nu re? Arpan? A Tarde s\'addurmeve sobbr a panchine d\'a villa!'],
+ ['RICO','Sommo? Iè sommo sì... sommo mangiatore de panzerotte!'],['PIETRO','Ma ce dic, quidd s\'ha mangiat na teglia de patan a sule!'],['RICO','Uagliò, quidde a Bare nan sapeve manghe appiccià \'a lavatrice.'],
+ ['PIETRO','Monaco Leone? Quann s\'alzave d\'u divano facève nu rumore cum a na serranda.'],['RICO','Re d\'a montagne? Ma se s\'affanne a salì doje scale!']];
+const ANGRY=['COME OSI?! Il Sommo Leone non è obeso! È... maestoso!','Vergogna! Sciacquati la bocca con il tè sacro!','Fuori da Darjeeling, blasfemi! (si gira offeso)','Ritira subito quello che hai detto o chiamo i monaci!',
+ '(diventa rosso) Il Leone non mangia. Il Leone si nutre di saggezza!','Un\'altra parola sul Sommo e ti tiro il chai bollente in faccia!','Cinese?! È INDIANO! E non è grasso, è pieno di energia divina!','Ma come vi permettete?! (sputa per terra) Stranieri ignoranti!'];
+const CALM=[['PIETRO','Ue ue, statt calm, stev pazzianne!'],['RICO','Uè, sciamanìnne, pazziave!'],['PIETRO','Vabbò, vabbò... ma u sapim tutt quant c\'è grass.'],['RICO','Tranquillo, frà. Re, re... iè \'nu re.'],['PIETRO','Cumbà, ce s\'ha pigghiat accussì? Era na battuta!'],['RICO','Mamma mì, ce permalose.']];
+const stProv=n=>{if(n.prov||Math.random()>.7)return [];n.prov=1;const r=Math.random()*PROV.length|0;return [PROV[r],[n.p.nm,ANGRY[Math.random()*ANGRY.length|0]],CALM[Math.random()*CALM.length|0]]};
+const AR_BANT=[[['RICO','Hai visto? Pure i vecchi si inchinano. Arpan, ma che gli hai fatto a questi?'],['ARPAN','Niente. Ho solo meditato. E ho mangiato tanto.']],
+ [['PIETRO','Arpan, ma qua ti trattano come u Papa.'],['ARPAN','Cumbà, qua io sono di più del Papa.'],['RICO','Statt zitt, Monaco Leone de sta cippa.']],
+ [['RICO','Pietro, ma tu ce l\'hai una madre che tutti chiamano "la madre del Sommo"?'],['PIETRO','Mia madre la chiamano "quella che strilla dal balcone".']],
+ [['ARPAN','Mia madre è dolce. Però se si arrabbia... tirate fuori i casc.'],['RICO','I casc?'],['ARPAN','I caschi. Le ciabatte volano.']]];
+
 const SGDAYP=['Che bella giornata!'];
 const SGLOC={chiesa:'CHIESA DEL CARMINE',basilica:'BASILICA DI SAN NICOLA',taranto:'TARANTO - PIAZZA DEL CARMINE',bari:'BARI - BASILICA DI SAN NICOLA',aero:'AEROPORTO DI BARI',darj:'DARJEELING - CHOWRASTA'};
 const SGCITY=['taranto','bari','aero','darj'],SGMAPS=SGCITY.concat(['chiesa','basilica']),SGIN={taranto:'chiesa',bari:'basilica'};
@@ -1081,7 +1161,7 @@ function stSaveGame(){const o=SG.out,b=o?{c:o.c,x:o.m.door[0],y:o.m.door[1]+16,i
  try{localStorage.setItem(SAVEK,JSON.stringify(d));localStorage.removeItem('ssf_story');return true}catch(e){return false}}
 function stRestore(d){const ch=Math.min(3,Math.max(0,d.ch|0));stCity(ch,'load');
  Object.assign(SG,{st:d.st||'',obj:d.obj||'',x:d.x,y:d.y,dir:d.dir|0,found:!!d.found,hints:d.hints|0,open:d.open|0,crossed:d.crossed|0,sadhu:d.sadhu|0,retry:d.retry|0,banner:120});
- SG.items=(d.items||[]).map(a=>({x:a[0],y:a[1],kind:a[2],got:a[3]}));if(SG.fol){SG.fol.x=SG.x+18;SG.fol.y=SG.y+8}}
+ SG.items=(d.items||[]).map(a=>({x:a[0],y:a[1],kind:a[2],got:a[3]}));if(SG.fol){SG.fol.x=SG.x+18;SG.fol.y=SG.y+8}stParty();if((SG.st==='t9'||SG.st==='t10')&&!SG.fol2){SG.fol2={x:0,y:0,dir:0,anim:0,mv:0};SG.trail2=[]}if(SG.fol2){SG.fol2.x=SG.x+30;SG.fol2.y=SG.y+14}}
 function storyStart(cont){G.scene='story';SG={load:1,ch:0};const d=cont?stGetSave():null;stLoad(()=>d?stRestore(d):stCity(0))}
 const stPers=a=>({n:a[1],nm:a[2],hello:a[3],day:a[4],who:a[5],tell:[a[6],a[7]],help:a[8]});
 function stCity(ch,after){
@@ -1090,7 +1170,9 @@ function stCity(ch,after){
  const pool=SGP[c];m.spawns.slice(0,pool.length).forEach((p,i)=>{const P=pool[i];SG.npcs.push({n:P[0],p:stPers([0].concat(P)),x:p[0],y:p[1],hx:p[0],hy:p[1],dir:(i*3)%4,t:30+i*17,mv:0,anim:0,li:i})});
  for(const F of FIX[c]){const p=m[F[0]];SG.npcs.push({id:F[0],n:F[1],p:F.length>3?stPers(F):{nm:F[2]},x:p[0],y:p[1],dir:0,anim:0,fixed:1,li:0})}
  if(c==='aero'||c==='darj')SG.fol={x:SG.x+18,y:SG.y+8,dir:0,anim:0,mv:0};
+ stParty();
  if(after==='load')return;
+ if(after==='fin'){SG.st='t9';SG.obj='Vai all\'Alhambra in Piazza Zara a prendere da bere';stParty();SG.fol2={x:SG.x+30,y:SG.y+14,dir:0,anim:0,mv:0};SG.trail2=[];stEvent('fin');return}
  if(after){const b=c==='bari'?'rico':'arpan',B=stNpc(b);SG.x=B.x;SG.y=B.y+30;SG.dir=3;SG.banner=0;SG.st=c==='bari'?'b4':'d6';SG.found=true;SG.open=1;
   if(SG.fol){SG.fol.x=SG.x+20;SG.fol.y=SG.y+6}
   if(c==='darj'){const g=stNpc('guard');g.x-=32}
@@ -1108,9 +1190,9 @@ function stTarget(){if(SG.c==='chiesa')return null;if(SG.c==='basilica')return S
  const it=()=>{let b=null,bd=1e9;for(const i of SG.items)if(!i.got){const d=Math.hypot(i.x-SG.x,i.y-SG.y);if(d<bd){bd=d;b=[i.x,i.y]}}return b};
  return {t0:m.target,t1:N('pescatore'),t2:it(),t3:N('pescatore'),b0:SG.found?N('rico'):null,b1:N('nonna'),b2:m.target,b3:N('nonna'),b4:N('rico'),
   a0:N('info'),a1:N('info'),a2:N('cassa'),a3:N('guardia'),a4:SG.crossed?m.target:[746,428],
-  d0:null,d1:N('guard'),d2:N('te'),d3:it(),d4:N('te'),d5:N('guard'),d6:N('arpan')}[s]||null}
+  d0:null,d1:N('guard'),d2:N('te'),d3:it(),d4:N('te'),d5:N('guard'),d6:N('arpan'),d7:null,d8:N('arati'),d10:N('padre'),t9:m.alhambra}[s]||null}
 // chi ha una missione (punto esclamativo)
-function stQuest(){return {t1:'pescatore',t3:'pescatore',b1:'nonna',b3:'nonna',b4:'rico',a1:'info',a2:'cassa',a3:'guardia',d1:'guard',d2:'te',d4:'te',d5:'guard',d6:'arpan'}[SG.st]||(SG.found&&SG.st==='b0'?'rico':null)}
+function stQuest(){return {t1:'pescatore',t3:'pescatore',b1:'nonna',b3:'nonna',b4:'rico',a1:'info',a2:'cassa',a3:'guardia',d1:'guard',d2:'te',d4:'te',d5:'guard',d6:'arpan',d8:'arati',d10:'padre'}[SG.st]||(SG.found&&SG.st==='b0'?'rico':null)}
 function stEvent(k,npc){
  const c=SG.c,P='PIETRO',R='RICO',A='ARPAN',ML='MONACO LEONE';
  if(k==='intro'){
@@ -1167,10 +1249,28 @@ function stEvent(k,npc){
   if(SG.st==='d6'&&SG.retry){stDlg([SAY(A,'cumba, manisct però'),SAY(P,'SIX... SEVEN... FIGHT!')],()=>stFight(1,1,1),npc);return}
   if(SG.st==='d6'){stDlg([SAY(ML,'Chi osa disturbare la meditazione del Monaco Leone?'),SAY(P,'Arpan?! Sono io, Pietro!'),SAY(A,'Cumbà, che cazzo vuoi? Che ci fai qua?'),SAY(P,'Come che ci faccio? Non ti manco? Stavamo sempre insieme!'),SAY(A,'No. Da quando Martina non mi vuole più mi sono stancato di tutto. Sono tornato qua.'),SAY(A,'E adesso qui sto bene. Sono felice. Tutti mi amano, mi adorano come un monaco.'),SAY(A,'Qui non sono più Arpan. Qui sono il Monaco Leone.'),SAY(R,'Monaco Leone? Ma se l\'anno scorso mangiavi le patatine sul divano!'),SAY(A,'E pure tu sei qua? Peggio ancora.'),SAY(R,'Vediamo il re della montagna: contrai il muscolo.'),SAY(A,'...'),SAY(R,'Bella pelle pure tu!'),SAY(A,'BASTA! Volete riportarmi indietro? Prima dovete battere il Leone.'),SAY(P,'SIX... SEVEN... FIGHT!')],()=>stFight(1,1,1),npc);return}
   return}
+ if(k==='arati'){const AR='ARATI';
+  if(SG.st==='d10'||SG.st==='d11')return stDlg([SAY(AR,'Trovate tuo padre, Arpan. E ditegli che la ciabatta è pronta.')],null,npc);
+  if(SG.st!=='d8')return;SG.st='d9';SG.obj='';
+  stDlg([SAY(AR,'...Arpan?'),SAY(A,'Mamma, guarda, sono tuo figlio. Non ci vediamo da tantissimo tempo.'),SAY(AR,'Arpan... figlio mio!')],()=>stHug(npc,()=>stDlg([
+   SAY(AR,'(lo abbraccia forte) Quanto sei cresciuto... e quanto sei ingrassato!'),SAY(A,'Mamma! È massa!'),SAY(R,'Pure lui con la massa. Qua siete tutti in massa.'),SAY(AR,'E tu chi sei, quello coi muscoli?'),SAY(R,'Bella pelle, signora!'),SAY(AR,'...'),SAY(P,'Signora, piacere, Pietro. Arpan stava a Taranto con noi.'),SAY(AR,'Grazie, ragazzi. Me l\'avete riportato.'),SAY(A,'Mamma... e papà? Dov\'è?'),SAY(AR,'Tuo padre... non lo vedo da tantissimi anni. È partito per lavoro e non è più tornato.'),SAY(AR,'Ma andate al Chowrasta, la piazza grande. Lì i vecchi giocano a carrom tutto il giorno e conoscono tutti. Lì lo conoscono di sicuro.'),SAY(A,'Andiamo. Mamma, torno presto. Stavolta davvero.')],
+   ()=>{stSet('d10','Cerca il padre di Arpan al Chowrasta');stParty()},npc)),npc);return}
+ if(k==='padre'){const PA='ARPANOVIC',SI='SIGNORE';
+  if(SG.st==='d11')return stDlg([SAY(PA,'Vado da tua madre. Speriamo che abbia messo giù la ciabatta.')],null,npc);
+  if(SG.st!=='d10')return;SG.st='d11';SG.obj='';
+  stDlg([SAY(A,'Scusa, sto cercando mio padre. Tu lo conosci?'),SAY(SI,'Tuo padre? Guarda, non lo so... qui passa tanta gente. Come si chiama?'),SAY(A,'Non me lo ricordo bene... ero piccolo.'),SAY(R,'Non ti ricordi come si chiama tuo padre?!'),SAY(A,'Cumbà, ero piccolo!'),SAY(SI,'Mmm...'),SAY(A,'Però noi ci assomigliamo davvero tanto.'),SAY(P,'(sottovoce) Ri, ma sono uguali. Stessa faccia, stessa panza.'),SAY(R,'(sottovoce) Sembra Arpan tra trent\'anni, dopo una vita di momo.'),SAY(SI,'Scusami, ma tu come ti chiami?'),SAY(A,'Io mi chiamo Arpan. E tu chi sei?'),SAY(SI,'(lo guarda bene) ...Oddio. Figlio mio! Io mi chiamo Arpanovic, sono tuo padre! Non ci vediamo da tantissimo tempo!'),SAY(R,'ARPANOVIC?!'),SAY(P,'Cumba non ci credo... si chiama Arpanovic...'),SAY(A,'stai zitto Porcodio.'),SAY(PA,'Mi chiamano così perché da giovane ho fatto il camionista in Serbia per tre anni.'),SAY(R,'Ma ce stè dice quist...')],
+   ()=>{npc.p.nm=PA;stHug(npc,()=>stDlg([SAY(PA,'(lo abbraccia) Figlio mio! Sei diventato un uomo. Un uomo grosso, ma un uomo.'),SAY(A,'Papà... ma perché non sei mai tornato a casa?'),SAY(PA,'Mi vergognavo. Ogni giorno dicevo: domani torno. Sono passati quindici anni.'),SAY(A,'Tale padre, tale figlio. Io mi sono chiuso in un tempio.'),SAY(P,'Allora è di famiglia: quando vi vergognate, sparite.'),SAY(PA,'Adesso basta sparire. Vado subito da tua madre. Speriamo che non abbia la ciabatta in mano.'),SAY(A,'Ce l\'ha, papà. Ce l\'ha sempre.'),SAY(PA,'E voi due chi siete?'),SAY(P,'Pietro e Rico, da Taranto. I suoi migliori amici.'),SAY(PA,'Allora portatelo a festeggiare. Io e sua madre abbiamo tanto da dirci. Arpan, vai. E stavolta torna.'),SAY(A,'Torno, papà. Promesso.'),SAY(P,'Ragazzi... si torna a Taranto!')],
+    ()=>stTravel('world',[88.32,26.68],[16.76,41.14],'DARJEELING','BARI',()=>stTravel('ita',[16.87,41.12],[17.24,40.47],'BARI','TARANTO',()=>stCity(0,'fin'))),npc))},npc);return}
+ if(k==='fin'){stDlg([SAY(P,'Taranto. Casa.'),SAY(A,'Quanto mi è mancata. Il mare, i Misteri, i panzerotti...'),SAY(R,'Si festeggia! Birra all\'Alhambra, in Piazza Zara?'),SAY(P,'Andiamo!')]);return}
+ if(k==='alhambra'){SG.st='t10';SG.obj='';
+  stDlg([SAY(P,'Tre birre, grazie.'),SAY(R,'Per me analcolica. Sono in definizione.'),SAY(P,'Ri, all\'Alhambra l\'analcolica non esiste.'),SAY(R,'...Allora normale. Ma piccola.'),
+   SAY(A,'Ahahah... uagliù... ve voglio bbene... hic!'),SAY(R,'Già? Ha bevuto mezza birra.'),SAY(A,'Lo sapete perché Martina non mi vuole? ...Perché sono troppo bello. Hic! Troppo bello e troppo... morbido.'),SAY(P,'Morbido è una parola gentile, Arpà.'),SAY(A,'Ij so nu leone! Nu leone ca se mange... hic... tre panzerott a sera!'),SAY(R,'Leone? Ma quale leone. Sei un cinese grasso.'),SAY(A,'Cinese?! Ri, io so\' indiano! IN-DIA-NO!'),SAY(R,'Indiano, cinese... sempre grasso sei.'),SAY(A,'Ahahah! Hai ragione! Martina, se mi senti... hic... da lunedì sto a dieta!'),SAY(P,'Quale lunedì, Arpà?'),SAY(A,'Nu lunedì. Nan sacc quale. Hic!'),
+   SAY(R,'E tu, Pietro, non ridere. Guarda sta panza. Massa, eh? Contrai.'),SAY(P,'È massa!'),SAY(R,'Sì, massa di birra. Sei un convinto del nulla, Pietro.'),SAY(A,'Ahahahah! Convinto del nulla! Hic! Ce lo stampiamo sulla maglietta!'),SAY(P,'Ue, ma ce stè dice? Stasera pago io e mi trattate accussì?'),
+   SAY(A,'(diventa serio) ...Pietro.'),SAY(A,'Pietro, grazie mille, grazie di tutto, grazie a te ho conosciuto i miei genitori.'),SAY(P,'che bello quando sei così gentile, che cosa è successo?'),SAY(A,'stai zitto e goditi questo momento che non succederà mai più.'),SAY(P,'hai ragione meglio che mi sto zitto ahahahha')],()=>{SG.end=1;SG.endT=0;try{localStorage.removeItem(SAVEK)}catch(e){}});return}
  if(k==='retry'){const b={bari:'RICO',darj:'ARPAN'}[c];stDlg([SAY(b,c==='bari'?'Tutto qui? Più cardio e meno divano. Riprova quando vuoi.':'Il Leone ti aspetta. Riposati e riprova quando vuoi.')]);SG.obj='Sfida di nuovo '+b[0]+b.slice(1).toLowerCase();return}
  if(k==='bwin'){
   if(c==='bari')stDlg([SAY(R,'Ok, ok... hai vinto. Forse quella pancetta era davvero massa.'),SAY(R,'Arpan sta a Darjeeling, in India. Sai che c\'è? Vengo con te.'),SAY(R,'Bene: ti seguirò nel viaggio fino a Darjeeling. Andiamo all\'aeroporto!'),SAY(P,'Finalmente un po\' di compagnia!')],()=>stCity(2));
-  if(c==='darj')stDlg([SAY(A,'Incredibile... il Leone si inchina. Sei diventato fortissimo.'),SAY(R,'Visto? Te l\'avevo detto che si era allenato. Io no, però.'),SAY(A,'Venite, vi offro un tè di Darjeeling. Ve lo siete meritato.'),SAY(P,'Questo è solo l\'inizio del viaggio...')],()=>{SG.end=1;SG.endT=0;try{localStorage.setItem('ssf_story','0')}catch(e){}});
+  if(c==='darj')stDlg([SAY(A,'Incredibile... il Leone si inchina. Sei diventato fortissimo.'),SAY(R,'Visto? Te l\'avevo detto che si era allenato. Io no, però.'),SAY(A,'Venite, vi offro un tè di Darjeeling. Ve lo siete meritato.'),SAY(A,'Pietro, guarda, se vuoi che ti seguo, mi devi fare un favore.'),SAY(P,'quidd ca ue cumba'),SAY(A,'Devi aiutarmi a trovare mia madre e mio padre.'),SAY(R,'I tuoi genitori? Ma non stavano qua a Darjeeling?'),SAY(A,'Quando sono diventato il Monaco Leone mi sono chiuso nel tempio. Non li ho più chiamati.'),SAY(A,'Mi vergognavo. Adesso a casa non c\'è più nessuno.'),SAY(A,'Mia madre si chiama Arati. Lei sa sempre tutto, anche dov\'è mio padre.'),SAY(P,'Allora andiamo a cercare mamma Arati. Tutti e tre insieme, come ai vecchi tempi.'),SAY(R,'Pietro davanti, io in mezzo e il re in fondo.'),SAY(A,'Il re cammina in fondo. Così vede tutto.')],()=>{SG.hints=0;SG.asked=[];SG.found=false;stSet('d7','Cerca la madre di Arpan');stParty();const F=SG.fol||SG;SG.fol2.x=F.x+12;SG.fol2.y=F.y+10});
  }
 }
 // direzione a parole da (x,y) a t
@@ -1179,16 +1279,28 @@ function stDir(x,y,t){const dx=t[0]-x,dy=t[1]-y,d=Math.hypot(dx,dy);if(d<90)retu
  return (d<350?'non lontano, verso ':'un po\' lontano, verso ')+w}
 function stTalk(n){
  const opts=[['day','Che bella giornata!']];
- opts.push(['who',SG.c==='aero'?'Come prendo il biglietto?':SG.c==='darj'?'Dov\'è Arpan?':'Dov\'è Rico?']);
+ opts.push(['who',SG.st==='d10'||SG.st==='d11'?'Conosci il padre di Arpan?':ARQ.includes(SG.st)?'Dov\'è Arati?':SG.c==='aero'?'Come prendo il biglietto?':SG.c==='darj'?'Dov\'è Arpan?':'Dov\'è Rico?']);
  opts.push(['go','Dove devo andare?']);
  opts.push(['tell','Raccontami qualcosa']);opts.push(['bye','Ciao!']);
  SG.menu={n,opts,i:0,hello:n.p&&n.p.hello||'Ciao!'};
 }
 function stChoose(k){const M=SG.menu,n=M.n,p=n.p||{},nm=p.nm||'';SG.menu=null;SND.ui();
  if(k==='bye')return stDlg([[nm,['Ciao, alla prossima!','Buona giornata!','Ci vediamo!'][Math.random()*3|0]]],null,n);
- if(k==='day')return stDlg([[nm,p.day||'Sì, proprio bella!']],null,n);
- if(k==='tell'){const ls=p.tell||['...'];return stDlg([[nm,ls[n.li++%ls.length]]],null,n)}
+ const RJ=()=>SG.c==='darj'&&Math.random()<.55?[['RICO',RICO_DJ[Math.random()*RICO_DJ.length|0]]]:[];
+ if(k==='day')return stDlg([[nm,p.day||'Sì, proprio bella!']].concat(RJ()),null,n);
+ if(k==='tell'){const ls=p.tell||['...'];return stDlg([[nm,ls[n.li++%ls.length]]].concat(RJ()),null,n)}
+ if(k==='who'&&(SG.st==='d10'||SG.st==='d11'))return stDlg([[nm,['Il padre del Sommo Leone? Chiedete al Chowrasta, i vecchi lì sanno tutto. È ','Al Chowrasta c\'è uno che gli somiglia tantissimo... ma tantissimo. È ','(si inchina) Il padre del Leone sarà sicuramente al Chowrasta, è '][Math.random()*3|0]+stDir(n.x,n.y,SG.m.padre)+'.']],null,n);
+ if(k==='who'&&SG.st==='d8')return stDlg([[nm,'Il giardino del tè è '+stDir(n.x,n.y,SG.m.tea)+'. La signora Arati vi aspetta.']],null,n);
+ if(k==='who'&&SG.st==='d7'){
+  let s,done=null;
+  if(p.help&&!SG.asked.includes(n)){SG.asked.push(n);SG.hints++;s=AR_HELP[SG.hints%AR_HELP.length].replace('%D',stDir(n.x,n.y,SG.m.tea));
+   if(SG.hints>=2)done=()=>{stSet('d8','Raggiungi il giardino del tè');stDlg([['ARPAN','Il giardino del tè! Mia madre ci andava sempre quando ero piccolo.'],['RICO','E ci voleva tanto? Andiamo, che qua fa freddo.']])};
+   else done=()=>stDlg([['PIETRO','Chiediamo anche a qualcun altro, per essere sicuri.']])}
+  else s=AR_NO[Math.random()*AR_NO.length|0];
+  const B=!n.arb&&Math.random()<.6?AR_BANT[(SG.arb=(SG.arb||0)+1)%AR_BANT.length]:null;if(B)n.arb=1;
+  return stDlg([[nm,s]].concat(B||[]),done,n)}
  if(k==='who'){
+  if((SG.out?SG.out.c:SG.c)==='taranto'){const L=['Boh, e chi è?','Rico? E ci jè?','e ij ce n sacc, ci jè stu Rico?','Mai sentito, boh.','Rico? Nan u canosc.','Ma chi è sto Rico?'];return stDlg([[nm,L[Math.random()*L.length|0]]],null,n)}
   const tgt=SG.c==='bari'?stNpc('rico'):SG.c==='darj'?stNpc('guard'):null;
   let s=p.who||'Non saprei, mi spiace.';if(tgt)s=s.replace('%D',stDir(n.x,n.y,[tgt.x,tgt.y]));
   let done=null;
@@ -1199,10 +1311,14 @@ function stChoose(k){const M=SG.menu,n=M.n,p=n.p||{},nm=p.nm||'';SG.menu=null;SN
      if(SG.c==='aero'){stSet('a1','Vai al banco INFO');stDlg([['RICO','Hai sentito? Il banco INFO, quello arancione.']])}
      if(SG.c==='darj'){stSet('d1','Raggiungi il tempio del Monaco Leone');stDlg([['PIETRO','Monaco Leone... re di queste montagne... stanno parlando di Arpan?!'],['RICO','Arpan un re? Ma se a casa si fa ancora preparare il latte dalla mamma!'],['PIETRO','Andiamo al tempio con le bandiere di preghiera.']])}}}
    else if(!SG.found)done=()=>stDlg([['PIETRO',SG.c==='darj'?'Il Monaco Leone? Chiedo a qualcun altro, voglio capirci di più.':'Chiedo anche a qualcun altro, per sicurezza.']])}
-  return stDlg([[nm,s]],done,n)}
+  const BL=SG.c==='darj'&&!n.bant&&DBANT[nm];if(BL)n.bant=1;
+  const PV=SG.c==='darj'&&!ARQ.includes(SG.st)&&!SG.open?stProv(n):[];
+  return stDlg([[nm,s]].concat(BL||[],PV),done,n)}
  if(k==='go'&&SG.c==='taranto'&&n.n==='vigile')return stDlg([[nm,'E che ne so dove devi andare.'],['PIETRO','Pigghjt a ngul sbirr nfam.'],[nm,'ma vida quist.']],()=>{SG.excl=60;n.chase=-1;n.angry=1;tone(880,880,.08,'square',.08);tone(1320,1320,.12,'square',.08,.08)},n);
  if(k==='go'){const city=SG.out?SG.out.c:SG.c,girl=n.n==='ragazza';
-  const L={taranto:['e ij ce n sacc','ma c t canosc','ma n cunuscim?'],bari:['e iì ce n sacc','ma ci t canosc','ma n canuscim?']}[city]||['Boh, e io che ne so?','Ma chi ti conosce?','Ma ci conosciamo?'];
+  const L={taranto:['e ij ce n sacc','ma c t canosc','ma n cunuscim?',"Addò vuè sci? A Lizzan? Pigghj u pullman e nan me rumpe.","Vè a mare, ca te rinfresch a cap.","Jè sci addò cazz vuè, basta ca te ne vè.","Mo te pare ca ij fazz u navigator? Tènghe sessant'ann!","Sì, mo t'accumpagn pur a man. Ue, ma statt bbuon.","Addò he sci? A casa, ca jè tard e mammet t'aspett.","Uagliò, jè 'u Borgo: o vè annanz o vè arrèt. Nun ge stè atra strada."],
+ bari:['e iì ce n sacc','ma ci t canosc','ma n canuscim?',"Ce vuè da me? Iì stoche a pigghià 'u fresche.","Va' a mangià 'nu panzerotte, ca te passe tutte.","Seguisce 'u addore d'a focacce, nan pu sbagghià.","Ma ce me n'ambort a me addò a sci tu?","Va' 'nnanze e gire a destre. O a sinistre. Boh, va' tu.","Frà, a Bare Vecchie se perdene pure le gatte. Auguri.","Mò te disse 'a strade, ma po' vuè pure 'u caffè pagate?"],
+ darj:['Dove devi andare? Dove ti porta il cuore. O il tassista, se paghi.','Le montagne non hanno fretta. Neanche io di risponderti.','Boh, io sono qui da quarant\'anni e ancora non ho capito dove andare.','Segui le bandiere di preghiera. O le scimmie. Le scimmie sanno sempre tutto.','Su o giù, qui è tutta salita comunque.','Ma ci conosciamo? No? Allora 200 rupie e ti dico la strada.','Chiedi al Monaco Leone. Ah no, quello non riceve. Allora arrangiati.']}[city]||['Boh, e io che ne so?','Ma chi ti conosce?','Ma ci conosciamo?','Al gate, come tutti. Quale gate? Eh, quello giusto.','Se lo sapessi sarei già in vacanza io.'];
   const G2={taranto:'e mo che cazzo vuole sto maniaco',bari:'e mo ce cazz vol stu maniac'}[city];
   const opts=girl&&G2?L.concat([G2,G2]):L;return stDlg([[nm,opts[Math.random()*opts.length|0]]],null,n)}
 }
@@ -1214,6 +1330,7 @@ function stDoor(){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g
 const stAtDoor=()=>!!SG.out&&SG.y>SG.m.H-46&&Math.abs(SG.x-SG.m.W/2)<34;
 function stLeave(){if(SG.c==='chiesa')return stDlg([['PIETRO',"m'ha fatt piacer"]],()=>{stDoor();stExit()});stDoor();stExit()}
 function stExit(){const s=SG,o=s.out;s.c=o.c;s.m=o.m;s.npcs=o.npcs;s.items=o.items;const d=o.m.door;s.x=d[0];s.y=d[1]+16;s.dir=0;s.goal=null;s.fade=24;s.out=null}
+function stHug(n,then){const F=SG.fol2||SG.fol||SG;SG.cut={n,tx:F.x+(n.x<F.x?-14:14),ty:F.y,then}}
 function stTravel(map,a,b,na,nb,next){SG.travel={map,a,b,na,nb,next,t:0}}
 function stFight(opp,stage,lvl){
  JOY.id=null;G.stOld=OPT.stage;OPT.stage=stage;G.story={ch:SG.ch};G.mode=1;G.sel=[3,opp];G.stage=lvl;G.beat=[];G.ladder=[opp];startFight();SND.ok()
@@ -1227,14 +1344,14 @@ function storyMatch(any){
 }
 const stFree=(x,y)=>{const C=STY.col[SG.c];x|=0;y|=0;if(x<0||y<0||x>=C.w||y>=C.h)return false;
  if(SG.c==='aero'&&SG.open&&x>=734&&x<=758&&y>=406&&y<=450)return true;
- if(SG.c==='darj'&&!SG.open&&x>=390&&x<=570&&y>=1440&&y<=1456)return false;
+ if(SG.c==='darj'&&!SG.open){const T=SG.m.temple;if(x>=T[0]-90&&x<=T[0]+90&&y>=T[1]-46&&y<=T[1]-30)return false}
  return C.a[y*C.w+x]===1};
 const stFeet=(x,y)=>stFree(x-5,y)&&stFree(x+5,y)&&stFree(x,y-2)&&stFree(x-5,y-3)&&stFree(x+5,y-3);
 const DIRV=[[0,1],[-1,0],[1,0],[0,-1]];
 function stBlocked(o,x,y){if(!stFeet(x,y))return true;for(const n of [...SG.npcs,SG.pl]){if(!n||n===o||n.hidden)continue;const dx=n.x-x,dy=(n.y-y)*1.6;if(dx*dx+dy*dy<13*13)return true}return false}
 // tasti touch della storia (coordinate di gioco)
 const stJoyHome=()=>[-OXV+insL+62,H-60],stTalkBtn=()=>[-OXV+VW-insR-52,H-52];
-function stWalking(){return G.scene==='story'&&SG&&!SG.load&&!SG.dlg&&!SG.menu&&!SG.travel&&!SG.end}
+function stWalking(){return G.scene==='story'&&SG&&!SG.load&&!SG.cut&&!SG.dlg&&!SG.menu&&!SG.travel&&!SG.end}
 function stPtr(e,x,y){ // true = tocco gestito qui
  if(!TOUCH||!stWalking())return false;
  const [tx,ty]=stTalkBtn();if(Math.hypot(x-tx,y-ty)<30){SG.talkReq=1;return true}
@@ -1260,9 +1377,13 @@ function storyStep(km,ent,esc,t){
   if(go){SND.ok();if(P.i===0){const ok=stSaveGame();P.msg=80;P.ok=ok;tone(660,660,.1,'square',.07);tone(990,990,.18,'square',.07,.1)}else if(P.i===1)SG.pause=null;else{SG=null;JOY.id=null;toTitle()}}
   return}
  if(esc||(t&&t.x<-OXV+insL+70&&t.y<18)){if(SG.dlg||SG.menu||SG.travel||SG.end){if(!esc)return}else{SG.pause={i:0,msg:0};JOY.id=null;return}}
- if(SG.fade>0)SG.fade--;if(SG.banner>0)SG.banner--;SG.fx=SG.fx.filter(f=>++f.t<40);if(SG.cd>0)SG.cd--;
+ if(SG.fade>0)SG.fade--;if(SG.banner>0)SG.banner--;SG.fx=SG.fx.filter(f=>++f.t<(f.s?70:40));if(SG.cd>0)SG.cd--;
  if(SG.end){SG.endT++;if(SG.endT>90&&(km.e.p||ent||t)){SG=null;toTitle()}return}
- if(SG.travel){const T=SG.travel;T.t++;if(T.t===1)tone(300,900,.6,'sawtooth',.06);if(T.t>260||(T.t>60&&(km.e.p||ent||t))){stCity(T.next)}return}
+ if(SG.travel){const T=SG.travel;T.t++;if(T.t===1)tone(300,900,.6,'sawtooth',.06);if(T.t>260||(T.t>60&&(km.e.p||ent||t))){typeof T.next==='function'?T.next():stCity(T.next)}return}
+ if(SG.cut){const C=SG.cut,n=C.n,dx=C.tx-n.x,dy=C.ty-n.y,d=Math.hypot(dx,dy);
+  if(d>1.5){n.x+=dx/d*.8;n.y+=dy/d*.8;n.dir=Math.abs(dx)>=Math.abs(dy)?(dx<0?1:2):(dy<0?3:0);n.mv=1;n.anim++;n.t=999}
+  else{n.mv=0;n.anim=0;const F=SG.fol2||SG.fol;if(F)F.dir=stFace(F,n.x,n.y);n.dir=stFace(n,F?F.x:SG.x,F?F.y:SG.y);for(let i=0;i<3;i++)SG.fx.push({x:(n.x+(F?F.x:n.x))/2+(i-1)*8,y:n.y-14-i*4,t:-i*8,s:'<3'});tone(660,990,.25,'sine',.07);SG.cut=null;C.then()}
+  return}
  const adv=km.e.p||ent||km.e.o;
  if(SG.menu){const M=SG.menu;
   if(km.e.u){M.i=(M.i+M.opts.length-1)%M.opts.length;SND.ui()}if(km.e.d){M.i=(M.i+1)%M.opts.length;SND.ui()}
@@ -1274,12 +1395,19 @@ function storyStep(km,ent,esc,t){
   else if(adv||t){D.i++;D.n=0;SND.ui();if(D.i>=D.lines.length){SG.dlg=null;if(D.done)D.done()}}
   return}
  // tocco sulla mappa: personaggio -> parla / vai; terreno -> cammina lì
+ if(t&&SG.npcs.some(n=>n.chase))t=null;
  if(t){const S=stScreen();let hit=null;for(const n of SG.npcs){if(n.hidden)continue;const sx=-OXV+S.ox+n.x-S.camx,sy=n.y-S.camy;if(t.x>sx-14&&t.x<sx+14&&t.y>sy-46&&t.y<sy+4){hit=n;break}}
   if(hit){if(Math.hypot(hit.x-SG.x,hit.y-SG.y)<44)return stInteract(hit);SG.goal={n:hit,stuck:0}}
   else SG.goal={x:t.x+OXV-S.ox+S.camx,y:t.y+S.camy+4,stuck:0}}
  SG.pl={x:SG.x,y:SG.y};
  let dx=(km.r?1:0)-(km.l?1:0),dy=(km.d?1:0)-(km.u?1:0),sp=1.35;
  if(JOY.id!=null&&(JOY.dx||JOY.dy)){dx=JOY.dx;dy=JOY.dy;sp=1.6*Math.min(1,Math.hypot(dx,dy))}
+ {const fl=SG.npcs.find(n=>n.chase);if(fl){SG.goal=null;if(fl.chase<0){dx=dy=0}else{
+  // Pietro scappa da solo: sceglie la direzione libera che lo allontana di piu' dal vigile
+  let best=null,bs=-1e9;for(let k=0;k<16;k++){const a=k/16*6.283,ux=Math.cos(a),uy=Math.sin(a);
+   if(stBlocked(SG.pl,SG.x+ux*14,SG.y+uy*14)||stBlocked(SG.pl,SG.x+ux*5,SG.y+uy*5))continue;
+   const sc=Math.hypot(SG.x+ux*14-fl.x,SG.y+uy*14-fl.y)+(SG.fd?(ux*SG.fd[0]+uy*SG.fd[1])*6:0);if(sc>bs){bs=sc;best=[ux,uy]}}
+  if(best){SG.fd=best;dx=best[0];dy=best[1];sp=1.55}else{dx=dy=0}}}else SG.fd=null}
  if(dx||dy)SG.goal=null;
  else if(SG.goal){const g=SG.goal,gx=g.n?g.n.x:g.x,gy=g.n?g.n.y+14:g.y,ddx=gx-SG.x,ddy=gy-SG.y,l=Math.hypot(ddx,ddy);
   if(g.n&&Math.hypot(g.n.x-SG.x,g.n.y-SG.y)<30){const n=g.n;SG.goal=null;return stInteract(n)}
@@ -1296,7 +1424,10 @@ function storyStep(km,ent,esc,t){
  if(SG.fol){const F=SG.fol,lt=SG.trail[SG.trail.length-1];
   if(!lt||Math.hypot(lt[0]-SG.x,lt[1]-SG.y)>1.2)SG.trail.push([SG.x,SG.y]);
   F.mv=0;if(SG.trail.length>16){const p=SG.trail.shift(),ddx=p[0]-F.x,ddy=p[1]-F.y;if(ddx||ddy){F.dir=Math.abs(ddx)>=Math.abs(ddy)?(ddx<0?1:2):(ddy<0?3:0);F.x=p[0];F.y=p[1];F.mv=1;F.anim++}}
-  if(!F.mv)F.anim=0}
+  if(!F.mv)F.anim=0;
+  if(SG.fol2){const F2=SG.fol2,l2=SG.trail2[SG.trail2.length-1];if(F.mv&&(!l2||Math.hypot(l2[0]-F.x,l2[1]-F.y)>1.2))SG.trail2.push([F.x,F.y]);
+   F2.mv=0;if(SG.trail2.length>16){const q=SG.trail2.shift(),ex=q[0]-F2.x,ey=q[1]-F2.y;if(ex||ey){F2.dir=Math.abs(ex)>=Math.abs(ey)?(ex<0?1:2):(ey<0?3:0);F2.x=q[0];F2.y=q[1];F2.mv=1;F2.anim++}}
+   if(!F2.mv)F2.anim=0}}
  if(SG.st&&!SG.dlg)SG.lost++;
  if(SG.excl>0)SG.excl--;
  for(const n of SG.npcs){
@@ -1312,6 +1443,9 @@ function storyStep(km,ent,esc,t){
   if(--n.t<=0){n.mv=Math.random()<.55;n.dir=Math.random()*4|0;n.t=40+Math.random()*120|0}
   if(n.mv){const v=DIRV[n.dir],nx=n.x+v[0]*.5,ny=n.y+v[1]*.5;if(Math.hypot(nx-n.hx,ny-n.hy)<70&&!stBlocked(n,nx,ny)){n.x=nx;n.y=ny;n.anim++}else{n.mv=0;n.t=20}}else n.anim=0}
  for(const n of SG.npcs)if(n.fixed&&!n.hidden&&Math.hypot(SG.x-n.x,SG.y-n.y)<90)n.dir=stFace(n,SG.x,SG.y);
+ if(SG.st==='d10'){const a=stNpc('padre');if(a&&Math.hypot(a.x-SG.x,a.y-SG.y)<55){a.dir=stFace(a,SG.x,SG.y);return stEvent('padre',a)}}
+ if(SG.st==='t9'&&SG.c==='taranto'&&Math.hypot(SG.m.alhambra[0]-SG.x,SG.m.alhambra[1]-SG.y)<34){SG.dir=3;return stEvent('alhambra')}
+ if(SG.st==='d8'){const a=stNpc('arati');if(a&&Math.hypot(a.x-SG.x,a.y-SG.y)<60){a.dir=stFace(a,SG.x,SG.y);return stEvent('arati',a)}}
  // oggetti da raccogliere
  for(const it of SG.items)if(!it.got&&Math.hypot(it.x-SG.x,it.y-SG.y)<18){it.got=1;tone(880,1760,.18,'square',.08);tone(1320,2400,.2,'sine',.06,.09);SG.fx.push({x:it.x,y:it.y,t:0});
   const g=stGot();if(SG.st==='t2'){SG.obj='Ritrova le retine di cozze ('+g+'/3)';if(g>=3){stSet('t3','Riporta le cozze al pescatore');stDlg([['PIETRO','Ecco l\'ultima retina! Torno dal pescatore.']])}}
@@ -1324,7 +1458,8 @@ function storyStep(km,ent,esc,t){
  const T=SG.m.target;
  if(!SG.out&&Math.hypot(SG.x-T[0],SG.y-T[1])<50){if(SG.st==='t0')return stEvent('church');if(SG.st==='a4'&&SG.crossed)return stEvent('gate')}
  if(SG.c==='aero'&&SG.st==='a4'&&!SG.crossed&&SG.x>762){SG.crossed=1;SG.lost=0;SG.obj='Vai al gate A3';tone(990,990,.1,'square',.08);tone(1480,1480,.18,'square',.08,.1);stDlg([['RICO','Passati! Mi sento già in India.']]);return}
- if(SG.c==='darj'&&!SG.open&&!SG.cd&&SG.x>390&&SG.x<570&&SG.y<1472&&SG.y>1420){SG.cd=200;const g=stNpc('guard');g.dir=stFace(g,SG.x,SG.y);return stEvent('guard',g)}
+ if(SG.c==='darj'&&!SG.open&&!SG.cd&&Math.abs(SG.x-SG.m.temple[0])<90&&SG.y<SG.m.temple[1]-14&&SG.y>SG.m.temple[1]-66){SG.cd=200;const g=stNpc('guard');g.dir=stFace(g,SG.x,SG.y);return stEvent('guard',g)}
+ if(SG.npcs.some(n=>n.chase)){SG.talkReq=0;return}
  if(adv||SG.talkReq){SG.talkReq=0;const n=stNear();if(n)return stInteract(n);if(stAtDoor())return stLeave()}
 }
 function stSprite(n,dir,anim,moving,x,y){
@@ -1350,7 +1485,7 @@ function drawStory(){
  const X0=-OXV;c.fillStyle='#000';c.fillRect(X0,0,VW,H);
  if(!SG||SG.load||!STY.ready){txt('CARICAMENTO...',W/2,H/2-4,8,'#f6e9dc','center');return}
  if(SG.end){
-  c.fillStyle='#0b0a14';c.fillRect(X0,0,VW,H);gold('FINE CAPITOLO 1',W/2,96,20);txt('Pietro ha battuto Rico e Arpan!',W/2,134,8,'#f6e9dc','center');txt('Il viaggio continua...',W/2,152,8,'#b8a8a0','center');
+  c.fillStyle='#0b0a14';c.fillRect(X0,0,VW,H);gold('FINE CAPITOLO 1',W/2,96,20);txt('Pietro, Rico e Arpan sono di nuovo insieme!',W/2,134,8,'#f6e9dc','center');txt('Il viaggio continua...',W/2,152,8,'#b8a8a0','center');
   if(SG.endT>90&&(G.t>>5)%2)txt(TOUCH?'TOCCA PER TORNARE AL MENU':'PREMI PER TORNARE AL MENU',W/2,200,8,'#ffd23f','center');return}
  if(SG.travel){const T=SG.travel,mm=STY.meta.travel[T.map],im=STY.img['tr_'+T.map+'.png'],L0=X0+(VW-480)/2;
   c.drawImage(im,0,0,480,270,L0,0,480,270);
@@ -1364,7 +1499,7 @@ function drawStory(){
   if(T.map==='world'){c.fillStyle='#f4f4f4';c.fillRect(-9,-2,18,4);c.beginPath();c.moveTo(-2,-2);c.lineTo(-6,-10);c.lineTo(0,-10);c.lineTo(4,-2);c.moveTo(-2,2);c.lineTo(-6,10);c.lineTo(0,10);c.lineTo(4,2);c.fill();c.fillRect(-10,-5,3,10);c.fillStyle='#3a6ad0';c.fillRect(4,-1,4,2)}
   else{c.fillStyle='#2a6ad8';c.fillRect(-12,-4,24,8);c.fillStyle='#9cd0ff';for(let i=-9;i<10;i+=6)c.fillRect(i,-3,4,3);c.fillStyle='#e8e8e8';c.fillRect(-12,1,24,2)}
   c.restore();
-  rrect(L0+10.5,8.5,250,22,6,'rgba(250,240,210,.95)','#78502c');txt(T.map==='world'?'IN VOLO VERSO L\'INDIA':'IN TRENO VERSO BARI',L0+20,16,8,'#50321e','left',null);
+  rrect(L0+10.5,8.5,250,22,6,'rgba(250,240,210,.95)','#78502c');txt((T.map==='world'?'IN VOLO VERSO ':'IN TRENO VERSO ')+(T.nb==='DARJEELING'?'L\'INDIA':T.nb),L0+20,16,8,'#50321e','left',null);
   txt('© OpenStreetMap, Overture Maps, Natural Earth',W/2,258,8,'rgba(255,255,255,.7)','center');
   return}
  const m=SG.m,{camx,camy,ox}=stScreen();
@@ -1373,10 +1508,11 @@ function drawStory(){
  for(const it of SG.items)if(!it.got)stItem(it,SX(it.x),SY(it.y));
  const S=[...SG.npcs.filter(n=>!n.hidden).map(n=>[n.y,()=>stSprite(n.n,n.dir,n.anim,n.mv||n.anim>0,SX(n.x),SY(n.y))]),[SG.y,()=>{stSprite('pietro',SG.dir,SG.anim,SG.moving,SX(SG.x),SY(SG.y));if(SG.excl>0){const ex=SX(SG.x),ey=SY(SG.y)-68-(SG.excl>50?(SG.excl-50):0);rrect(ex-6.5,ey-.5,13,16,3,'#fff','#c02020');txt('!',ex,ey+4,8,'#c02020','center',null)}}]];
  if(SG.fol){const F=SG.fol;S.push([F.y-.1,()=>stSprite('rico',F.dir,F.anim,F.mv||F.anim>0,SX(F.x),SY(F.y))])}
+ if(SG.fol2){const F=SG.fol2;S.push([F.y-.2,()=>stSprite('arpan',F.dir,F.anim,F.mv||F.anim>0,SX(F.x),SY(F.y))])}
  if(SG.c==='aero'){const gx=SX(746),gy=SY(428);c.fillStyle=SG.open?'rgba(80,230,120,.35)':'rgba(230,60,60,.3)';c.fillRect(gx-12,gy-22,24,44);c.fillStyle=SG.open?'#5cf08a':'#f05050';c.beginPath();c.arc(gx,gy-28,4,0,7);c.fill()}
  S.sort((a,b)=>a[0]-b[0]).forEach(s=>s[1]());
  c.drawImage(STY.img['over_'+SG.c+'.png'],camx,camy,Math.min(VW,m.W),H,X0+ox,0,Math.min(VW,m.W),H);
- for(const f of SG.fx){c.globalAlpha=1-f.t/40;txt('+1',SX(f.x),SY(f.y)-24-f.t*.6,8,'#ffd23f','center');c.globalAlpha=1}
+ for(const f of SG.fx){if(f.t<0)continue;c.globalAlpha=Math.max(0,1-f.t/(f.s?70:40));txt(f.s||'+1',SX(f.x),SY(f.y)-24-f.t*.6,8,f.s?'#ff5a7a':'#ffd23f','center');c.globalAlpha=1}
  const walking=stWalking(),tg=stTarget();
  // punto esclamativo sopra chi ha una missione
  const quest=stQuest();
