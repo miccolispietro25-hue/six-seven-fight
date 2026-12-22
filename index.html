@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23x';
+const BUILD='ssf-2026-12-23y';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1227,7 +1227,7 @@ function stEvent(k,npc){
   if(c==='taranto'){stSet('t1','Trova i soldi per il biglietto per Bari');stDlg([SAY(P,'Taranto, Piazza del Carmine.'),SAY(P,'Sì, mi ricordo quando io, Arpan, Rico, Iacopo, Licciardello e Cristian Scaglioso ce la facevamo fino alla mattina, la notte dei Misteri.'),SAY(P,'Ci divertivamo e ci ubriacavamo... mi mancano.'),SAY(P,'Però tutti, per un motivo o per un altro, se ne sono andati.'),SAY(P,'Basta, mi sono stancato. Voglio di nuovo rivederli, voglio stare con loro. Adesso vado da loro.'),SAY(P,'Il primo sarà Rico. Vado a Bari.'),SAY(P,'(Però non c\'ho soldi... non so come fare.)')])}
   if(c==='bari'){stSet('b0','Trova Rico (chiedi ai passanti)');stDlg([SAY(P,'Bari Vecchia! Che profumo di focaccia...'),SAY(P,'Rico non risponde al telefono. Tipico.'),SAY(P,'Qui lo conoscono tutti, dice lui. Vediamo se è vero: chiedo in giro.')])}
   if(c==='aero'){stSet('a0','Scopri come si fa il biglietto (chiedi in giro)');stDlg([SAY(R,'Aeroporto di Bari! Io un volo per l\'India non l\'ho mai preso.'),SAY(P,'Nemmeno io. Come si fa il biglietto?'),SAY(R,'E che ne so? Chiedi a qualcuno, io ti seguo.'),SAY(P,'Sempre io devo fare tutto...')])}
-  if(c==='darj'){stSet('d0','Trova Arpan (chiedi ai passanti)');stDlg([SAY(P,'Darjeeling... guarda che montagne! Quello è l\'Himalaya.'),SAY(R,'Che freddo, mamma mia. E io sono venuto in canotta.'),SAY(P,'Ora dobbiamo trovare Arpan. Chiediamo in giro.')])}
+  if(c==='darj'){stSet('d0','Trova Arpan (chiedi ai passanti)');stDlg([SAY(R,'Pie come stanno i capelli?'),SAY(P,'Quali capelli?'),SAY(R,'...'),SAY(P,'Darjeeling... guarda che montagne! Quello è l\'Himalaya.'),SAY(R,'Che freddo, mamma mia. E io sono venuto in canotta.'),SAY(P,'Ora dobbiamo trovare Arpan. Chiediamo in giro.')])}
   return}
  if(k==='church'){stSet('t1','Cerca il pescatore vicino alla piazza');stDlg([SAY(P,'Eccola. Quante volte ci sono passato davanti...'),SAY(P,'Ora mi serve un biglietto del treno per Bari. E non ho un euro.'),SAY(P,'Il pescatore della piazza conosce tutti. Magari mi aiuta lui.')]);return}
  if(k==='pescatore'){const PE='PESCATORE';
