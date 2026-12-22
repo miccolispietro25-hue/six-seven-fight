@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-22x';
+const BUILD='ssf-2026-12-22y';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1077,7 +1077,7 @@ function stCity(ch,after){
  if(after){const b=c==='bari'?'rico':'arpan',B=stNpc(b);SG.x=B.x;SG.y=B.y+30;SG.dir=3;SG.banner=0;SG.st=c==='bari'?'b4':'d6';SG.found=true;SG.open=1;
   if(SG.fol){SG.fol.x=SG.x+20;SG.fol.y=SG.y+6}
   if(c==='darj'){const g=stNpc('guard');g.x-=32}
-  if(after==='bwin')return stEvent('bwin');stEvent('retry');return}
+  if(after==='bwin')return stEvent('bwin');SG.retry=1;stEvent('retry');return}
  stEvent('intro');
 }
 const stNpc=id=>SG.npcs.find(n=>n.id===id);
@@ -1105,16 +1105,17 @@ function stEvent(k,npc){
  if(k==='church'){stSet('t1','Cerca il pescatore vicino alla piazza');stDlg([SAY(P,'Eccola. Quante volte ci sono passato davanti...'),SAY(P,'Ora mi serve un biglietto del treno per Bari. E non ho un euro.'),SAY(P,'Il pescatore della piazza conosce tutti. Magari mi aiuta lui.')]);return}
  if(k==='pescatore'){const PE='PESCATORE';
   if(SG.st==='t1'){stDlg([SAY(PE,"Uè cumbà! Ce jè 'sta facce longhe? Ce è successe?"),SAY(P,'Devo andare a Bari, ma mi serve il biglietto del treno.'),SAY(PE,"Ije tènghe 'nu biglietto ca nan me serve. Ma prime aiùteme tu."),SAY(PE,"'U vìende s'ha purtate trè retine de cozze. Stonne sparse p'u quartiere."),SAY(PE,"Purtamìlle e 'u biglietto jè 'u tuje. Parola de piscatore!")],()=>{stItems('cozze');stSet('t2','Ritrova le retine di cozze (0/3)')},npc);return}
-  if(SG.st==='t2'){stDlg([SAY(PE,'Ne è acchiate '+stGot()+' sobbre a trè. Mena, ca le cozze nan aspèttene!')],null,npc);return}
+  if(SG.st==='t2'){stDlg([SAY(PE,'meh no t muev'),SAY(PE,'Ne è acchiate '+stGot()+' sobbre a trè. Mena, ca le cozze nan aspèttene!')],null,npc);return}
   if(SG.st==='t3'){stDlg([SAY(PE,"Le cozze mie! Sì 'nu grande, cumbà."),SAY(PE,"Tìne, 'u biglietto pe' Bari. Fà bbuon viaggio!"),SAY(P,'Grazie mille! Bari, arrivo!')],()=>stTravel('ita',[17.24,40.47],[16.87,41.12],'TARANTO','BARI',1),npc);return}
   return stTalk(npc)}
  if(k==='rico'){
   if(SG.st==='b0'){stDlg([SAY(R,'Uè Pietro! Sei venuto davvero.'),SAY(R,'Aspetta, fatti guardare... ma hai messo su la pancetta?'),SAY(P,'Ma che dici? E\' massa!'),SAY(R,'Massa, eh? Vediamo. Contrai il muscolo.'),SAY(P,'...Così?'),SAY(R,'Bella pelle!'),SAY(R,'E quello squat che hai messo nelle storie? Sembravi una sedia pieghevole.'),SAY(P,'Va bene, va bene! Sono qui per sfidarti!'),SAY(R,'A stomaco vuoto non combatto. Portami la focaccia della nonna: sta vicino alla Basilica di San Nicola.'),SAY(P,'Mi fai fare pure il fattorino... va bene!')],()=>{SG.found=true;stSet('b1','Prendi la focaccia dalla nonna')},npc);return}
+  if(SG.st==='b4'&&SG.retry){stDlg([SAY(R,'mena trmò'),SAY(R,'Facciamo la rivincita?'),SAY(P,'SIX... SEVEN... FIGHT!')],()=>stFight(0,4,0),npc);return}
   if(SG.st==='b4'){stDlg([SAY(P,'Ecco la focaccia. Ancora calda.'),SAY(R,'Mmm... la migliore di Bari. Tu non la mangi, eh? Sei in definizione.'),SAY(P,'Sono in MASSA!'),SAY(R,'Sì, la massa grassa. Se vuoi andare da Arpan in India, prima devi battere me!'),SAY(P,'SIX... SEVEN... FIGHT!')],()=>stFight(0,4,0),npc);return}
-  stDlg([SAY(R,['E la focaccia? Senza focaccia niente sfida!','Intanto che aspetti, fammi dieci flessioni. Fatte bene, però.','Quel bicipite lì è un fagiolo, eh.'][Math.random()*3|0])],null,npc);return}
+  stDlg([SAY(R,'mena trmò'),SAY(R,['E la focaccia? Senza focaccia niente sfida!','Intanto che aspetti, fammi dieci flessioni. Fatte bene, però.','Quel bicipite lì è un fagiolo, eh.'][Math.random()*3|0])],null,npc);return}
  if(k==='nonna'){const NO='NONNA';
   if(SG.st==='b1'){stDlg([SAY(NO,"Uè bell'uagnò! Sì l'amiche de Rico? 'A focacce, 'u sacce."),SAY(NO,"Mò t'a prepare. Ma prime và salute San Nicola 'nda Basiliche."),SAY(NO,"Ci vène a Bare e nan salute San Nicola, nan ha viste Bare!")],()=>stSet('b2','Saluta San Nicola davanti alla Basilica'),npc);return}
-  if(SG.st==='b2'){stDlg([SAY(NO,"Prime San Nicola, po' 'a focacce. 'A Basiliche stè qua nnanze!")],null,npc);return}
+  if(SG.st==='b2'){stDlg([SAY(NO,'meh, muvt'),SAY(NO,"Prime San Nicola, po' 'a focacce. 'A Basiliche stè qua nnanze!")],null,npc);return}
   if(SG.st==='b3'){stDlg([SAY(NO,"Brave uagnò. Tìne 'a focacce, appena sfurnate."),SAY(NO,"E dìcce a Rico ca chiamasse a mamme ogne tande!"),SAY(P,'Grazie nonna! Glielo dico.')],()=>stSet('b4','Porta la focaccia a Rico'),npc);return}
   return stTalk(npc)}
  if(k==='basilica'){stSet('b3','Torna dalla nonna');stDlg([SAY(P,'La Basilica di San Nicola. E\' enorme...'),SAY(P,'Ciao San Nicola. Dammi una mano oggi, mi serve.')]);return}
@@ -1143,6 +1144,7 @@ function stEvent(k,npc){
   if(SG.st==='d4'){stDlg([SAY(TE,'Foglie perfette! Ecco il chai, bollente.'),SAY(TE,'Portalo al guardiano del tempio. Corri, prima che si raffreddi!')],()=>stSet('d5','Porta il chai al guardiano del tempio'),npc);return}
   return stTalk(npc)}
  if(k==='arpan'){
+  if(SG.st==='d6'&&SG.retry){stDlg([SAY(A,'cumba, manisct però'),SAY(P,'SIX... SEVEN... FIGHT!')],()=>stFight(1,1,1),npc);return}
   if(SG.st==='d6'){stDlg([SAY(ML,'Chi osa disturbare la meditazione del Monaco Leone?'),SAY(P,'Arpan?! Sono io, Pietro!'),SAY(A,'Cumbà, che cazzo vuoi? Che ci fai qua?'),SAY(P,'Come che ci faccio? Non ti manco? Stavamo sempre insieme!'),SAY(A,'No. Da quando Martina non mi vuole più mi sono stancato di tutto. Sono tornato qua.'),SAY(A,'E adesso qui sto bene. Sono felice. Tutti mi amano, mi adorano come un monaco.'),SAY(A,'Qui non sono più Arpan. Qui sono il Monaco Leone.'),SAY(R,'Monaco Leone? Ma se l\'anno scorso mangiavi le patatine sul divano!'),SAY(A,'E pure tu sei qua? Peggio ancora.'),SAY(R,'Vediamo il re della montagna: contrai il muscolo.'),SAY(A,'...'),SAY(R,'Bella pelle pure tu!'),SAY(A,'BASTA! Volete riportarmi indietro? Prima dovete battere il Leone.'),SAY(P,'SIX... SEVEN... FIGHT!')],()=>stFight(1,1,1),npc);return}
   return}
  if(k==='retry'){const b={bari:'RICO',darj:'ARPAN'}[c];stDlg([SAY(b,c==='bari'?'Tutto qui? Più cardio e meno divano. Riprova quando vuoi.':'Il Leone ti aspetta. Riposati e riprova quando vuoi.')]);SG.obj='Sfida di nuovo '+b[0]+b.slice(1).toLowerCase();return}
