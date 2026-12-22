@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23f';
+const BUILD='ssf-2026-12-23g';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
