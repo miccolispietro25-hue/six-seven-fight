@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23z';
+const BUILD='ssf-2026-12-24a';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1028,8 +1028,13 @@ const SGP={
   ['nonno','ZI\' MICHELE',"Uè, ce sì, 'u turista?","Bella sciurnate, ma 'u sole sciaccuèsce.","Rico? Uno convinto del nulla, glielo dico in italiano così capisce bene. Muscoli tanti, pensieri pochi.","Ai tempi miei la palestra era zappare.","San Nicola fasce 'u miracule, ma cu Rico nan ge pote nudde.",0]],
  pub:[
   ['pescatore','PESCATORE',"Ue uagnò, assìttete e bevìme!","Iì stoche qua da stamatine, nan sacce manghe ce tiempe face.","Rico? Quidde ca ordine l'acqua frizzante? Sì, 'u canosce.","L'Alhambra stè aperta da quanne iì ere guagnone.","'A birra a la spina qua jè 'a meglie de Taranto.",0],
-  ['nonno','NONNO',"Ue, piccinnì. Sedete, sedete.","Una birretta ogni tanto non ha mai fatto male a nessuno.","Rico? Ah, il barese! Viene qua e parla solo di proteine.","Io qua venivo con la buonanima di mia moglie.","Il barista fa i panini più buoni di tutta Piazza Zara.",0],
-  ['ragazza','MARTINA?',"No. Non ti conosco. Non chiedere.","Sto aspettando le mie amiche.","Rico? Quello delle foto allo specchio? Mamma mia.","Non sono quella Martina. Ce ne stanno tante di Martine a Taranto.","Se vedi uno grasso che dice di essere un re, digli che non ci sono.",0]],
+  ['nonno','NONNO',"Ue, piccinnì. Sedete, sedete.","Una birretta ogni tanto non ha mai fatto male a nessuno.","Rico? Ah, il barese! Viene qua e parla solo di proteine.","Io qua venivo con la buonanima di mia moglie.","Il barista fa i panini più buoni di tutta Piazza del Carmine.",0],
+  ['ragazzo','UBRIACO',"Uèèè... tu... tu sì 'u frate mije! Hic!","Ce bella serata... o jè matine? Hic!","Rico? Rico jè... jè nu poste addò se mange? Hic!","Iì nan so mbriache... so sule felice. Hic!","Mo cande! Ah Taranto, Taranto bella... Hic!",0],
+  ['ragazza','MARTINA?',"No. Non ti conosco. Non chiedere.","Sto aspettando le mie amiche.","Rico? Quello delle foto allo specchio? Mamma mia.","Non sono quella Martina. Ce ne stanno tante di Martine a Taranto.","Se vedi uno grasso che dice di essere un re, digli che non ci sono.",0],
+  ['turista','TURISTA',"Ciao amico! Dove... dove sono? Hic!","Bellissima Italia! Tutto gira! Hic!","Rico? Io conosco solo... birra. Birra è mio amico. Hic!","Io venuto per vedere il mare... trovato birra. Hic!","Domani visito Taranto. Oggi visito... pavimento. Hic!",0],
+  ['signora','SIGNORA',"Buonasera, uagnò.","Mio marito sta al terzo boccale. Domani lo sento io.","Rico? No, ma se è uno che beve poco, mandalo da mio marito.","Io prendo solo un amaro, poi a casa.","Qua il venerdì sera non si trova manco un posto.",0],
+  ['vigile','VIGILE',"Stasera nan so vigile, so nu cristiane! Hic!","Nisciuna multa stasera... sule birre! Hic!","Rico? Se 'u vède ci facce 'a multa pe' troppe muscule. Hic!","Pietro... tu me pare canosciute... boh. Hic!","Iì me ricorde de tutte... ma nan me ricorde addò ho parcheggiate. Hic!",0],
+  ['ragazzo','STUDENTE',"Ue! Pure voi qua stasera?","Domani ho l'esame ma vabbè, una birra non fa niente.","Rico? Quello grosso di Bari? Una volta ha fatto le flessioni qua sopra il bancone.","Qua i panini col polpo sono la fine del mondo.","Il barista ti fa lo sconto se gli dici che sei studente.",0]],
  chiesa:[
   ['signora','SIGNORA',"Shh... qui si prega, uagnò.","Sì, ma qua dentro stè sempe 'u frische.","Rico? Ije prego pure pe' isse, ca ne tène bisogne.","Ogni anne, 'a notte d'i Misteri, parte tutte da qua.","Ije vènghe ogni matine a dìcere 'u rosarie.",0],
   ['nonno','SACRESTANO',"Benvenuto nella Chiesa del Carmine.","Bella, sì. Ma qui dentro conta solo la pace.","Rico? Non lo vedo in chiesa da un pezzo...","Da qui la notte del Giovedì Santo escono le poste dei perdùne.","La statua della Madonna del Carmine è amatissima a Taranto.",0]],
@@ -1204,7 +1209,7 @@ function stCity(ch,after){
  if(c==='aero'||c==='darj')SG.fol={x:SG.x+18,y:SG.y+8,dir:0,anim:0,mv:0};
  stParty();
  if(after==='load')return;
- if(after==='fin'){SG.st='t9';SG.obj='Entra all\'Alhambra in Piazza Zara e vai al bancone';stParty();SG.fol2={x:SG.x+30,y:SG.y+14,dir:0,anim:0,mv:0};SG.trail2=[];stEvent('fin');return}
+ if(after==='fin'){SG.st='t9';SG.obj='Entra all\'Alhambra vicino Piazza del Carmine e vai al bancone';stParty();SG.fol2={x:SG.x+30,y:SG.y+14,dir:0,anim:0,mv:0};SG.trail2=[];stEvent('fin');return}
  if(after){const b=c==='bari'?'rico':'arpan',B=stNpc(b);SG.x=B.x;SG.y=B.y+30;SG.dir=3;SG.banner=0;SG.st=c==='bari'?'b4':'d6';SG.found=true;SG.open=1;
   if(SG.fol){SG.fol.x=SG.x+20;SG.fol.y=SG.y+6}
   if(c==='darj'){const g=stNpc('guard');g.x-=32}
@@ -1294,7 +1299,7 @@ function stEvent(k,npc){
   stDlg([SAY(A,'Scusa, sto cercando mio padre. Tu lo conosci?'),SAY(SI,'Tuo padre? Guarda, non lo so... qui passa tanta gente. Come si chiama?'),SAY(A,'Non me lo ricordo bene... ero piccolo.'),SAY(R,'Non ti ricordi come si chiama tuo padre?!'),SAY(A,'Cumbà, ero piccolo!'),SAY(SI,'Mmm...'),SAY(A,'Però noi ci assomigliamo davvero tanto.'),SAY(P,'(sottovoce) Ri, ma sono uguali. Stessa faccia, stessa panza.'),SAY(R,'(sottovoce) Sembra Arpan tra trent\'anni, dopo una vita di momo.'),SAY(SI,'Scusami, ma tu come ti chiami?'),SAY(A,'Io mi chiamo Arpan. E tu chi sei?'),SAY(SI,'(lo guarda bene) ...Oddio. Figlio mio! Io mi chiamo Arpanovic, sono tuo padre! Non ci vediamo da tantissimo tempo!'),SAY(R,'ARPANOVIC?!'),SAY(P,'Cumba non ci credo... si chiama Arpanovic...'),SAY(A,'stai zitto Porcodio.'),SAY(PA,'Mi chiamano così perché da giovane ho fatto il camionista in Serbia per tre anni.'),SAY(R,'Ma ce stè dice quist...')],
    ()=>{npc.p.nm=PA;stHug(npc,()=>stDlg([SAY(PA,'(lo abbraccia) Figlio mio! Sei diventato un uomo. Un uomo grosso, ma un uomo.'),SAY(A,'Papà... ma perché non sei mai tornato a casa?'),SAY(PA,'Mi vergognavo. Ogni giorno dicevo: domani torno. Sono passati quindici anni.'),SAY(A,'Tale padre, tale figlio. Io mi sono chiuso in un tempio.'),SAY(P,'Allora è di famiglia: quando vi vergognate, sparite.'),SAY(PA,'Adesso basta sparire. Vado subito da tua madre. Speriamo che non abbia la ciabatta in mano.'),SAY(A,'Ce l\'ha, papà. Ce l\'ha sempre.'),SAY(PA,'E voi due chi siete?'),SAY(P,'Pietro e Rico, da Taranto. I suoi migliori amici.'),SAY(PA,'Allora portatelo a festeggiare. Io e sua madre abbiamo tanto da dirci. Arpan, vai. E stavolta torna.'),SAY(A,'Torno, papà. Promesso.'),SAY(P,'Ragazzi... si torna a Taranto!')],
     ()=>stTravel('world',[88.32,26.68],[16.76,41.14],'DARJEELING','BARI',()=>stTravel('ita',[16.87,41.12],[17.24,40.47],'BARI','TARANTO',()=>stCity(0,'fin'))),npc))},npc);return}
- if(k==='fin'){stDlg([SAY(P,'Taranto. Casa.'),SAY(A,'Quanto mi è mancata. Il mare, i Misteri, i panzerotti...'),SAY(R,'Si festeggia! Birra all\'Alhambra, in Piazza Zara?'),SAY(P,'Andiamo!')]);return}
+ if(k==='fin'){stDlg([SAY(P,'Taranto. Casa.'),SAY(A,'Quanto mi è mancata. Il mare, i Misteri, i panzerotti...'),SAY(R,'Si festeggia! Birra all\'Alhambra, vicino Piazza del Carmine?'),SAY(P,'Andiamo!')]);return}
  if(k==='barista'){if(SG.st!=='t9')return stDlg([['BARISTA',"Ue Pietro! Ce te pigghie? Quanne vène 'a cumbagnia, chiamame."],['PIETRO','Mo no, grazie. Passo dopo.']],null,npc);return stEvent('alhambra',npc)}
  if(k==='alhambra'){SG.st='t10';SG.obj='';
   stDlg([SAY('BARISTA',"Ue uagnù! Ce ve dogne?"),SAY(P,'Tre birre, grazie.'),SAY(R,'Per me analcolica. Sono in definizione.'),SAY(P,'Ri, all\'Alhambra l\'analcolica non esiste.'),SAY(R,'...Allora normale. Ma piccola.'),SAY('BARISTA','Ecco qua: tre birre belle fredde. Salute, uagnù!'),SAY(P,'Salute!'),
@@ -1358,9 +1363,9 @@ function stChoose(k){const M=SG.menu,n=M.n,p=n.p||{},nm=p.nm||'';SG.menu=null;SN
 }
 function stEnter(kk,door){const s=SG,k=kk||SGIN[s.c],m=STY.meta[k];s.out={c:s.c,m:s.m,npcs:s.npcs,items:s.items,pets:s.pets,x:s.x,y:s.y,door:door||s.m.door};s.pets=[];
  s.c=k;s.inT=0;s.saidN=0;s.m=m;s.x=m.start[0];s.y=m.start[1];s.dir=3;s.items=[];s.goal=null;s.fade=24;s.banner=120;s.npcs=[];
- SGP[k].forEach((P,i)=>{const p=m.spawns[i];s.npcs.push({n:P[0],p:stPers([0].concat(P)),x:p[0],y:p[1],hx:p[0],hy:p[1],dir:3,t:999,mv:0,anim:0,li:i,fixed:1})});
+ SGP[k].forEach((P,i)=>{const p=m.spawns[i];s.npcs.push({n:P[0],p:stPers([0].concat(P)),x:p[0],y:p[1],hx:p[0],hy:p[1],dir:k==='pub'?0:3,t:999,mv:0,anim:0,li:i,fixed:1,drunk:k==='pub'&&['UBRIACO','TURISTA','VIGILE'].includes(P[1]),reach:k==='pub'?[34,58]:0})});
  for(const [F,dx] of [[s.fol,18],[s.fol2,30]])if(F){F.x=s.x+dx;F.y=s.y+8}s.trail=[];s.trail2=[];
- if(k==='pub'){const b=m.barista;s.npcs.push({id:'barista',n:'ragazzo',p:{nm:'BARISTA'},x:b[0],y:b[1]-17,dir:0,anim:0,fixed:1,li:0,reach:1})}
+ if(k==='pub'){const b=m.barista;s.npcs.push({id:'barista',n:'ragazzo',p:{nm:'BARISTA'},x:b[0],y:b[1]-17,dir:0,anim:0,fixed:1,li:0,reach:[70,62]})}
  tone(500,500,.25,'sine',.05);if(k==='pub'){s.said7=1;stDlg([['PIETRO',SG.st==='t9'?"Eccoci all'Alhambra. Andiamo al bancone a prendere le birre.":"Ah, l'Alhambra. Quanti ricordi qua dentro."]]);return}if(k==='basilica'){stDlg([['PIETRO','(Quanto è bella...)'],['PIETRO','(mamma ce fridd a qua indr)']]);return}s.said7=0;stDlg([['PIETRO','mo e quand è bell a qua']])}
 function stDoor(){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(140,t);o.frequency.linearRampToValueAtTime(230,t+.18);o.frequency.linearRampToValueAtTime(110,t+.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.linearRampToValueAtTime(.0001,t+.55);const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=3;o.connect(f).connect(g).connect(MAST);o.start(t);o.stop(t+.6);noise(.08,'lowpass',600,200,.35,1,.55);tone(90,60,.12,'sine',.25,.56)}
 const stAtDoor=()=>!!SG.out&&SG.y>SG.m.H-46&&Math.abs(SG.x-SG.m.W/2)<34;
@@ -1405,7 +1410,7 @@ function stInteract(n){n.dir=stFace(n,SG.x,SG.y);SG.dir=stFace(SG,n.x,n.y);n.mv=
  const go=()=>{if(n.id)return stEvent(n.id,n);stTalk(n)};
  const g=n.n==='nonno'?'ue u zi':(n.n==='signora'||n.n==='nonna_ba')?'oe bella':null;
  if(g)return stDlg([['PIETRO',g]],go,n);go()}
-function stNear(){const v=DIRV[SG.dir],fx=SG.x+v[0]*14,fy=SG.y+v[1]*10;let best=null,bd=30;for(const n of SG.npcs){if(n.hidden)continue;let d=Math.min(Math.hypot(n.x-fx,(n.y-fy)*1.3),Math.hypot(n.x-SG.x,(n.y-SG.y)*1.3)*1.2);if(n.reach)d=Math.abs(n.x-SG.x)<70&&SG.y-n.y<62?1:99;if(d<bd){bd=d;best=n}}return best}
+function stNear(){const v=DIRV[SG.dir],fx=SG.x+v[0]*14,fy=SG.y+v[1]*10;let best=null,bd=30;for(const n of SG.npcs){if(n.hidden)continue;let d=Math.min(Math.hypot(n.x-fx,(n.y-fy)*1.3),Math.hypot(n.x-SG.x,(n.y-SG.y)*1.3)*1.2);if(n.reach)d=Math.abs(n.x-SG.x)<n.reach[0]&&SG.y-n.y<n.reach[1]&&SG.y>n.y?1:99;if(d<bd){bd=d;best=n}}return best}
 function storyStep(km,ent,esc,t){
  if(!SG||SG.load||!STY.ready)return;
  if(SG.pause){const P=SG.pause;if(P.msg>0){P.msg--;if(P.msg===0)SG.pause=null;return}
@@ -1488,6 +1493,7 @@ function storyStep(km,ent,esc,t){
  if(SG.st==='d8'){const a=stNpc('arati');if(a&&Math.hypot(a.x-SG.x,a.y-SG.y)<60){a.dir=stFace(a,SG.x,SG.y);return stEvent('arati',a)}}
  // oggetti da raccogliere
  stPetStep();
+ if(SG.c==='pub'&&(SG.ht=(SG.ht||0)+1)%110===0){const D=SG.npcs.filter(n=>n.drunk);if(D.length){const n=D[Math.random()*D.length|0];SG.fx.push({x:n.x,y:n.y-34,t:0,s:'hic!',c:'#ffe08a'})}}
  for(const it of SG.items)if(!it.got&&Math.hypot(it.x-SG.x,it.y-SG.y)<18){it.got=1;tone(880,1760,.18,'square',.08);tone(1320,2400,.2,'sine',.06,.09);SG.fx.push({x:it.x,y:it.y,t:0});
   const g=stGot();if(SG.st==='t2'){SG.obj='Ritrova le retine di cozze ('+g+'/3)';if(g>=3){stSet('t3','Riporta le cozze al pescatore');stDlg([['PIETRO','Ecco l\'ultima retina! Torno dal pescatore.']])}}
   if(SG.st==='d3'){SG.obj='Raccogli le foglie di tè ('+g+'/3)';if(g>=3){stSet('d4','Torna dal venditore di tè');stDlg([['PIETRO','Tre foglie fresche! Torno dal venditore di tè.'],['RICO','Io ne ho raccolta una, ma me la sono mangiata.']])}}}
@@ -1548,7 +1554,8 @@ function drawStory(){
  c.drawImage(STY.img['map_'+SG.c+'.png'],camx,camy,Math.min(VW,m.W),H,X0+ox,0,Math.min(VW,m.W),H);
  const SX=x=>X0+ox+x-camx,SY=y=>y-camy;
  for(const it of SG.items)if(!it.got)stItem(it,SX(it.x),SY(it.y));
- const S=[...SG.npcs.filter(n=>!n.hidden).map(n=>[n.y,()=>stSprite(n.n,n.dir,n.anim,n.mv||n.anim>0,SX(n.x),SY(n.y))]),[SG.y,()=>{stSprite('pietro',SG.dir,SG.anim,SG.moving,SX(SG.x),SY(SG.y));if(SG.excl>0){const ex=SX(SG.x),ey=SY(SG.y)-68-(SG.excl>50?(SG.excl-50):0);rrect(ex-6.5,ey-.5,13,16,3,'#fff','#c02020');txt('!',ex,ey+4,8,'#c02020','center',null)}}]];
+ const S=[...SG.npcs.filter(n=>!n.hidden).map(n=>[n.y,()=>stSprite(n.n,n.dir,n.anim,n.mv||n.anim>0,SX(n.x)+(n.drunk?Math.round(Math.sin(G.t/16+n.li)*2):0),SY(n.y))]),[SG.y,()=>{stSprite('pietro',SG.dir,SG.anim,SG.moving,SX(SG.x),SY(SG.y));if(SG.excl>0){const ex=SX(SG.x),ey=SY(SG.y)-68-(SG.excl>50?(SG.excl-50):0);rrect(ex-6.5,ey-.5,13,16,3,'#fff','#c02020');txt('!',ex,ey+4,8,'#c02020','center',null)}}]];
+ if(m.tables)for(const T of m.tables)S.push([T[3],()=>c.drawImage(STY.img['map_'+SG.c+'.png'],T[0],T[1],T[2]-T[0],T[3]-T[1],SX(T[0]),SY(T[1]),T[2]-T[0],T[3]-T[1])]);
  for(const a of SG.pets||[])S.push([a.y-.3,()=>stPetDraw(a,SX(a.x),SY(a.y))]);
  if(SG.fol){const F=SG.fol;S.push([F.y-.1,()=>stSprite('rico',F.dir,F.anim,F.mv||F.anim>0,SX(F.x),SY(F.y))])}
  if(SG.fol2){const F=SG.fol2;S.push([F.y-.2,()=>stSprite('arpan',F.dir,F.anim,F.mv||F.anim>0,SX(F.x),SY(F.y))])}
