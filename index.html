@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23u';
+const BUILD='ssf-2026-12-23v';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1548,6 +1548,10 @@ function drawStory(){
  if(SG.c==='aero'){const gx=SX(746),gy=SY(428);c.fillStyle=SG.open?'rgba(80,230,120,.35)':'rgba(230,60,60,.3)';c.fillRect(gx-12,gy-22,24,44);c.fillStyle=SG.open?'#5cf08a':'#f05050';c.beginPath();c.arc(gx,gy-28,4,0,7);c.fill()}
  S.sort((a,b)=>a[0]-b[0]).forEach(s=>s[1]());
  c.drawImage(STY.img['over_'+SG.c+'.png'],camx,camy,Math.min(VW,m.W),H,X0+ox,0,Math.min(VW,m.W),H);
+ if(SG.c==='aero'){const bw=312,bh=66,bx=SX(548)-bw/2,by=SY(92);c.fillStyle='#6a6e78';c.fillRect(bx+40,by-60,3,60);c.fillRect(bx+bw-43,by-60,3,60);
+  rrect(bx+.5,by+.5,bw,bh,4,'#14161e','#b8bcc8');txt('PARTENZE · DEPARTURES',bx+bw/2,by+5,8,'#ffd23f','center',null);
+  [['AZ1612','MILANO','10:40','IMBARCO'],['6E2207','DARJEELING','11:30','GATE A3'],['FR3381','ROMA','11:50','IN ORARIO']].forEach((r,i)=>{const y=by+20+i*14,hi=i===1&&(G.t>>4)%2;
+   txt(r[0],bx+6,y,8,'#e8e8ee','left',null);txt(r[1],bx+70,y,8,hi?'#ffd23f':'#e8e8ee','left',null);txt(r[2],bx+170,y,8,'#e8e8ee','left',null);txt(r[3],bx+bw-6,y,8,'#ffb020','right',null)})}
  for(const f of SG.fx){if(f.t<0)continue;c.globalAlpha=Math.max(0,1-f.t/(f.s?70:40));txt(f.s||'+1',SX(f.x),SY(f.y)-24-f.t*.6,8,f.c||(f.s?'#ff5a7a':'#ffd23f'),'center');c.globalAlpha=1}
  const walking=stWalking(),tg=stTarget();
  // punto esclamativo sopra chi ha una missione
@@ -1559,9 +1563,6 @@ function drawStory(){
  // HUD
  txt('◀ MENU',X0+insL+6,6,8,'#f6e9dc');
  if(SG.banner>0){const a=Math.min(1,SG.banner/30);c.globalAlpha=a;rrect(W/2-130.5,46.5,260,22,6,'rgba(250,240,210,.96)','#78502c');txt(SGLOC[SG.c],W/2,54,8,'#50321e','center',null);if(SG.c!=='aero'&&!SG.out)txt('© OpenStreetMap contributors, Overture Maps Foundation',W/2,TOUCH?230:258,8,'rgba(255,255,255,.75)','center');c.globalAlpha=1}
- if(SG.c==='aero'&&walking){const bw=150,bx=X0+VW-insR-bw-4.5,by=20.5,F=[['MILANO','10:40'],['DARJEELING','11:30'],['ROMA','11:50']];
-  rrect(bx,by,bw,52,4,'rgba(16,18,26,.9)','rgba(200,200,210,.8)');txt('PARTENZE',bx+bw/2,by+4,8,'#ffd23f','center',null);
-  F.forEach((r,i)=>{const col=i===1?'#ffd23f':'#e8e8ee';txt(r[0],bx+8,by+16+i*11,8,col,'left',null);txt(r[1],bx+bw-8,by+16+i*11,8,col,'right',null)})}
  if(SG.obj&&walking){const L=wrapT(SG.obj,20),ow=(c.font=FONT(8),Math.max(...L.map(l=>c.measureText(l).width)))+26;rrect(X0+insL+4.5,20.5,ow,L.length*11+8,4,'rgba(14,8,12,.82)','rgba(255,210,63,.75)');txt('>',X0+insL+10,25,8,'#ffd23f','left',null);L.forEach((l,i)=>txt(l,X0+insL+20,25+i*11,8,'#ffd23f','left',null))}
  if(TOUCH&&walking){
   const [hx,hy]=stJoyHome(),on=JOY.id!=null,bx=on?JOY.bx:hx,by=on?JOY.by:hy;
