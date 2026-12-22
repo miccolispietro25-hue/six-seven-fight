@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23g';
+const BUILD='ssf-2026-12-23i';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -991,16 +991,16 @@ const STY={meta:null,names:null,img:{},col:{},ready:false};
 const SGP={
  taranto:[
   ['nonno','NONNO CICCIO',"Uè, uagnò! Ce stè cìrche?","Ah, 'na sciurnata bbelle! Ma 'u mare stè cchiù bbelle ancore.","Rico? Quidde stè a Bari, uagnò. Vattinne a Bari!","Ai tiempe mie 'u pesce se pigghiave cu le mane!","'A chiese d'u Carmine jè cchiù vecchie de me. E jè disce assaje!",0],
-  ['signora','ZIA MARIA',"Bell'a mamme! Mangiaste?","Sì, ma pigghiate 'na giacchetta, ca po' se fasce fridde!","Rico? Nan u sacce bbuène, ma pare ca stè a Bari. Salutamìlle!","Oggi fazze le orecchiette cu le cime de rape. Vìne a mangià!","Me nepote stè sempe cu 'stu ggiòche... Six seven... ce jè?",0],
+  ['signora','ZIA MARIA',"Bell'a mamme! è mangiat?","Sì, ma pigghiate 'na giacchetta, ca po' se fasce fridde!","Rico? Nan u sacce bbuène, ma pare ca stè a Bari. Salutamìlle!","Oggi fazze le orecchiette cu le cime de rape. Vìne a mangià!","Me nepote stè sempe cu 'stu ggiòche... Six seven... ce jè?",0],
   ['ragazza','GIULIA',"Ciao! Ce vuè?","Troppo! Stasera sciame a 'u lungomare.","Rico, quello che sta sempre in palestra? E\' a Bari, me l'ha detto mio cugino.","A Pasqua passano i Misteri. Pelle d'oca, te lo giuro.","Taranto ha due mari: Mar Grande e Mar Piccolo. Unica al mondo!",0],
   ['ragazzo','MIMMO',"Uè frà! Ce se disce?","Bella sì, ma ije stoche ancore cu 'a cape 'nd'u liette.","Rico? Stè a Bari, frà. Jè 'nu poche fissate cu 'a palestre.","Tu sì quidde d'u ggiòche d'i cazzotte? SIX SEVEN!","Te sfidasse, ma tènghe le scarpe nove.",0],
-  ['vigile','VIGILE',"Buongiorno. Tutto a posto?","Bella, sì. E niente risse in piazza, intesi? Solo nel videogioco.","Qui a Taranto non risulta nessun Rico. Prova a Bari.","Cammina sul marciapiede, giovanotto.","Da questa piazza vedo passare tutta Taranto.",0],
+  ['vigile','VIGILE URBANO',"Buongiorno. Tutto a posto?","Bella, sì. E niente risse in piazza, intesi? Solo nel videogioco.","Qui a Taranto non risulta nessun Rico. Prova a Bari.","Cammina sul marciapiede, giovanotto.","Da questa piazza vedo passare tutta Taranto.",0],
   ['turista','TURISTA',"Hello! Ehm... ciao!","Bellissima! A casa mia piove sempre.","Rico? Non conosco nessuno, sono un turista!","Non capisco il dialetto, ma tutti mi offrono da mangiare.","Ho mangiato le cozze crude. Sono ancora vivo!",0],
   ['nonno',"ZI' NICOLA","Ce jè, uagnò?","Bbelle, bbelle. 'U sole fasce bbuène a l'osse.","Rico? A Bari! Mena, mena, ca 'u trène nan aspette!","Ije facève 'u marinare. Agghie viste mezz'u munne.","'U Ponte Girevole se ggire, 'u sapive?",0],
   ['signora','SIGNORA ANNA',"Uè, bell'uagnò!","Sì, ma jè cchiù bbelle quanne stè 'a feste.","Rico? Quidde ca te pigghie sempe pe' fesse? A Bari stè.","Ije e maritme ne sime spusate 'nda chiese d'u Carmine.","Nan currìte troppe cu 'stu ggiòche, ca ve facìte male!",0],
   ['ragazza','SARA',"Ehi! Aspetta... ti ho già visto su YouTube?","Giornata da mare, altro che camminare.","Rico è a Bari. Stamattina ha messo una storia in palestra.","Vado in palestra pure io. Tu ti alleni?","Il pasticciotto del bar all'angolo è la fine del mondo.",0],
   ['ragazzo','TONINO',"Uè, uè! Ce fàsce?","Bella? Fasce 'nu cavede ca se coce l'ove pe' terre!","Rico? A Bari, chiaro. Dice ca jè 'u re d'a palestre.","Ije jòche a pallavolo 'nda spiaggia ogni sabbate.","Nan è ca tine 'nu caricabatterie?",0],
-  ['vigile','VIGILE ROSSI',"Documenti? Scherzo, scherzo.","Ottima per il traffico: non c'è nessuno.","Rico? Mi pare sia partito per Bari ieri.","Anche io facevo palestra. Poi è arrivato il pasticciotto.","Taranto la chiamano la città dei due mari.",0],
+  ['vigile','VIGILE URBANO',"Documenti? Scherzo, scherzo.","Ottima per il traffico: non c'è nessuno.","Rico? Mi pare sia partito per Bari ieri.","Anche io facevo palestra. Poi è arrivato il pasticciotto.","Taranto la chiamano la città dei due mari.",0],
   ['turista','VIAGGIATRICE',"Ciao! Sai dov'è il Castello Aragonese?","Perfetta per le foto!","Rico? No... ma se lo trovi, fammi una foto con lui!","Domani vado a Bari in treno. Dicono che sia bellissima.","Il mare qui ha un colore pazzesco.",0]],
  bari:[
   ['nonna_ba','NONNA CARMELA',"Uè, bell'uagnò! Ce vuè?","Iè 'na bella sciurnate, sì. Ma tu mangiaste?","Rico?! Ci è? E ci è stu Rico? Ah, quidde gruesse ca se crede 'nu culturiste!","Le recchietèdde le fazze iì da sessant'anne.","Ci nan vède Bare nan vède nudde!",0],
@@ -1199,6 +1199,7 @@ function stChoose(k){const M=SG.menu,n=M.n,p=n.p||{},nm=p.nm||'';SG.menu=null;SN
      if(SG.c==='darj'){stSet('d1','Raggiungi il tempio del Monaco Leone');stDlg([['PIETRO','Monaco Leone... re di queste montagne... stanno parlando di Arpan?!'],['RICO','Arpan un re? Ma se a casa si fa ancora preparare il latte dalla mamma!'],['PIETRO','Andiamo al tempio con le bandiere di preghiera.']])}}}
    else if(!SG.found)done=()=>stDlg([['PIETRO',SG.c==='darj'?'Il Monaco Leone? Chiedo a qualcun altro, voglio capirci di più.':'Chiedo anche a qualcun altro, per sicurezza.']])}
   return stDlg([[nm,s]],done,n)}
+ if(k==='go'&&SG.c==='taranto'&&n.n==='vigile')return stDlg([[nm,'E che ne so dove devi andare.'],['PIETRO','Pigghjt a ngul sbirr nfam.'],[nm,'ma vida quist.']],()=>{SG.excl=60;n.chase=-1;n.angry=1;tone(880,880,.08,'square',.08);tone(1320,1320,.12,'square',.08,.08)},n);
  if(k==='go'){const city=SG.out?SG.out.c:SG.c,girl=n.n==='ragazza';
   const L={taranto:['e ij ce n sacc','ma c t canosc','ma n cunuscim?'],bari:['e iì ce n sacc','ma ci t canosc','ma n canuscim?']}[city]||['Boh, e io che ne so?','Ma chi ti conosce?','Ma ci conosciamo?'];
   const G2={taranto:'e mo che cazzo vuole sto maniaco',bari:'e mo ce cazz vol stu maniac'}[city];
@@ -1244,6 +1245,7 @@ const stUp=e=>{if(e.pointerId===JOY.id){JOY.id=null;JOY.dx=JOY.dy=0}};cv.addEven
 function stScreen(){const m=SG.m,ox=m.W<VW?(VW-m.W)/2:0;return{camx:Math.round(Math.max(0,Math.min(m.W-VW,SG.x-VW/2))),camy:Math.round(Math.max(0,Math.min(m.H-H,SG.y-20-H/2))),ox}}
 const stFace=(n,x,y)=>Math.abs(x-n.x)>Math.abs(y-n.y)?(x<n.x?1:2):(y<n.y?3:0);
 function stInteract(n){n.dir=stFace(n,SG.x,SG.y);SG.dir=stFace(SG,n.x,n.y);n.mv=0;n.t=160;SG.goal=null;
+ if(n.angry)return stDlg([[n.p.nm,'Vai via!!']],null,n);
  const go=()=>{if(n.id)return stEvent(n.id,n);stTalk(n)};
  const g=n.n==='nonno'?'ue u zi':(n.n==='signora'||n.n==='nonna_ba')?'oe bella':null;
  if(g)return stDlg([['PIETRO',g]],go,n);go()}
@@ -1295,7 +1297,17 @@ function storyStep(km,ent,esc,t){
   F.mv=0;if(SG.trail.length>16){const p=SG.trail.shift(),ddx=p[0]-F.x,ddy=p[1]-F.y;if(ddx||ddy){F.dir=Math.abs(ddx)>=Math.abs(ddy)?(ddx<0?1:2):(ddy<0?3:0);F.x=p[0];F.y=p[1];F.mv=1;F.anim++}}
   if(!F.mv)F.anim=0}
  if(SG.st&&!SG.dlg)SG.lost++;
- for(const n of SG.npcs){if(n.fixed||n.hidden){continue}
+ if(SG.excl>0)SG.excl--;
+ for(const n of SG.npcs){
+  if(n.chase){if(n.chase<0){n.anim=0;if(!SG.excl)n.chase=180;continue}
+   n.chase--;const ddx=SG.x-n.x,ddy=SG.y-n.y,l=Math.hypot(ddx,ddy);n.mv=0;
+   if(l>20){const vx=ddx/l*1.15,vy=ddy/l*1.15;n.dir=Math.abs(ddx)>=Math.abs(ddy)?(ddx<0?1:2):(ddy<0?3:0);if(!stBlocked(n,n.x+vx,n.y))n.x+=vx;if(!stBlocked(n,n.x,n.y+vy))n.y+=vy;n.mv=1;n.anim++}else{n.dir=stFace(n,SG.x,SG.y);n.anim=0}
+   if(!n.chase){n.ret=1;n.rs=0}continue}
+  if(n.ret){const ddx=n.hx-n.x,ddy=n.hy-n.y,l=Math.hypot(ddx,ddy);
+   if(l<2||++n.rs>900){n.x=n.hx;n.y=n.hy;n.ret=0;n.mv=0;n.anim=0;n.t=60;continue}
+   const vx=ddx/l*.55,vy=ddy/l*.55;n.dir=Math.abs(ddx)>=Math.abs(ddy)?(ddx<0?1:2):(ddy<0?3:0);const ox=n.x,oy=n.y;
+   if(!stBlocked(n,n.x+vx,n.y))n.x+=vx;if(!stBlocked(n,n.x,n.y+vy))n.y+=vy;if(Math.hypot(n.x-ox,n.y-oy)<.1)n.rs+=20;n.mv=1;n.anim++;continue}
+  if(n.fixed||n.hidden){continue}
   if(--n.t<=0){n.mv=Math.random()<.55;n.dir=Math.random()*4|0;n.t=40+Math.random()*120|0}
   if(n.mv){const v=DIRV[n.dir],nx=n.x+v[0]*.5,ny=n.y+v[1]*.5;if(Math.hypot(nx-n.hx,ny-n.hy)<70&&!stBlocked(n,nx,ny)){n.x=nx;n.y=ny;n.anim++}else{n.mv=0;n.t=20}}else n.anim=0}
  for(const n of SG.npcs)if(n.fixed&&!n.hidden&&Math.hypot(SG.x-n.x,SG.y-n.y)<90)n.dir=stFace(n,SG.x,SG.y);
@@ -1358,7 +1370,7 @@ function drawStory(){
  c.drawImage(STY.img['map_'+SG.c+'.png'],camx,camy,Math.min(VW,m.W),H,X0+ox,0,Math.min(VW,m.W),H);
  const SX=x=>X0+ox+x-camx,SY=y=>y-camy;
  for(const it of SG.items)if(!it.got)stItem(it,SX(it.x),SY(it.y));
- const S=[...SG.npcs.filter(n=>!n.hidden).map(n=>[n.y,()=>stSprite(n.n,n.dir,n.anim,n.mv||n.anim>0,SX(n.x),SY(n.y))]),[SG.y,()=>stSprite('pietro',SG.dir,SG.anim,SG.moving,SX(SG.x),SY(SG.y))]];
+ const S=[...SG.npcs.filter(n=>!n.hidden).map(n=>[n.y,()=>stSprite(n.n,n.dir,n.anim,n.mv||n.anim>0,SX(n.x),SY(n.y))]),[SG.y,()=>{stSprite('pietro',SG.dir,SG.anim,SG.moving,SX(SG.x),SY(SG.y));if(SG.excl>0){const ex=SX(SG.x),ey=SY(SG.y)-68-(SG.excl>50?(SG.excl-50):0);rrect(ex-6.5,ey-.5,13,16,3,'#fff','#c02020');txt('!',ex,ey+4,8,'#c02020','center',null)}}]];
  if(SG.fol){const F=SG.fol;S.push([F.y-.1,()=>stSprite('rico',F.dir,F.anim,F.mv||F.anim>0,SX(F.x),SY(F.y))])}
  if(SG.c==='aero'){const gx=SX(746),gy=SY(428);c.fillStyle=SG.open?'rgba(80,230,120,.35)':'rgba(230,60,60,.3)';c.fillRect(gx-12,gy-22,24,44);c.fillStyle=SG.open?'#5cf08a':'#f05050';c.beginPath();c.arc(gx,gy-28,4,0,7);c.fill()}
  S.sort((a,b)=>a[0]-b[0]).forEach(s=>s[1]());
@@ -1374,7 +1386,7 @@ function drawStory(){
  // HUD
  txt('◀ MENU',X0+insL+6,6,8,'#f6e9dc');
  if(SG.banner>0){const a=Math.min(1,SG.banner/30);c.globalAlpha=a;rrect(W/2-130.5,46.5,260,22,6,'rgba(250,240,210,.96)','#78502c');txt(SGLOC[SG.c],W/2,54,8,'#50321e','center',null);if(SG.c!=='aero'&&!SG.out)txt('© OpenStreetMap contributors, Overture Maps Foundation',W/2,TOUCH?230:258,8,'rgba(255,255,255,.75)','center');c.globalAlpha=1}
- if(SG.obj&&walking){const L=wrapT(SG.obj,24),ow=(c.font=FONT(6),Math.max(...L.map(l=>c.measureText(l).width)))+24;rrect(X0+insL+4.5,20.5,ow,L.length*9+7,4,'rgba(14,8,12,.62)','rgba(255,210,63,.55)');txt('>',X0+insL+9,25,6,'#ffd23f','left',null);L.forEach((l,i)=>txt(l,X0+insL+17,25+i*9,6,'#ffd23f','left',null))}
+ if(SG.obj&&walking){const L=wrapT(SG.obj,20),ow=(c.font=FONT(8),Math.max(...L.map(l=>c.measureText(l).width)))+26;rrect(X0+insL+4.5,20.5,ow,L.length*11+8,4,'rgba(14,8,12,.82)','rgba(255,210,63,.75)');txt('>',X0+insL+10,25,8,'#ffd23f','left',null);L.forEach((l,i)=>txt(l,X0+insL+20,25+i*11,8,'#ffd23f','left',null))}
  if(TOUCH&&walking){
   const [hx,hy]=stJoyHome(),on=JOY.id!=null,bx=on?JOY.bx:hx,by=on?JOY.by:hy;
   c.globalAlpha=.55;c.fillStyle='#0e0a14';c.beginPath();c.arc(bx,by,32,0,7);c.fill();c.strokeStyle='#f6e9dc';c.lineWidth=2;c.stroke();c.lineWidth=1;
