@@ -497,7 +497,7 @@ document.getElementById('pauseBtn').addEventListener('click',()=>{uiEsc=true});
  const fsOK=!!((document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(de.requestFullscreen||de.webkitRequestFullscreen));
  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
  const toast=m=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;max-width:80vw;padding:14px 18px;border-radius:10px;background:rgba(14,8,12,.94);border:2px solid #c8a040;color:#f6e9dc;font:600 14px/1.4 system-ui,sans-serif;text-align:center;pointer-events:none';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4200)};
- if(!fsOK)fsB.style.display='none';
+ fsB.style.display='none';
  fsB.addEventListener('click',async()=>{
   try{if(fsEl()){await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const r=de.requestFullscreen||de.webkitRequestFullscreen;await r.call(de,{navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch(e){}}}
   catch(e){toast('Qui lo schermo intero è bloccato dall\'app. Il gioco riempie già tutto lo spazio disponibile.')}
@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-22z';
+const BUILD='ssf-2026-12-23e';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1051,6 +1051,7 @@ const FIX={
  bari:[['nonna','nonna_ba','NONNA',"Uè, bell'uagnò!","Iè 'na bella sciurnate, ma mange qualcose!","Rico? Iè 'u nepote mie... de core. Stè %D.","Le recchietèdde se fanne a mane, no a macchine!","San Nicola protegge Bare da quasi mill'anne.",1],['rico','rico','RICO']],
  aero:[['info','ragazza','HOSTESS',"Buongiorno! Banco informazioni.","Bella, sì. Ottima visibilità per volare.","Il volo per Darjeeling parte dal gate A3.","Il volo per Darjeeling fa scalo a Delhi.","Ricordate: liquidi sotto i 100 millilitri!",1],
   ['cassa','ragazzo','BIGLIETTAIO',"Biglietteria, buongiorno!","Bella, ma io vedo solo biglietti.","Rico? Non lo so... io vendo biglietti.","Oggi ho venduto biglietti per mezzo mondo.","Il posto finestrino è il più richiesto.",0],
+  ['sadhu','monaco_ar','MONACO INDIANO'],
   ['guardia','vigile','SICUREZZA',"Controlli di sicurezza.","Bella, sì. Ma qui si lavora.","Il biglietto? Alla biglietteria, a sinistra.","Cinture, chiavi e cellulari nella vaschetta.","Senza biglietto non si passa.",0]],
  darj:[['te','te','VENDITORE DI TÈ',"Chai! Chai caldo!","Bellissima, ma il chai scalda di più.","Il Monaco Leone beve solo il mio chai. Il suo tempio è %D.","Il tè di Darjeeling è il più famoso del mondo.","Prima di una sfida, un tè. Dà energia!",1],
   ['guard','monaco','GUARDIANO',"Fermo, straniero.","Il cielo è limpido. Come la mente del Maestro.","Qui non c'è nessun Arpan. Qui vive il Monaco Leone.","Da vent'anni custodisco questo tempio.","Le bandiere di preghiera portano i desideri nel vento.",0],['arpan','arpan','MONACO LEONE']]
@@ -1105,7 +1106,7 @@ function stQuest(){return {t1:'pescatore',t3:'pescatore',b1:'nonna',b3:'nonna',b
 function stEvent(k,npc){
  const c=SG.c,P='PIETRO',R='RICO',A='ARPAN',ML='MONACO LEONE';
  if(k==='intro'){
-  if(c==='taranto'){stSet('t1','Parla con il pescatore della piazza');stDlg([SAY(P,'Taranto, Piazza del Carmine.'),SAY(P,'Sì, mi ricordo quando io, Arpan, Rico, Licciardello e Cristian Scaglioso ce la facevamo fino alla mattina, la notte dei Misteri.'),SAY(P,'Ci divertivamo e ci ubriacavamo... mi mancano.'),SAY(P,'Però tutti, per un motivo o per un altro, se ne sono andati.'),SAY(P,'Basta, mi sono stancato. Voglio di nuovo rivederli, voglio stare con loro. Adesso vado da loro.'),SAY(P,'Il primo sarà Rico. Vado a Bari.'),SAY(P,'(Però non c\'ho soldi... non so come fare.)')])}
+  if(c==='taranto'){stSet('t1','Trova i soldi per il biglietto per Bari');stDlg([SAY(P,'Taranto, Piazza del Carmine.'),SAY(P,'Sì, mi ricordo quando io, Arpan, Rico, Iacopo, Licciardello e Cristian Scaglioso ce la facevamo fino alla mattina, la notte dei Misteri.'),SAY(P,'Ci divertivamo e ci ubriacavamo... mi mancano.'),SAY(P,'Però tutti, per un motivo o per un altro, se ne sono andati.'),SAY(P,'Basta, mi sono stancato. Voglio di nuovo rivederli, voglio stare con loro. Adesso vado da loro.'),SAY(P,'Il primo sarà Rico. Vado a Bari.'),SAY(P,'(Però non c\'ho soldi... non so come fare.)')])}
   if(c==='bari'){stSet('b0','Trova Rico (chiedi ai passanti)');stDlg([SAY(P,'Bari Vecchia! Che profumo di focaccia...'),SAY(P,'Rico non risponde al telefono. Tipico.'),SAY(P,'Qui lo conoscono tutti, dice lui. Vediamo se è vero: chiedo in giro.')])}
   if(c==='aero'){stSet('a0','Scopri come si fa il biglietto (chiedi in giro)');stDlg([SAY(R,'Aeroporto di Bari! Io un volo per l\'India non l\'ho mai preso.'),SAY(P,'Nemmeno io. Come si fa il biglietto?'),SAY(R,'E che ne so? Chiedi a qualcuno, io ti seguo.'),SAY(P,'Sempre io devo fare tutto...')])}
   if(c==='darj'){stSet('d0','Trova Arpan (chiedi ai passanti)');stDlg([SAY(P,'Darjeeling... guarda che montagne! Quello è l\'Himalaya.'),SAY(R,'Che freddo, mamma mia. E io sono venuto in canotta.'),SAY(P,'Ora dobbiamo trovare Arpan. Chiediamo in giro.')])}
@@ -1131,6 +1132,9 @@ function stEvent(k,npc){
   if(SG.st==='a0'||SG.st==='a1'){stDlg([SAY(HO,'Buongiorno! Dove dovete andare?'),SAY(P,'A Darjeeling, in India!'),SAY(HO,'Allora vi serve il volo per Darjeeling. Parte dal gate A3.'),SAY(HO,'I biglietti si fanno alla BIGLIETTERIA, a sinistra. Ricordatevi un documento!'),SAY(P,'Rico, il documento ce l\'hai?'),SAY(R,'Certo. La tessera della palestra.'),SAY(P,'...')],()=>stSet('a2','Fai i biglietti alla BIGLIETTERIA'),npc);return}
   if(SG.st==='a2'){stDlg([SAY(HO,'La biglietteria è quella blu, a sinistra.')],null,npc);return}
   return stTalk(npc)}
+ if(k==='sadhu'){const MI='MONACO INDIANO';
+  if(SG.sadhu){stDlg([SAY(MI,'Mahaan Arpan ko mera pranaam kehna!')],null,npc);return}
+  SG.sadhu=1;stDlg([SAY(MI,'Namaste! Kya aap log yatri hain?'),SAY(R,"c'ha ditt?"),SAY(P,'Boh cumba quist è malat'),SAY(P,'Conosci Arpan visto che sei indiano?'),SAY(MI,'Arpan?!'),SAY(MI,"The High King Lion Monk, i've never seen him in my life, is my idol! my everything!!!"),SAY(R,'Ma ci prende per il culo?'),SAY(P,'Vabbo Ri, sciamn ca quist ste proprj mbriac.'),SAY(P,'Ciao bello pigghjt a ngul.'),SAY(MI,'Alvida! Mahaan Arpan ko mera pranaam kehna!')],null,npc);return}
  if(k==='cassa'){const BI='BIGLIETTAIO';
   if(SG.st==='a0'||SG.st==='a1'){stDlg([SAY(BI,'Prima chiedete all\'INFO quale volo vi serve, ragazzi. Quello arancione.')],()=>{if(SG.st==='a0')stSet('a1','Vai al banco INFO')},npc);return}
   if(SG.st==='a2'){stDlg([SAY(BI,'Due biglietti per Darjeeling? Documenti, prego.'),SAY(P,'Ecco la mia carta d\'identità.'),SAY(R,'Ed ecco la mia tessera della palestra.'),SAY(BI,'...'),SAY(R,'Scherzavo! Ecco la carta d\'identità vera.'),SAY(BI,'Perfetto. Due biglietti per Darjeeling, gate A3. Buon viaggio!')],()=>stSet('a3','Passa i controlli ai tornelli'),npc);return}
@@ -1168,7 +1172,7 @@ function stDir(x,y,t){const dx=t[0]-x,dy=t[1]-y,d=Math.hypot(dx,dy);if(d<90)retu
 function stTalk(n){
  const opts=[['day','Che bella giornata!']];
  opts.push(['who',SG.c==='aero'?'Come prendo il biglietto?':SG.c==='darj'?'Dov\'è Arpan?':'Dov\'è Rico?']);
- if(SG.st)opts.push(['go','Dove devo andare?']);
+ opts.push(['go','Dove devo andare?']);
  opts.push(['tell','Raccontami qualcosa']);opts.push(['bye','Ciao!']);
  SG.menu={n,opts,i:0,hello:n.p&&n.p.hello||'Ciao!'};
 }
@@ -1188,13 +1192,19 @@ function stChoose(k){const M=SG.menu,n=M.n,p=n.p||{},nm=p.nm||'';SG.menu=null;SN
      if(SG.c==='darj'){stSet('d1','Raggiungi il tempio del Monaco Leone');stDlg([['PIETRO','Monaco Leone... re di queste montagne... stanno parlando di Arpan?!'],['RICO','Arpan un re? Ma se a casa si fa ancora preparare il latte dalla mamma!'],['PIETRO','Andiamo al tempio con le bandiere di preghiera.']])}}}
    else if(!SG.found)done=()=>stDlg([['PIETRO',SG.c==='darj'?'Il Monaco Leone? Chiedo a qualcun altro, voglio capirci di più.':'Chiedo anche a qualcun altro, per sicurezza.']])}
   return stDlg([[nm,s]],done,n)}
- if(k==='go'){const t=stTarget();if(!t)return stDlg([[nm,'Non saprei... prova a chiedere di chi stai cercando.']],null,n);return stDlg([[nm,'Secondo me è '+stDir(n.x,n.y,t)+'.']],null,n)}
+ if(k==='go'){const city=SG.out?SG.out.c:SG.c,girl=n.n==='ragazza';
+  const L={taranto:['e ij ce n sacc','ma c t canosc','ma n cunuscim?'],bari:['e iì ce n sacc','ma ci t canosc','ma n canuscim?']}[city]||['Boh, e io che ne so?','Ma chi ti conosce?','Ma ci conosciamo?'];
+  const G2={taranto:'e mo che cazzo vuole sto maniaco',bari:'e mo ce cazz vol stu maniac'}[city];
+  const opts=girl&&G2?L.concat([G2,G2]):L;return stDlg([[nm,opts[Math.random()*opts.length|0]]],null,n)}
 }
 function stEnter(){const s=SG,k=SGIN[s.c],m=STY.meta[k];s.out={c:s.c,m:s.m,npcs:s.npcs,items:s.items,x:s.x,y:s.y};
  s.c=k;s.inT=0;s.saidN=0;s.m=m;s.x=m.start[0];s.y=m.start[1];s.dir=3;s.items=[];s.goal=null;s.fade=24;s.banner=120;s.npcs=[];
  SGP[k].forEach((P,i)=>{const p=m.spawns[i];s.npcs.push({n:P[0],p:stPers([0].concat(P)),x:p[0],y:p[1],hx:p[0],hy:p[1],dir:3,t:999,mv:0,anim:0,li:i,fixed:1})});
- tone(500,500,.25,'sine',.05);if(k==='basilica'){stDlg([['PIETRO','(Quanto è bella...)'],['PIETRO','(mamma ce fridd a qua indr)']]);return}if(!s.seenC){s.seenC=1;stDlg([['PIETRO','La Chiesa del Carmine... è da qui che partono i Misteri.'],['PIETRO','Quante volte ci siamo passati davanti tutti insieme.']])}}
-function stExit(){const s=SG,o=s.out;s.c=o.c;s.m=o.m;s.npcs=o.npcs;s.items=o.items;const d=o.m.door;s.x=d[0];s.y=d[1]+16;s.dir=0;s.goal=null;s.fade=24;s.out=null;tone(400,400,.2,'sine',.05)}
+ tone(500,500,.25,'sine',.05);if(k==='basilica'){stDlg([['PIETRO','(Quanto è bella...)'],['PIETRO','(mamma ce fridd a qua indr)']]);return}s.said7=0;stDlg([['PIETRO','mo e quand è bell a qua']])}
+function stDoor(){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.setValueAtTime(140,t);o.frequency.linearRampToValueAtTime(230,t+.18);o.frequency.linearRampToValueAtTime(110,t+.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.linearRampToValueAtTime(.0001,t+.55);const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=3;o.connect(f).connect(g).connect(MAST);o.start(t);o.stop(t+.6);noise(.08,'lowpass',600,200,.35,1,.55);tone(90,60,.12,'sine',.25,.56)}
+const stAtDoor=()=>!!SG.out&&SG.y>SG.m.H-46&&Math.abs(SG.x-SG.m.W/2)<34;
+function stLeave(){if(SG.c==='chiesa')return stDlg([['PIETRO',"m'ha fatt piacer"]],()=>{stDoor();stExit()});stDoor();stExit()}
+function stExit(){const s=SG,o=s.out;s.c=o.c;s.m=o.m;s.npcs=o.npcs;s.items=o.items;const d=o.m.door;s.x=d[0];s.y=d[1]+16;s.dir=0;s.goal=null;s.fade=24;s.out=null}
 function stTravel(map,a,b,na,nb,next){SG.travel={map,a,b,na,nb,next,t:0}}
 function stFight(opp,stage,lvl){
  JOY.id=null;G.stOld=OPT.stage;OPT.stage=stage;G.story={ch:SG.ch};G.mode=1;G.sel=[3,opp];G.stage=lvl;G.beat=[];G.ladder=[opp];startFight();SND.ok()
@@ -1227,8 +1237,9 @@ const stUp=e=>{if(e.pointerId===JOY.id){JOY.id=null;JOY.dx=JOY.dy=0}};cv.addEven
 function stScreen(){const m=SG.m,ox=m.W<VW?(VW-m.W)/2:0;return{camx:Math.round(Math.max(0,Math.min(m.W-VW,SG.x-VW/2))),camy:Math.round(Math.max(0,Math.min(m.H-H,SG.y-20-H/2))),ox}}
 const stFace=(n,x,y)=>Math.abs(x-n.x)>Math.abs(y-n.y)?(x<n.x?1:2):(y<n.y?3:0);
 function stInteract(n){n.dir=stFace(n,SG.x,SG.y);SG.dir=stFace(SG,n.x,n.y);n.mv=0;n.t=160;SG.goal=null;
- if(n.id)return stEvent(n.id,n);
- stTalk(n)}
+ const go=()=>{if(n.id)return stEvent(n.id,n);stTalk(n)};
+ const g=n.n==='nonno'?'ue u zi':(n.n==='signora'||n.n==='nonna_ba')?'oe bella':null;
+ if(g)return stDlg([['PIETRO',g]],go,n);go()}
 function stNear(){const v=DIRV[SG.dir],fx=SG.x+v[0]*14,fy=SG.y+v[1]*10;let best=null,bd=30;for(const n of SG.npcs){if(n.hidden)continue;const d=Math.min(Math.hypot(n.x-fx,(n.y-fy)*1.3),Math.hypot(n.x-SG.x,(n.y-SG.y)*1.3)*1.2);if(d<bd){bd=d;best=n}}return best}
 function storyStep(km,ent,esc,t){
  if(!SG||SG.load||!STY.ready)return;
@@ -1281,14 +1292,14 @@ function storyStep(km,ent,esc,t){
   if(SG.st==='d3'){SG.obj='Raccogli le foglie di tè ('+g+'/3)';if(g>=3){stSet('d4','Torna dal venditore di tè');stDlg([['PIETRO','Tre foglie fresche! Torno dal venditore di tè.'],['RICO','Io ne ho raccolta una, ma me la sono mangiata.']])}}}
  // entrare e uscire dalla chiesa
  if(SGIN[SG.c]&&SG.m.door&&SG.moving&&SG.dir===3&&Math.abs(SG.x-SG.m.door[0])<14&&Math.abs(SG.y-SG.m.door[1])<12)return stEnter();
- if(SG.c==='chiesa'||SG.c==='basilica'){if(SG.moving&&SG.dir===0&&SG.y>SG.m.H-30)return stExit()}
+ if(SG.c==='chiesa'){SG.inT=(SG.inT||0)+1;if(SG.inT>420&&!SG.said7){SG.said7=1;return stDlg([['PIETRO','ma io che cazzo sono entrato a fare qua se manco sono credente, boh']])}}
  if(SG.c==='basilica'){SG.inT++;const T=SG.m.target;if(SG.st==='b2'&&Math.hypot(SG.x-T[0],SG.y-T[1])<40)return stEvent('basilica');if(SG.st==='b2'&&SG.inT>600&&!SG.saidN){SG.saidN=1;return stDlg([['PIETRO','meh famm sce a salutaj a quidd bell uagnon d Nicol']])}}
  // luoghi
  const T=SG.m.target;
  if(!SG.out&&Math.hypot(SG.x-T[0],SG.y-T[1])<50){if(SG.st==='t0')return stEvent('church');if(SG.st==='a4'&&SG.crossed)return stEvent('gate')}
  if(SG.c==='aero'&&SG.st==='a4'&&!SG.crossed&&SG.x>762){SG.crossed=1;SG.lost=0;SG.obj='Vai al gate A3';tone(990,990,.1,'square',.08);tone(1480,1480,.18,'square',.08,.1);stDlg([['RICO','Passati! Mi sento già in India.']]);return}
  if(SG.c==='darj'&&!SG.open&&!SG.cd&&SG.x>390&&SG.x<570&&SG.y<1472&&SG.y>1420){SG.cd=200;const g=stNpc('guard');g.dir=stFace(g,SG.x,SG.y);return stEvent('guard',g)}
- if(adv||SG.talkReq){SG.talkReq=0;const n=stNear();if(n)stInteract(n)}
+ if(adv||SG.talkReq){SG.talkReq=0;const n=stNear();if(n)return stInteract(n);if(stAtDoor())return stLeave()}
 }
 function stSprite(n,dir,anim,moving,x,y){
  const r=STY.names.indexOf(n);if(r<0)return;const base=[0,3,6,9][dir],f=moving?[1,0,2,0][(anim/7|0)%4]:0;
@@ -1308,7 +1319,7 @@ function stItem(it,x,y){const b=Math.sin(G.t*.1+x)*2;c.fillStyle='rgba(0,0,0,.25
  if(it.kind==='cozze'){c.fillStyle='#e8d070';c.fillRect(x-7,y-12+b,14,10);c.fillStyle='#2a2a3a';for(let i=0;i<4;i++){c.beginPath();c.ellipse(x-4+i*3,y-7+b,2,3,.4,0,7);c.fill()}c.strokeStyle='#b89a40';c.strokeRect(x-6.5,y-11.5+b,13,9)}
  else{c.fillStyle='#3a9a3a';c.beginPath();c.ellipse(x,y-8+b,5,8,.6,0,7);c.fill();c.strokeStyle='#bff0a0';c.beginPath();c.moveTo(x-4,y-3+b);c.lineTo(x+4,y-13+b);c.stroke()}
  if((G.t>>3)%3===0){c.fillStyle='#fff8c0';c.fillRect(x+6,y-18+b,2,6);c.fillRect(x+4,y-16+b,6,2)}}
-function stMenuRect(){return{x:W/2+16,y:192-24-SG.menu.opts.length*18,w:204,h:SG.menu.opts.length*18+14}}
+function stMenuRect(){const M=SG.menu;c.font=FONT(8);const w=Math.max(204,Math.ceil(Math.max(...M.opts.map(o=>c.measureText(o[1]).width)))+32),R=-OXV+VW-insR-6;return{x:Math.min(W/2+16,R-w),y:192-24-M.opts.length*18,w,h:M.opts.length*18+14}}
 function drawStory(){
  const X0=-OXV;c.fillStyle='#000';c.fillRect(X0,0,VW,H);
  if(!SG||SG.load||!STY.ready){txt('CARICAMENTO...',W/2,H/2-4,8,'#f6e9dc','center');return}
@@ -1350,16 +1361,18 @@ function drawStory(){
  // HUD
  txt('◀ MENU',X0+insL+6,6,8,'#f6e9dc');
  if(SG.banner>0){const a=Math.min(1,SG.banner/30);c.globalAlpha=a;rrect(W/2-130.5,46.5,260,22,6,'rgba(250,240,210,.96)','#78502c');txt(SGLOC[SG.c],W/2,54,8,'#50321e','center',null);if(SG.c!=='aero'&&!SG.out)txt('© OpenStreetMap contributors, Overture Maps Foundation',W/2,TOUCH?230:258,8,'rgba(255,255,255,.75)','center');c.globalAlpha=1}
- if(SG.obj&&walking){const ow=SG.obj.length*8+26;rrect(X0+insL+4.5,20.5,ow,18,5,'rgba(14,8,12,.8)','rgba(255,210,63,.7)');txt('> '+SG.obj,X0+insL+12,26,8,'#ffd23f','left',null)}
+ if(SG.obj&&walking){const L=wrapT(SG.obj,24),ow=(c.font=FONT(6),Math.max(...L.map(l=>c.measureText(l).width)))+24;rrect(X0+insL+4.5,20.5,ow,L.length*9+7,4,'rgba(14,8,12,.62)','rgba(255,210,63,.55)');txt('>',X0+insL+9,25,6,'#ffd23f','left',null);L.forEach((l,i)=>txt(l,X0+insL+17,25+i*9,6,'#ffd23f','left',null))}
  if(TOUCH&&walking){
   const [hx,hy]=stJoyHome(),on=JOY.id!=null,bx=on?JOY.bx:hx,by=on?JOY.by:hy;
   c.globalAlpha=.55;c.fillStyle='#0e0a14';c.beginPath();c.arc(bx,by,32,0,7);c.fill();c.strokeStyle='#f6e9dc';c.lineWidth=2;c.stroke();c.lineWidth=1;
   c.globalAlpha=.9;c.fillStyle='#e8e0f0';c.beginPath();c.arc(bx+JOY.dx*30,by+JOY.dy*30,14,0,7);c.fill();c.strokeStyle='#5a5068';c.stroke();c.globalAlpha=1;
-  const [tx,ty]=stTalkBtn(),near=!!stNear();
+  const [tx,ty]=stTalkBtn(),near=!!stNear()||stAtDoor();
   c.globalAlpha=near?1:.55;c.fillStyle=near?'#3d6bd0':'#1a2236';c.beginPath();c.arc(tx,ty,24,0,7);c.fill();c.strokeStyle=near?'#fff':'#9cc0ff';c.lineWidth=2;c.stroke();c.lineWidth=1;
   rrect(tx-12.5,ty-11.5,25,17,5,'#fff');c.beginPath();c.moveTo(tx-6,ty+5);c.lineTo(tx-9,ty+11);c.lineTo(tx,ty+5);c.fill();
   c.fillStyle='#3d6bd0';for(let i=-1;i<=1;i++){c.beginPath();c.arc(tx+i*6,ty-3,2,0,7);c.fill()}c.globalAlpha=1}
  else if(walking&&stNear()&&(G.t>>4)%2)txt('F / INVIO: PARLA',W/2,252,8,'#fff','center');
+ else if(walking&&stAtDoor()&&(G.t>>4)%2)txt('F / INVIO: ESCI',W/2,252,8,'#fff','center');
+ if(walking&&TOUCH&&stAtDoor())txt('ESCI',stTalkBtn()[0],stTalkBtn()[1]-36,8,'#fff','center');
  if(SG.dlg||SG.menu){const D=SG.dlg,who=D?D.lines[D.i][0]:(SG.menu.n.p&&SG.menu.n.p.nm||''),L=D?D.lines[D.i][1]:SG.menu.hello,bx=W/2-220,by=192;
   stPortrait(who,bx+4,by-66);
   rrect(bx+.5,by+.5,440,72,6,'rgba(22,36,66,.95)','#c8d8ff');rrect(bx+2.5,by+2.5,436,68,5,null,'#4a6aa8');
