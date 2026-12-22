@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-23w';
+const BUILD='ssf-2026-12-23x';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1263,7 +1263,7 @@ function stEvent(k,npc){
   if(SG.st==='a25'){stDlg([SAY(SI,'Prima guardate a che ora parte il vostro volo. Il tabellone è lassù, in fondo.')],null,npc);return}
   if(SG.st<'a3'){stDlg([SAY(SI,'Senza biglietto non si passa, ragazzi. La biglietteria è a sinistra.')],null,npc);return}
   return stTalk(npc)}
- if(k==='gate'){stDlg([SAY(P,'Gate A3, Darjeeling. Ci siamo!'),SAY(R,'Io mi prendo il finestrino. Tu prendi le noccioline.'),SAY(P,'India, arriviamo!')],()=>stTravel('world',[16.76,41.14],[88.32,26.68],'BARI','DARJEELING',3));return}
+ if(k==='gate'){stDlg([SAY(P,'Gate A3, Darjeeling. Ci siamo!'),SAY(R,'Pietro mettiti tu di fronte al finestrino, casomai una folata di vento mi fa volare tutti i pochi capelli che mi sono rimasti.'),SAY(P,'va bene.'),SAY(P,'India, arriviamo!')],()=>stTravel('world',[16.76,41.14],[88.32,26.68],'BARI','DARJEELING',3));return}
  if(k==='guard'){const GU='GUARDIANO';
   if(SG.st==='d0'||SG.st==='d1'){stDlg([SAY(GU,'Fermi. Qui vive il Monaco Leone, re di queste montagne.'),SAY(P,'Cerchiamo Arpan... cioè, il Monaco Leone. E\' un nostro amico!'),SAY(GU,'Tutti dicono di essere suoi amici. Il Maestro non riceve nessuno.'),SAY(GU,'A meno che non portiate un\'offerta degna: un chai di Darjeeling, fatto con foglie appena raccolte.'),SAY(R,'Anche qua bisogna pagare per entrare? Manco in discoteca.')],()=>{SG.found=true;stSet('d2','Trova il venditore di tè')},npc);return}
   if(SG.st==='d2'||SG.st==='d3'||SG.st==='d4'){stDlg([SAY(GU,'Senza un chai degno, niente udienza.')],null,npc);return}
