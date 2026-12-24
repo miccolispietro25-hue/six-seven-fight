@@ -857,7 +857,7 @@ const loadPeer=()=>peerP||(peerP=new Promise((res,rej)=>{if(window.Peer)return r
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const genCode=()=>Array.from({length:4},()=>CODECH[Math.random()*CODECH.length|0]).join('');
 const PID=code=>'rissatraamici-v2-'+code.toLowerCase();
-const BUILD='ssf-2026-12-24b';
+const BUILD='ssf-2026-12-24c';
 function wire(my,conn){
  my.conn=conn;
  conn.on('data',d=>{if(NET!==my||!d||typeof d!=='object')return;if(d.v!==BUILD&&!(my.vw>performance.now())){my.vw=performance.now()+8000;toast('VERSIONI DIVERSE: RIAPRI IL GIOCO')}my.q=d;my.qT=performance.now()});
@@ -1192,7 +1192,7 @@ function stPetStep(){for(const a of SG.pets||[]){if(a.cd>0)a.cd--;const dp=Math.
    if(a.k==='dog'&&dp<80&&dp>22&&Math.random()<.5){a.vx=(SG.x-a.x)/dp;a.vy=(SG.y-a.y)/dp;a.mv=1;a.t=30}}
   if(a.mv){const nx=a.x+a.vx*a.sp,ny=a.y+a.vy*a.sp;if(stFeet(nx,ny)){a.x=nx;a.y=ny;a.anim++;if(Math.abs(a.vx)>.15)a.dir=a.vx<0?1:2}else a.t=0}}}
 function stNearPet(){let best=null,bd=26;for(const a of SG.pets||[]){const d=Math.hypot(a.x-SG.x,(a.y-SG.y)*1.3);if(d<bd){bd=d;best=a}}return best}
-const PETR={taranto:['ma c si stuedc?','ma si stuedc o si senza capidd'],bari:['Ma ce si stòleche?','Ma si stòleche o si sènza capìdde?'],darj:['Ma sei stupido?','Ma sei stupido o sei senza capelli?']};
+const PETR={taranto:['ma c si stuedc?','ma si stuedc o si senza capidd'],bari:['Ma ce si stuedc?','Ma si stuedc o si sènza capìdde?'],darj:['Ma sei stupido?','Ma sei stupido o sei senza capelli?']};
 function stPetTalk(a){const dog=a.k==='dog',nm=dog?'CANE':'GATTO',vr=dog?'bau':'miao',pk=A=>A[Math.random()*A.length|0];a.mv=0;a.anim=0;a.dir=SG.x<a.x?1:2;
  if(Math.random()<.5){stDlg([['PIETRO',pk(["mado quand'è bell",'che carino'])],[nm,dog?'BAU!':'MIAO!']],null,null)}
  else{const it=SG.c==='darj';stDlg([['PIETRO',vr],[nm,pk(PETR[SG.c]||PETR.darj)]],it?()=>{SG.excl=70;stDlg([['PIETRO',pk(['ma come cazzo è possibile','ma che minchia sta succedendo oggi'])]],null,null)}:null,null)}
